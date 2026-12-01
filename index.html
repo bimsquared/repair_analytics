@@ -76,7 +76,7 @@
                 </div>
                 <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-700">Visayas State University</p>
                 <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Repair Analytics &amp; Logbook</h2>
-                <p class="text-xs text-slate-500 mt-1">UICTS Equipment Maintenance Monitoring</p>
+                <p class="text-xs text-slate-500 mt-1">ICT Equipment Maintenance Portal</p>
             </div>
 
             <div id="inline-login-box" class="p-6 space-y-4">
@@ -278,27 +278,36 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <h2 class="text-sm font-bold text-slate-800 mb-4">Repairs by Device Type</h2>
+                    <h2 id="chart-device-title" class="text-sm font-bold text-slate-800 mb-4">Repairs by Device Type / Brand</h2>
                     <div class="h-64">
                         <canvas id="chart-device-brand"></canvas>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <h2 class="text-sm font-bold text-slate-800 mb-4">Repairs by Diagnosed Issue</h2>
+                    <h2 id="chart-issue-title" class="text-sm font-bold text-slate-800 mb-4">Repairs by Diagnosed Issue</h2>
                     <div class="h-64">
                         <canvas id="chart-repair-issues"></canvas>
                     </div>
                 </div>
             </div>
 
+            <!-- SPECIFIC DEVICE MODELS LEGEND LIST (Shown only when a device type filter is selected) -->
+            <div id="model-breakdown-card" class="hidden bg-white rounded-2xl border border-slate-200/90 p-6 shadow-sm">
+                <div class="mb-4">
+                    <h2 id="chart-model-title" class="text-sm font-bold text-slate-800">Repairs by Specific Device Model</h2>
+                    <p id="chart-model-subtitle" class="text-xs text-slate-500 mt-0.5">Exact models and quantities from the repair log</p>
+                </div>
+                <div id="device-models-legend" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2.5 pt-1"></div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <h3 class="text-sm font-bold text-slate-800 mb-3">Device Breakdown</h3>
-                    <div class="overflow-x-auto">
+                    <h3 id="device-table-heading" class="text-sm font-bold text-slate-800 mb-3">Device Breakdown</h3>
+                    <div class="overflow-x-auto max-h-64">
                         <table class="w-full text-xs text-left">
                             <thead class="text-slate-400 border-b border-slate-200">
                                 <tr>
-                                    <th class="py-2 px-2">Device / Brand</th>
+                                    <th class="py-2 px-2">Device / Model</th>
                                     <th class="py-2 px-2 text-right">Count</th>
                                 </tr>
                             </thead>
@@ -308,7 +317,7 @@
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
                     <h3 class="text-sm font-bold text-slate-800 mb-3">Issue Breakdown</h3>
-                    <div class="overflow-x-auto">
+                    <div class="overflow-x-auto max-h-64">
                         <table class="w-full text-xs text-left">
                             <thead class="text-slate-400 border-b border-slate-200">
                                 <tr>
@@ -322,7 +331,7 @@
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
                     <h3 class="text-sm font-bold text-slate-800 mb-3">Repair Status Breakdown</h3>
-                    <div class="overflow-x-auto">
+                    <div class="overflow-x-auto max-h-64">
                         <table class="w-full text-xs text-left">
                             <thead class="text-slate-400 border-b border-slate-200">
                                 <tr>
@@ -350,7 +359,7 @@
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
                 <div>
                     <h2 class="text-sm font-bold text-slate-800">Device vs. Issue Cross-Tabulation</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Exact intersection of equipment type/brand against diagnosed issues</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Exact intersection of equipment type/model against diagnosed issues</p>
                 </div>
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
                     <table class="w-full text-xs text-left">
@@ -538,9 +547,12 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="entry-equipment" class="block text-xs font-semibold text-slate-700 mb-1">Device Type / Brand</label>
-                        <input type="text" id="entry-equipment" list="device-suggestions" required placeholder="e.g., Epson printer" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <label for="entry-equipment" class="block text-xs font-semibold text-slate-700 mb-1">Device Type / Brand &amp; Model</label>
+                        <input type="text" id="entry-equipment" list="device-suggestions" required placeholder="e.g., Epson L3110" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
                         <datalist id="device-suggestions">
+                            <option value="Epson L3110">
+                            <option value="Epson L3150">
+                            <option value="Epson L3210">
                             <option value="Epson printer">
                             <option value="Desktop">
                             <option value="Laptop">
@@ -836,6 +848,22 @@
             return val;
         }
 
+        function normalizeDeviceModel(rawName) {
+            const cleaned = (rawName || '').trim().replace(/\s+/g, ' ');
+            if (!cleaned) return 'Unspecified';
+            return cleaned
+                .replace(/\bepson\b/i, 'Epson')
+                .replace(/\bcanon\b/i, 'Canon')
+                .replace(/\bbrother\b/i, 'Brother')
+                .replace(/\bhp\b/i, 'HP')
+                .replace(/\blenovo\b/i, 'Lenovo')
+                .replace(/\basus\b/i, 'Asus')
+                .replace(/\bacer\b/i, 'Acer')
+                .replace(/\bdell\b/i, 'Dell')
+                .replace(/\bups\b/i, 'UPS')
+                .replace(/\bprinter\b/i, 'printer');
+        }
+
         function normalizeIssueCategory(rawIssue) {
             const cleaned = (rawIssue || '').trim().replace(/\s+/g, ' ');
             if (!cleaned) return 'Unspecified';
@@ -849,7 +877,7 @@
                 'no power': 'No Power',
                 'no display': 'No Display',
                 'paper jam': 'Paper Jam',
-                'ups repair': 'UPS Repair'
+                'ups repair': 'UPS battery'
             };
 
             const key = cleaned.toLowerCase();
@@ -1071,6 +1099,9 @@
         }
 
         function renderDashboard() {
+            const equipVal = document.getElementById('filter-equipment').value;
+            const isSpecificDeviceFiltered = equipVal !== 'ALL';
+
             const total = filteredRepairs.length;
             const repairedCount = filteredRepairs.filter((r) => r.status === 'Repaired').length;
             const pendingCount = total - repairedCount;
@@ -1079,28 +1110,54 @@
             document.getElementById('kpi-repaired-count').textContent = repairedCount;
             document.getElementById('kpi-pending-parts-count').textContent = `${pendingCount} Not Repaired / Need parts`;
 
-            const deviceCounts = {};
+            const deviceCategoryCounts = {};
+            const modelCounts = {};
             const issueCounts = {};
             const statusCounts = { 'Repaired': repairedCount, 'Not Repaired/Need to purchase parts': pendingCount };
 
             filteredRepairs.forEach((r) => {
                 const cat = normalizeDeviceCategory(r.equipment);
-                deviceCounts[cat] = (deviceCounts[cat] || 0) + 1;
+                deviceCategoryCounts[cat] = (deviceCategoryCounts[cat] || 0) + 1;
+
+                const mdl = normalizeDeviceModel(r.equipment);
+                modelCounts[mdl] = (modelCounts[mdl] || 0) + 1;
+
                 const iss = normalizeIssueCategory(r.issue);
                 issueCounts[iss] = (issueCounts[iss] || 0) + 1;
             });
 
-            const sortedDevices = Object.entries(deviceCounts).sort((a, b) => b[1] - a[1]);
+            const sortedCategories = Object.entries(deviceCategoryCounts).sort((a, b) => b[1] - a[1]);
+            const sortedModels = Object.entries(modelCounts).sort((a, b) => b[1] - a[1]);
             const sortedIssues = Object.entries(issueCounts).sort((a, b) => b[1] - a[1]);
 
-            document.getElementById('kpi-top-device').textContent = sortedDevices[0]?.[0] || '—';
-            document.getElementById('kpi-top-device-count').textContent = `${sortedDevices[0]?.[1] || 0} units serviced`;
+            const activeDeviceSeries = isSpecificDeviceFiltered ? sortedModels : sortedCategories;
+
+            document.getElementById('chart-device-title').textContent = isSpecificDeviceFiltered
+                ? `Repairs by ${equipVal} Model`
+                : 'Repairs by Device Type / Brand';
+
+            document.getElementById('device-table-heading').textContent = isSpecificDeviceFiltered
+                ? `${equipVal} Model Breakdown`
+                : 'Device Breakdown';
+
+            const modelCard = document.getElementById('model-breakdown-card');
+            if (isSpecificDeviceFiltered) {
+                modelCard.classList.remove('hidden');
+                document.getElementById('chart-model-title').textContent = `${equipVal} Models Breakdown`;
+                document.getElementById('chart-model-subtitle').textContent = `Quantity of each ${equipVal} model recorded in the repair log`;
+                renderModelLegendList(sortedModels);
+            } else {
+                modelCard.classList.add('hidden');
+            }
+
+            document.getElementById('kpi-top-device').textContent = activeDeviceSeries[0]?.[0] || '—';
+            document.getElementById('kpi-top-device-count').textContent = `${activeDeviceSeries[0]?.[1] || 0} units serviced`;
 
             document.getElementById('kpi-top-issue').textContent = sortedIssues[0]?.[0] || '—';
             document.getElementById('kpi-top-issue-count').textContent = `${sortedIssues[0]?.[1] || 0} occurrences`;
 
-            document.getElementById('device-summary-body').innerHTML = sortedDevices.length
-                ? sortedDevices.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
+            document.getElementById('device-summary-body').innerHTML = activeDeviceSeries.length
+                ? activeDeviceSeries.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
                 : '<tr><td colspan="2" class="py-4 text-center text-slate-400">No data</td></tr>';
 
             document.getElementById('issue-summary-body').innerHTML = sortedIssues.length
@@ -1110,9 +1167,34 @@
             document.getElementById('status-summary-body').innerHTML = Object.entries(statusCounts)
                 .map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
 
-            renderCharts(sortedDevices, sortedIssues);
+            renderCharts(activeDeviceSeries, sortedIssues);
             renderMonthlyChart();
-            renderCrossTab(sortedDevices.map((d) => d[0]), sortedIssues.map((i) => i[0]));
+            renderCrossTab(
+                activeDeviceSeries.map((d) => d[0]),
+                sortedIssues.map((i) => i[0]),
+                isSpecificDeviceFiltered
+            );
+        }
+
+        function renderModelLegendList(sortedModels) {
+            const container = document.getElementById('device-models-legend');
+            if (!container) return;
+
+            if (!sortedModels.length) {
+                container.innerHTML = '<p class="text-xs text-slate-400">No models found for the selected filter.</p>';
+                return;
+            }
+
+            container.innerHTML = sortedModels.map(([model, count], idx) => {
+                const hue = Math.round(((idx * 137.508) + 35) % 360);
+                const swatchColor = `hsl(${hue}, 70%, 45%)`;
+                return `
+                    <div class="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+                        <span class="w-3.5 h-3.5 rounded-xs shrink-0 inline-block" style="background-color: ${swatchColor};"></span>
+                        <span class="truncate">${escapeHtml(model)} (${count})</span>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderMonthlyChart() {
@@ -1177,23 +1259,28 @@
             });
         }
 
-        function renderCharts(sortedDevices, sortedIssues) {
-            const palette = sortedIssues.map((_, idx) => `hsl(${Math.round((idx * 137.508) % 360)}, 72%, 44%)`);
+        function renderCharts(activeDeviceSeries, sortedIssues) {
+            const issuePalette = sortedIssues.map((_, idx) => `hsl(${Math.round((idx * 137.508) % 360)}, 72%, 44%)`);
 
             const devCtx = document.getElementById('chart-device-brand');
             if (deviceChartInstance) deviceChartInstance.destroy();
             deviceChartInstance = new Chart(devCtx, {
                 type: 'bar',
                 data: {
-                    labels: sortedDevices.map((d) => d[0]),
+                    labels: activeDeviceSeries.map((d) => d[0]),
                     datasets: [{
                         label: 'Units',
-                        data: sortedDevices.map((d) => d[1]),
+                        data: activeDeviceSeries.map((d) => d[1]),
                         backgroundColor: '#047857',
                         borderRadius: 8
                     }]
                 },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+                    plugins: { legend: { display: false } }
+                }
             });
 
             const issCtx = document.getElementById('chart-repair-issues');
@@ -1201,17 +1288,28 @@
             issueChartInstance = new Chart(issCtx, {
                 type: 'doughnut',
                 data: {
-                    labels: sortedIssues.map((i) => i[0]),
+                    labels: sortedIssues.map(([label, count]) => `${label} (${count})`),
                     datasets: [{
                         data: sortedIssues.map((i) => i[1]),
-                        backgroundColor: palette
+                        backgroundColor: issuePalette
                     }]
                 },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right' } } }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => ` ${sortedIssues[ctx.dataIndex][0]}: ${ctx.parsed} repair${ctx.parsed === 1 ? '' : 's'}`
+                            }
+                        }
+                    }
+                }
             });
         }
 
-        function renderCrossTab(devices, issues) {
+        function renderCrossTab(devices, issues, byModel = false) {
             const head = document.getElementById('crosstab-head');
             const body = document.getElementById('crosstab-body');
             const foot = document.getElementById('crosstab-foot');
@@ -1223,7 +1321,8 @@
                 return;
             }
 
-            head.innerHTML = `<tr><th class="py-2.5 px-3">Device / Brand</th>${issues.map((i) => `<th class="py-2.5 px-3 text-right">${escapeHtml(i)}</th>`).join('')}<th class="py-2.5 px-3 text-right">Total</th></tr>`;
+            const rowLabelHeader = byModel ? 'Device Model' : 'Device / Brand';
+            head.innerHTML = `<tr><th class="py-2.5 px-3">${rowLabelHeader}</th>${issues.map((i) => `<th class="py-2.5 px-3 text-right">${escapeHtml(i)}</th>`).join('')}<th class="py-2.5 px-3 text-right">Total</th></tr>`;
 
             const colTotals = new Array(issues.length).fill(0);
             let grandTotal = 0;
@@ -1231,7 +1330,10 @@
             body.innerHTML = devices.map((dev) => {
                 let rowSum = 0;
                 const cells = issues.map((iss, idx) => {
-                    const cnt = filteredRepairs.filter((r) => normalizeDeviceCategory(r.equipment) === dev && normalizeIssueCategory(r.issue) === iss).length;
+                    const cnt = filteredRepairs.filter((r) => {
+                        const rDevice = byModel ? normalizeDeviceModel(r.equipment) : normalizeDeviceCategory(r.equipment);
+                        return rDevice === dev && normalizeIssueCategory(r.issue) === iss;
+                    }).length;
                     rowSum += cnt;
                     colTotals[idx] += cnt;
                     return `<td class="py-2 px-3 text-right ${cnt ? 'font-semibold text-slate-800' : 'text-slate-300'}">${cnt}</td>`;
