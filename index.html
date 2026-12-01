@@ -346,13 +346,11 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-5">
+            <!-- DEVICE VS. ISSUE CROSS-TABULATION TABLE ONLY -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
                 <div>
                     <h2 class="text-sm font-bold text-slate-800">Device vs. Issue Cross-Tabulation</h2>
                     <p class="text-xs text-slate-500 mt-0.5">Exact intersection of equipment type/brand against diagnosed issues</p>
-                </div>
-                <div class="h-64">
-                    <canvas id="chart-device-issue-stacked"></canvas>
                 </div>
                 <div class="overflow-x-auto border border-slate-200 rounded-xl">
                     <table class="w-full text-xs text-left">
@@ -640,7 +638,6 @@
         let deviceChartInstance = null;
         let issueChartInstance = null;
         let monthlyChartInstance = null;
-        let stackedChartInstance = null;
 
         function isAuthenticated() {
             try {
@@ -1220,13 +1217,11 @@
             const head = document.getElementById('crosstab-head');
             const body = document.getElementById('crosstab-body');
             const foot = document.getElementById('crosstab-foot');
-            const stackedCtx = document.getElementById('chart-device-issue-stacked');
 
             if (!devices.length || !issues.length) {
                 head.innerHTML = '';
                 body.innerHTML = '<tr><td class="p-4 text-center text-slate-400">No cross-tabulation data available</td></tr>';
                 foot.innerHTML = '';
-                if (stackedChartInstance) stackedChartInstance.destroy();
                 return;
             }
 
@@ -1248,26 +1243,6 @@
             }).join('');
 
             foot.innerHTML = `<tr><td class="py-2.5 px-3">Total</td>${colTotals.map((c) => `<td class="py-2.5 px-3 text-right">${c}</td>`).join('')}<td class="py-2.5 px-3 text-right">${grandTotal}</td></tr>`;
-
-            const palette = issues.map((_, idx) => `hsl(${Math.round((idx * 137.508) % 360)}, 72%, 44%)`);
-            if (stackedChartInstance) stackedChartInstance.destroy();
-            stackedChartInstance = new Chart(stackedCtx, {
-                type: 'bar',
-                data: {
-                    labels: devices,
-                    datasets: issues.map((iss, idx) => ({
-                        label: iss,
-                        data: devices.map((dev) => filteredRepairs.filter((r) => normalizeDeviceCategory(r.equipment) === dev && normalizeIssueCategory(r.issue) === iss).length),
-                        backgroundColor: palette[idx % palette.length],
-                        borderRadius: 4
-                    }))
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } }
-                }
-            });
         }
 
         function renderRecordsTable() {
