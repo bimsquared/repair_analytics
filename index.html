@@ -225,6 +225,9 @@
                 <select id="filter-equipment" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="ALL">All Device Types / Brands</option>
                 </select>
+                <select id="filter-issue" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <option value="ALL">All Diagnosed Issues</option>
+                </select>
                 <select id="filter-status" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="ALL">All</option>
                     <option value="Repaired">Repaired</option>
@@ -998,15 +1001,19 @@
         function populateFilterDropdowns() {
             const monthSelect = document.getElementById('filter-month');
             const equipSelect = document.getElementById('filter-equipment');
+            const issueSelect = document.getElementById('filter-issue');
             const prevMonth = monthSelect.value;
             const prevEquip = equipSelect.value;
+            const prevIssue = issueSelect ? issueSelect.value : 'ALL';
 
             const months = new Set();
             const categories = new Set();
+            const issues = new Set();
 
             repairs.forEach((r) => {
                 if (r.date && r.date.length >= 7) months.add(r.date.slice(0, 7));
                 if (r.equipment) categories.add(normalizeDeviceCategory(r.equipment));
+                if (r.issue) issues.add(normalizeIssueCategory(r.issue));
             });
 
             monthSelect.innerHTML = '<option value="ALL">All Months</option>';
@@ -1027,6 +1034,17 @@
                 equipSelect.appendChild(opt);
             });
 
+            if (issueSelect) {
+                issueSelect.innerHTML = '<option value="ALL">All Diagnosed Issues</option>';
+                Array.from(issues).sort().forEach((iss) => {
+                    const opt = document.createElement('option');
+                    opt.value = iss;
+                    opt.textContent = iss;
+                    issueSelect.appendChild(opt);
+                });
+                if (Array.from(issueSelect.options).some((o) => o.value === prevIssue)) issueSelect.value = prevIssue;
+            }
+
             if (Array.from(monthSelect.options).some((o) => o.value === prevMonth)) monthSelect.value = prevMonth;
             if (Array.from(equipSelect.options).some((o) => o.value === prevEquip)) equipSelect.value = prevEquip;
         }
@@ -1034,12 +1052,14 @@
         function applyFilters() {
             const monthVal = document.getElementById('filter-month').value;
             const equipVal = document.getElementById('filter-equipment').value;
+            const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
             const statusVal = document.getElementById('filter-status').value;
             const searchVal = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
 
             filteredRepairs = repairs.filter((r) => {
                 if (monthVal !== 'ALL' && !(r.date || '').startsWith(monthVal)) return false;
                 if (equipVal !== 'ALL' && normalizeDeviceCategory(r.equipment) !== equipVal) return false;
+                if (issueVal !== 'ALL' && normalizeIssueCategory(r.issue) !== issueVal) return false;
                 if (statusVal !== 'ALL' && r.status !== statusVal) return false;
                 if (searchVal) {
                     const hay = `${r.id} ${r.date} ${r.equipment} ${r.serialNumber || ''} ${normalizeIssueCategory(r.issue)} ${r.actionTaken} ${r.technician} ${r.notes || ''} ${r.status}`.toLowerCase();
