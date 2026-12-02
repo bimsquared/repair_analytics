@@ -76,7 +76,7 @@
                 </div>
                 <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-700">Visayas State University</p>
                 <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Repair Analytics &amp; Logbook</h2>
-                <p class="text-xs text-slate-500 mt-1">ICT Equipment Maintenance Portal</p>
+                <p class="text-xs text-slate-500 mt-1">ICT Equipment Maintenance Monitoring</p>
             </div>
 
             <div id="inline-login-box" class="p-6 space-y-4">
@@ -231,6 +231,7 @@
                 <select id="filter-status" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="ALL">All</option>
                     <option value="Repaired">Repaired</option>
+                    <option value="Ongoing">Ongoing</option>
                     <option value="Not Repaired/Need to purchase parts">Not Repaired/Need to purchase parts</option>
                 </select>
             </div>
@@ -262,7 +263,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Repaired Units</p>
                     <p id="kpi-repaired-count" class="text-3xl font-extrabold text-emerald-700 mt-2">0</p>
-                    <p id="kpi-pending-parts-count" class="text-xs text-amber-600 font-medium mt-1">0 Not Repaired / Need parts</p>
+                    <p id="kpi-pending-parts-count" class="text-xs text-amber-600 font-medium mt-1">0 Ongoing • 0 Need parts</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Most Serviced Device</p>
@@ -449,7 +450,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-3 gap-4 text-center">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
                     <div class="p-3 rounded-xl border border-slate-300 bg-slate-50">
                         <p class="text-[11px] font-bold uppercase text-slate-500">Total Units Serviced</p>
                         <p id="rep-kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
@@ -457,6 +458,10 @@
                     <div class="p-3 rounded-xl border border-slate-300 bg-emerald-50/60">
                         <p class="text-[11px] font-bold uppercase text-emerald-800">Repaired Units</p>
                         <p id="rep-kpi-repaired" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
+                    </div>
+                    <div class="p-3 rounded-xl border border-slate-300 bg-sky-50/60">
+                        <p class="text-[11px] font-bold uppercase text-sky-800">Ongoing Repairs</p>
+                        <p id="rep-kpi-ongoing" class="text-2xl font-extrabold text-sky-800 mt-1">0</p>
                     </div>
                     <div class="p-3 rounded-xl border border-slate-300 bg-amber-50/60">
                         <p class="text-[11px] font-bold uppercase text-amber-800">Needs Parts Replacement</p>
@@ -541,6 +546,7 @@
                         <label for="entry-status" class="block text-xs font-semibold text-slate-700 mb-1">Repair Status</label>
                         <select id="entry-status" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
                             <option value="Repaired">Repaired</option>
+                            <option value="Ongoing">Ongoing</option>
                             <option value="Not Repaired/Need to purchase parts">Not Repaired/Need to purchase parts</option>
                         </select>
                     </div>
@@ -877,7 +883,7 @@
                 'no power': 'No Power',
                 'no display': 'No Display',
                 'paper jam': 'Paper Jam',
-                'ups repair': 'UPS battery'
+                'ups repair': 'UPS Repair'
             };
 
             const key = cleaned.toLowerCase();
@@ -1104,16 +1110,21 @@
 
             const total = filteredRepairs.length;
             const repairedCount = filteredRepairs.filter((r) => r.status === 'Repaired').length;
-            const pendingCount = total - repairedCount;
+            const ongoingCount = filteredRepairs.filter((r) => r.status === 'Ongoing').length;
+            const pendingCount = filteredRepairs.filter((r) => r.status !== 'Repaired' && r.status !== 'Ongoing').length;
 
             document.getElementById('kpi-total-repairs').textContent = total;
             document.getElementById('kpi-repaired-count').textContent = repairedCount;
-            document.getElementById('kpi-pending-parts-count').textContent = `${pendingCount} Not Repaired / Need parts`;
+            document.getElementById('kpi-pending-parts-count').textContent = `${ongoingCount} Ongoing • ${pendingCount} Need parts replacement`;
 
             const deviceCategoryCounts = {};
             const modelCounts = {};
             const issueCounts = {};
-            const statusCounts = { 'Repaired': repairedCount, 'Not Repaired/Need to purchase parts': pendingCount };
+            const statusCounts = {
+                'Repaired': repairedCount,
+                'Ongoing': ongoingCount,
+                'Not Repaired/Need to purchase parts': pendingCount
+            };
 
             filteredRepairs.forEach((r) => {
                 const cat = normalizeDeviceCategory(r.equipment);
@@ -1345,6 +1356,16 @@
             foot.innerHTML = `<tr><td class="py-2.5 px-3">Total</td>${colTotals.map((c) => `<td class="py-2.5 px-3 text-right">${c}</td>`).join('')}<td class="py-2.5 px-3 text-right">${grandTotal}</td></tr>`;
         }
 
+        function getStatusBadgeClass(status) {
+            if (status === 'Repaired') {
+                return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            }
+            if (status === 'Ongoing') {
+                return 'bg-sky-50 text-sky-700 border-sky-200';
+            }
+            return 'bg-amber-50 text-amber-700 border-amber-200';
+        }
+
         function renderRecordsTable() {
             const tbody = document.getElementById('records-table-body');
             const emptyState = document.getElementById('empty-state');
@@ -1362,10 +1383,7 @@
 
             emptyState.classList.add('hidden');
             tbody.innerHTML = filteredRepairs.map((r) => {
-                const isRepaired = r.status === 'Repaired';
-                const badgeClass = isRepaired
-                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                    : 'bg-amber-50 text-amber-700 border-amber-200';
+                const badgeClass = getStatusBadgeClass(r.status);
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
                         <td class="py-2.5 px-2.5 font-bold text-xs text-slate-900 whitespace-nowrap">${escapeHtml(r.id)}</td>
@@ -1391,10 +1409,12 @@
         function renderReport() {
             const total = filteredRepairs.length;
             const repaired = filteredRepairs.filter((r) => r.status === 'Repaired').length;
-            const pending = total - repaired;
+            const ongoing = filteredRepairs.filter((r) => r.status === 'Ongoing').length;
+            const pending = filteredRepairs.filter((r) => r.status !== 'Repaired' && r.status !== 'Ongoing').length;
 
             document.getElementById('rep-kpi-total').textContent = total;
             document.getElementById('rep-kpi-repaired').textContent = repaired;
+            document.getElementById('rep-kpi-ongoing').textContent = ongoing;
             document.getElementById('rep-kpi-pending').textContent = pending;
 
             const monthSelect = document.getElementById('filter-month');
@@ -1475,6 +1495,13 @@
             return cells;
         }
 
+        function parseStatusValue(rawStatus) {
+            const val = (rawStatus || '').trim();
+            if (/ongoing|in\s*progress/i.test(val)) return 'Ongoing';
+            if (/not\s*repaired|purchase\s*parts|pending|unrepaired/i.test(val)) return 'Not Repaired/Need to purchase parts';
+            return 'Repaired';
+        }
+
         async function handleCSVImport(event) {
             const file = event.target.files?.[0];
             if (!file) return;
@@ -1541,12 +1568,10 @@
                     }
                 }
 
-                if (!rawStatus && /not repaired|purchase parts|repaired/i.test(notes || '')) {
+                if (!rawStatus && /not repaired|purchase parts|repaired|ongoing/i.test(notes || '')) {
                     rawStatus = notes;
                     notes = '';
                 }
-
-                const isNotRepaired = /not\s*repaired|purchase\s*parts|pending|unrepaired/i.test(rawStatus || '');
 
                 const rec = {
                     id: id || generateNextRepairId(),
@@ -1557,7 +1582,7 @@
                     actionTaken: actionTaken || 'Serviced',
                     technician: technician || 'Cherubim Doque',
                     notes: notes || '',
-                    status: isNotRepaired ? 'Not Repaired/Need to purchase parts' : 'Repaired'
+                    status: parseStatusValue(rawStatus)
                 };
                 await persistRepairRecord(rec);
                 importedCount++;
