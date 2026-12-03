@@ -684,13 +684,19 @@
             const user = (userInput ? userInput.value : '').trim().toLowerCase();
             const pass = passInput ? passInput.value : '';
 
-            if (user === 'admin' && pass === 'ilovevsu') {
+            const validUsers = {
+                admin: 'ilovevsu',
+                sean: 'sean'
+            };
+
+            if (Object.prototype.hasOwnProperty.call(validUsers, user) && validUsers[user] === pass) {
                 if (errorBanner) errorBanner.classList.add('hidden');
                 try {
                     sessionStorage.setItem(SESSION_KEY, 'authenticated');
                 } catch (e) {}
                 hideLoginGate();
-                showToast('Welcome back, Admin!');
+                const displayName = user.charAt(0).toUpperCase() + user.slice(1);
+                showToast(`Welcome back, ${displayName}!`);
             } else {
                 if (errorBanner) errorBanner.classList.remove('hidden');
             }
