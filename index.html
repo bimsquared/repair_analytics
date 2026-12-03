@@ -1271,7 +1271,10 @@
         }
 
         function renderCharts(activeDeviceSeries, sortedIssues) {
-            const issuePalette = sortedIssues.map((_, idx) => `hsl(${Math.round((idx * 137.508) % 360)}, 72%, 44%)`);
+            const issuePalette = sortedIssues.map(([issue], idx) => {
+                if (issue === 'No Display') return '#facc15';
+                return `hsl(${Math.round((idx * 137.508) % 360)}, 72%, 44%)`;
+            });
 
             const devCtx = document.getElementById('chart-device-brand');
             if (deviceChartInstance) deviceChartInstance.destroy();
