@@ -569,6 +569,7 @@
                             <option value="UPS">
                             <option value="Monitor">
                             <option value="Scanner">
+                            <option value="Storage devices">
                         </datalist>
                     </div>
                     <div>
@@ -844,13 +845,40 @@
             const lower = val.toLowerCase();
             if (!val) return 'Unspecified';
 
-            if (lower.includes('epson') && !lower.includes('perfection') && !lower.includes('workforce ds')) return 'Epson printer';
-            if (lower.includes('canon') && !lower.includes('canoscan') && !lower.includes('imageformula')) return 'Canon printer';
-            if ((lower.includes('hp') && (lower.includes('printer') || lower.includes('deskjet') || lower.includes('laserjet') || lower.includes('ink tank') || lower.includes('officejet') || lower.includes('smart tank')))) return 'HP printer';
-            if (lower.includes('brother')) return 'Brother printer';
-            if (lower.includes('printer')) return val;
-
             if (lower.includes('scanner') || lower.includes('canoscan') || lower.includes('imageformula') || lower.includes('perfection') || lower.includes('scansnap')) return 'Scanner';
+
+            if (
+                lower.includes('printer') ||
+                lower.includes('epson') ||
+                lower.includes('canon') ||
+                lower.includes('brother') ||
+                (lower.includes('hp') && (lower.includes('deskjet') || lower.includes('laserjet') || lower.includes('ink tank') || lower.includes('officejet') || lower.includes('smart tank')))
+            ) {
+                return 'Printers';
+            }
+
+            if (
+                lower === 'hdd/external storage' ||
+                lower.includes('hdd') ||
+                lower.includes('ssd') ||
+                lower.includes('external storage') ||
+                lower.includes('external drive') ||
+                lower.includes('hard drive') ||
+                lower.includes('hard disk') ||
+                lower.includes('flash drive') ||
+                lower.includes('thumb drive') ||
+                lower.includes('storage') ||
+                lower.includes('nvme') ||
+                lower.includes('seagate') ||
+                lower.includes('western digital') ||
+                /\bwd\b/.test(lower) ||
+                lower.includes('kingston') ||
+                lower.includes('sandisk') ||
+                lower.includes('transcend')
+            ) {
+                return 'Storage devices';
+            }
+
             if (lower.includes('ups') || lower.includes('apc') || lower.includes('cyberpower') || lower.includes('vertiv') || lower.includes('liebert') || lower.includes('eaton') || lower.includes('tripp lite') || lower.includes('secure')) return 'UPS';
             if (lower.includes('monitor') || lower.includes('aoc') || lower.includes('viewsonic') || lower.includes('benq') || lower.includes('philips') || lower.includes('hkc') || lower.includes('nvision') || lower.includes('koorui') || lower.includes('specterpro') || lower.includes('ultragear') || lower.includes('odyssey') || lower.includes('thinkvision') || lower.includes('proart') || lower.includes('ultrasharp')) return 'Monitor';
 
@@ -859,6 +887,31 @@
             if (lower.includes('desktop') || lower.includes('system unit') || lower.includes('pc') || lower.includes('all-in-one') || lower.includes('aio') || lower.includes('cpu') || lower.includes('tower') || lower.includes('optiplex') || lower.includes('prodesk') || lower.includes('elitedesk') || lower.includes('thinkcentre') || lower.includes('ideacentre') || lower.includes('veriton') || lower.includes('imac') || lower.includes('mac mini')) return 'Desktop';
 
             return val;
+        }
+
+        function normalizePrinterBrand(rawName) {
+            const val = (rawName || '').trim();
+            const lower = val.toLowerCase();
+            if (!val) return 'Other Printers';
+
+            if (lower.includes('epson')) return 'Epson printers';
+            if (lower.includes('brother')) return 'Brother printers';
+            if (lower.includes('canon')) return 'Canon printers';
+            if (lower.includes('hp')) return 'HP printers';
+            if (lower.includes('kyocera')) return 'Kyocera printers';
+            if (lower.includes('ricoh')) return 'Ricoh printers';
+            if (lower.includes('xerox')) return 'Xerox printers';
+            if (lower.includes('samsung')) return 'Samsung printers';
+            if (lower.includes('lexmark')) return 'Lexmark printers';
+            if (lower.includes('pantum')) return 'Pantum printers';
+
+            const firstWord = val.split(/\s+/)[0];
+            if (firstWord && firstWord.toLowerCase() !== 'printer' && firstWord.toLowerCase() !== 'printers') {
+                const formattedBrand = firstWord.charAt(0).toUpperCase() + firstWord.slice(1).toLowerCase();
+                return `${formattedBrand} printers`;
+            }
+
+            return 'Other Printers';
         }
 
         function normalizeDeviceModel(rawName) {
@@ -1045,12 +1098,15 @@
             const prevIssue = issueSelect ? issueSelect.value : 'ALL';
 
             const months = new Set();
-            const categories = new Set();
+            const categoryCounts = {};
             const issues = new Set();
 
             repairs.forEach((r) => {
                 if (r.date && r.date.length >= 7) months.add(r.date.slice(0, 7));
-                if (r.equipment) categories.add(normalizeDeviceCategory(r.equipment));
+                if (r.equipment) {
+                    const cat = normalizeDeviceCategory(r.equipment);
+                    categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+                }
                 if (r.issue) issues.add(normalizeIssueCategory(r.issue));
             });
 
@@ -1065,7 +1121,11 @@
             });
 
             equipSelect.innerHTML = '<option value="ALL">All Device Types / Brands</option>';
-            Array.from(categories).sort().forEach((cat) => {
+            const sortedCategories = Object.entries(categoryCounts).sort((a, b) => {
+                if (b[1] !== a[1]) return b[1] - a[1];
+                return a[0].localeCompare(b[0]);
+            });
+            sortedCategories.forEach(([cat]) => {
                 const opt = document.createElement('option');
                 opt.value = cat;
                 opt.textContent = cat;
@@ -1114,6 +1174,7 @@
         function renderDashboard() {
             const equipVal = document.getElementById('filter-equipment').value;
             const isSpecificDeviceFiltered = equipVal !== 'ALL';
+            const isPrintersFiltered = equipVal === 'Printers';
 
             const total = filteredRepairs.length;
             const repairedCount = filteredRepairs.filter((r) => r.status === 'Repaired').length;
@@ -1125,6 +1186,7 @@
             document.getElementById('kpi-pending-parts-count').textContent = `${ongoingCount} Ongoing • ${pendingCount} Need parts replacement`;
 
             const deviceCategoryCounts = {};
+            const printerBrandCounts = {};
             const modelCounts = {};
             const issueCounts = {};
             const statusCounts = {
@@ -1137,6 +1199,11 @@
                 const cat = normalizeDeviceCategory(r.equipment);
                 deviceCategoryCounts[cat] = (deviceCategoryCounts[cat] || 0) + 1;
 
+                if (isPrintersFiltered) {
+                    const brand = normalizePrinterBrand(r.equipment);
+                    printerBrandCounts[brand] = (printerBrandCounts[brand] || 0) + 1;
+                }
+
                 const mdl = normalizeDeviceModel(r.equipment);
                 modelCounts[mdl] = (modelCounts[mdl] || 0) + 1;
 
@@ -1145,14 +1212,18 @@
             });
 
             const sortedCategories = Object.entries(deviceCategoryCounts).sort((a, b) => b[1] - a[1]);
+            const sortedPrinterBrands = Object.entries(printerBrandCounts).sort((a, b) => b[1] - a[1]);
             const sortedModels = Object.entries(modelCounts).sort((a, b) => b[1] - a[1]);
             const sortedIssues = Object.entries(issueCounts).sort((a, b) => b[1] - a[1]);
 
             const activeDeviceSeries = isSpecificDeviceFiltered ? sortedModels : sortedCategories;
+            const barChartSeries = isPrintersFiltered ? sortedPrinterBrands : activeDeviceSeries;
 
-            document.getElementById('chart-device-title').textContent = isSpecificDeviceFiltered
-                ? `Repairs by ${equipVal} Model`
-                : 'Repairs by Device Type / Brand';
+            document.getElementById('chart-device-title').textContent = isPrintersFiltered
+                ? 'Repairs by Printer Brand'
+                : isSpecificDeviceFiltered
+                    ? `Repairs by ${equipVal} Model`
+                    : 'Repairs by Device Type / Brand';
 
             document.getElementById('device-table-heading').textContent = isSpecificDeviceFiltered
                 ? `${equipVal} Model Breakdown`
@@ -1185,7 +1256,7 @@
             document.getElementById('status-summary-body').innerHTML = Object.entries(statusCounts)
                 .map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
 
-            renderCharts(activeDeviceSeries, sortedIssues);
+            renderCharts(barChartSeries, sortedIssues);
             renderMonthlyChart();
             renderCrossTab(
                 activeDeviceSeries.map((d) => d[0]),
@@ -1324,7 +1395,7 @@
             });
         }
 
-        function renderCharts(activeDeviceSeries, sortedIssues) {
+        function renderCharts(barChartSeries, sortedIssues) {
             const issuePalette = sortedIssues.map(([issue], idx) => {
                 if (issue === 'No Display') return '#facc15';
                 return `hsl(${Math.round((idx * 137.508) % 360)}, 72%, 44%)`;
@@ -1335,10 +1406,10 @@
             deviceChartInstance = new Chart(devCtx, {
                 type: 'bar',
                 data: {
-                    labels: activeDeviceSeries.map((d) => d[0]),
+                    labels: barChartSeries.map((d) => d[0]),
                     datasets: [{
                         label: 'Units',
-                        data: activeDeviceSeries.map((d) => d[1]),
+                        data: barChartSeries.map((d) => d[1]),
                         backgroundColor: '#047857',
                         borderRadius: 8
                     }]
