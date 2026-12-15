@@ -114,7 +114,7 @@
     </script>
 
     <!-- Top Navigation Header (VSU Emerald Green Highlighted Freeze Pane) -->
-    <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white border-b-2 border-amber-400/80 shadow-lg shadow-emerald-950/15 sticky top-0 z-30 no-print">
+    <header id="main-header" class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white border-b-2 border-amber-400/80 shadow-lg shadow-emerald-950/15 sticky top-0 z-30 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-3.5">
                 <div class="w-12 h-12 rounded-full bg-white shadow-md ring-2 ring-amber-400/80 p-0.5 flex items-center justify-center shrink-0">
@@ -216,8 +216,8 @@
     <!-- Main Content Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Filter & Export Toolbar -->
-        <section class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+        <!-- Filter & Export Toolbar (Frozen across Dashboard, Repair Log, and Accomplishment Report) -->
+        <section id="filter-toolbar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3 no-print">
             <div class="flex flex-wrap items-center gap-2.5 flex-1">
                 <select id="filter-month" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="ALL">All Months</option>
@@ -375,7 +375,8 @@
 
         <!-- VIEW 2: REPAIR LOGBOOK TABLE -->
         <div id="view-records" class="hidden space-y-4">
-            <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <!-- Frozen Search & Record Controls Bar -->
+            <div id="records-search-bar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3">
                 <div class="relative flex-1 min-w-[220px]">
                     <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search by ID, device, serial number, issue, action taken, or remarks..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -384,12 +385,6 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <span id="record-count-label" class="text-xs font-semibold text-slate-500">Showing 0 records</span>
-                    <button id="delete-all-btn" onclick="confirmDeleteAllRecords()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-all disabled:opacity-40 disabled:pointer-events-none">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                        </svg>
-                        <span>Delete All</span>
-                    </button>
                 </div>
             </div>
 
@@ -422,7 +417,8 @@
 
         <!-- VIEW 3: PRINTABLE ACCOMPLISHMENT REPORT -->
         <div id="view-report" class="hidden space-y-6">
-            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm no-print">
+            <!-- Frozen Accomplishment Report Preview Action Bar -->
+            <div id="report-action-bar" class="sticky z-20 flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur-xs p-4 rounded-2xl border border-slate-200/90 shadow-md shadow-slate-900/5 no-print">
                 <div>
                     <h2 class="text-sm font-bold text-slate-900">Accomplishment Report Preview</h2>
                     <p class="text-xs text-slate-500">Print-ready summary for Visayas State University ICT repair records</p>
@@ -652,6 +648,7 @@
         let isCloudConnected = false;
         let firestoreMod = null;
         let isLoggingIn = false;
+        let currentActiveView = 'dashboard';
 
         let repairs = [];
         let filteredRepairs = [];
@@ -978,7 +975,29 @@
             return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
         }
 
+        function updateStickyOffsets() {
+            const header = document.getElementById('main-header');
+            const filterBar = document.getElementById('filter-toolbar');
+            const searchBar = document.getElementById('records-search-bar');
+            const reportBar = document.getElementById('report-action-bar');
+            if (!header || !filterBar) return;
+
+            const headerHeight = header.offsetHeight;
+            filterBar.style.top = `${headerHeight + 12}px`;
+
+            const filterHeight = filterBar.offsetHeight;
+            const secondaryTop = `${headerHeight + filterHeight + 24}px`;
+
+            if (searchBar) {
+                searchBar.style.top = currentActiveView === 'records' ? secondaryTop : '';
+            }
+            if (reportBar) {
+                reportBar.style.top = currentActiveView === 'report' ? secondaryTop : '';
+            }
+        }
+
         function switchView(viewName) {
+            currentActiveView = viewName;
             const views = ['dashboard', 'records', 'report'];
             views.forEach((v) => {
                 const el = document.getElementById(`view-${v}`);
@@ -991,6 +1010,7 @@
                     tab.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60';
                 }
             });
+            updateStickyOffsets();
             if (viewName === 'report') renderReport();
         }
 
@@ -1088,27 +1108,6 @@
             modal.classList.add('flex');
         }
 
-        function confirmDeleteAllRecords() {
-            if (!repairs.length) return;
-            const modal = document.getElementById('confirm-modal');
-            document.getElementById('confirm-title').textContent = 'Delete All Repair Logs';
-            document.getElementById('confirm-message').textContent = `Are you sure you want to delete all ${repairs.length} repair records? This action cannot be undone.`;
-            const btn = document.getElementById('confirm-action-btn');
-            btn.onclick = async () => {
-                const ids = repairs.map((r) => r.id);
-                for (const id of ids) {
-                    await removeRepairRecord(id);
-                }
-                repairs = [];
-                populateFilterDropdowns();
-                applyFilters();
-                closeConfirmModal();
-                showToast('All repair records deleted.');
-            };
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
         function closeConfirmModal() {
             const modal = document.getElementById('confirm-modal');
             modal.classList.add('hidden');
@@ -1195,6 +1194,7 @@
             renderDashboard();
             renderRecordsTable();
             renderReport();
+            updateStickyOffsets();
         }
 
         function renderDashboard() {
@@ -1525,10 +1525,8 @@
             const tbody = document.getElementById('records-table-body');
             const emptyState = document.getElementById('empty-state');
             const countLabel = document.getElementById('record-count-label');
-            const deleteAllBtn = document.getElementById('delete-all-btn');
 
             countLabel.textContent = `Showing ${filteredRepairs.length} record${filteredRepairs.length === 1 ? '' : 's'}`;
-            if (deleteAllBtn) deleteAllBtn.disabled = repairs.length === 0;
 
             if (!filteredRepairs.length) {
                 tbody.innerHTML = '';
@@ -1789,10 +1787,13 @@
             }
         });
 
+        window.addEventListener('resize', updateStickyOffsets);
+
         window.addEventListener('DOMContentLoaded', () => {
             if (isAuthenticated()) hideLoginGate();
             populateFilterDropdowns();
             applyFilters();
+            updateStickyOffsets();
             initDatabaseConnection();
         });
     </script>
