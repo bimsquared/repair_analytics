@@ -115,9 +115,9 @@
 
     <!-- Top Navigation Header (VSU Emerald Green Highlighted Freeze Pane) -->
     <header id="main-header" class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white border-b-2 border-amber-400/80 shadow-lg shadow-emerald-950/15 sticky top-0 z-30 no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-full bg-white shadow-md ring-2 ring-amber-400/80 p-0.5 flex items-center justify-center shrink-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full bg-white shadow-md ring-2 ring-amber-400/80 p-0.5 flex items-center justify-center shrink-0">
                     <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visayas State University Seal">
                         <circle cx="100" cy="100" r="98" fill="#ffffff" stroke="#0b5d1e" stroke-width="4"/>
                         <circle cx="100" cy="100" r="93" fill="none" stroke="#0b5d1e" stroke-width="2"/>
@@ -178,42 +178,53 @@
                 </div>
                 <div>
                     <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Visayas State University</p>
-                    <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight leading-tight">Repair Analytics &amp; Logbook</h1>
+                    <h1 class="text-sm sm:text-base font-extrabold text-white tracking-tight leading-tight">Repair Analytics &amp; Logbook</h1>
                 </div>
             </div>
 
-            <!-- Navigation View Switcher -->
-            <nav class="flex flex-wrap items-center bg-emerald-950/60 backdrop-blur-xs p-1 rounded-xl border border-emerald-700/70 gap-0.5">
-                <button id="tab-dashboard" onclick="switchView('dashboard')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-900 shadow-sm">
-                    Dashboard
-                </button>
-                <button id="tab-records" onclick="switchView('records')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60">
-                    Repair Log
-                </button>
-                <button id="tab-network" onclick="switchView('network')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60">
-                    Network Log
-                </button>
-                <button id="tab-report" onclick="switchView('report')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60">
-                    Accomplishment Report
-                </button>
+            <!-- Navigation View Switcher (Separated Dashboard & Logbook Groups) -->
+            <nav class="flex flex-wrap items-center gap-2.5">
+                <!-- Separated Dashboards Group -->
+                <div class="flex flex-wrap items-center bg-emerald-950/65 backdrop-blur-xs p-1 rounded-xl border border-emerald-700/70 gap-2">
+                    <button id="tab-dashboard" onclick="switchView('dashboard')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-emerald-900 shadow-sm cursor-pointer">
+                        Equipment repair dashboard
+                    </button>
+                    <span class="hidden sm:inline-block h-4 w-px bg-emerald-700/80" aria-hidden="true"></span>
+                    <button id="tab-network-dashboard" onclick="switchView('network-dashboard')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60 cursor-pointer">
+                        Network issue dashboard
+                    </button>
+                </div>
+
+                <!-- Logs & Accomplishment Report Group -->
+                <div class="flex flex-wrap items-center bg-emerald-950/65 backdrop-blur-xs p-1 rounded-xl border border-emerald-700/70 gap-1">
+                    <button id="tab-records" onclick="switchView('records')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60 cursor-pointer">
+                        Repair Log
+                    </button>
+                    <button id="tab-network" onclick="switchView('network')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60 cursor-pointer">
+                        Network Log
+                    </button>
+                    <button id="tab-report" onclick="switchView('report')" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60 cursor-pointer">
+                        Accomplishment Report
+                    </button>
+                </div>
             </nav>
 
             <!-- Primary Actions -->
             <div class="flex items-center gap-2">
-                <button onclick="openModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <button onclick="openModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold shadow-sm transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                     </svg>
                     <span>New Repair</span>
                 </button>
-                <button onclick="openNetworkModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-300 hover:bg-sky-200 text-emerald-950 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <button onclick="openNetworkModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-300 hover:bg-sky-200 text-emerald-950 text-xs font-bold shadow-sm transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
                     </svg>
                     <span>Network Requests</span>
                 </button>
-                <button onclick="logoutUser()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-950/60 hover:bg-rose-600/90 text-emerald-100 hover:text-white border border-emerald-700/80 hover:border-rose-500 text-xs sm:text-sm font-semibold transition-all cursor-pointer" title="Sign Out">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <button onclick="logoutUser()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-950/60 hover:bg-rose-600/90 text-emerald-100 hover:text-white border border-emerald-700/80 hover:border-rose-500 text-xs font-semibold transition-all cursor-pointer" title="Sign Out">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
                     </svg>
                     <span class="hidden sm:inline">Logout</span>
@@ -225,7 +236,7 @@
     <!-- Main Content Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Filter & Export Toolbar (Frozen across Dashboard, Repair Log, Network Log, and Accomplishment Report) -->
+        <!-- Filter & Export Toolbar (Frozen across all views) -->
         <section id="filter-toolbar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3 no-print">
             <div class="flex flex-wrap items-center gap-2.5 flex-1">
                 <select id="filter-month" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
@@ -265,13 +276,13 @@
             </div>
         </section>
 
-        <!-- VIEW 1: ANALYTICS DASHBOARD -->
+        <!-- VIEW 1: EQUIPMENT REPAIR DASHBOARD -->
         <div id="view-dashboard" class="space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Repairs &amp; Requests</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Equipment Repairs</p>
                     <p id="kpi-total-repairs" class="text-3xl font-extrabold text-slate-900 mt-2">0</p>
-                    <p class="text-xs text-slate-500 mt-1">Logged service entries</p>
+                    <p class="text-xs text-slate-500 mt-1">Logged equipment repair entries</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Repaired / Completed</p>
@@ -279,12 +290,12 @@
                     <p id="kpi-pending-parts-count" class="text-xs text-amber-600 font-medium mt-1">0 Ongoing • 0 Need parts</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Most Serviced Category</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Most Serviced Device</p>
                     <p id="kpi-top-device" class="text-xl font-extrabold text-slate-900 mt-2 truncate">—</p>
                     <p id="kpi-top-device-count" class="text-xs text-slate-500 mt-1">0 units serviced</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Top Diagnosed Issue</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Top Equipment Issue</p>
                     <p id="kpi-top-issue" class="text-xl font-extrabold text-slate-900 mt-2 truncate">—</p>
                     <p id="kpi-top-issue-count" class="text-xs text-slate-500 mt-1">0 occurrences</p>
                 </div>
@@ -305,12 +316,12 @@
                 </div>
             </div>
 
-            <!-- HORIZONTAL BAR GRAPH: TOP 10 DEPARTMENTS WITH MOST REPAIRS -->
+            <!-- HORIZONTAL BAR GRAPH: TOP 10 DEPARTMENTS WITH MOST EQUIPMENT REPAIRS -->
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 id="chart-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Repairs</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Ranked by total repair volume • Click any bar to filter by department</p>
+                        <h2 id="chart-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Equipment Repairs</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Ranked by equipment repair volume • Click any bar to filter by department</p>
                     </div>
                     <div id="department-filter-pill" class="hidden items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
                         <span id="department-filter-pill-text">Filtered: —</span>
@@ -379,8 +390,8 @@
             <!-- MONTHLY REPAIR ACTIVITY LINE GRAPH -->
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
                 <div>
-                    <h2 class="text-sm font-bold text-slate-800">Monthly Repair Activity</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Total repairs and monthly trends for Clogged Head, Needs Reset, and No Power</p>
+                    <h2 class="text-sm font-bold text-slate-800">Monthly Equipment Repair Activity</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Total equipment repairs and monthly trends for Clogged Head, Needs Reset, and No Power</p>
                 </div>
                 <div class="h-72">
                     <canvas id="chart-monthly-repairs"></canvas>
@@ -399,6 +410,129 @@
                         <tbody id="crosstab-body" class="divide-y divide-slate-100"></tbody>
                         <tfoot id="crosstab-foot" class="bg-slate-100 font-bold text-slate-900 border-t border-slate-200"></tfoot>
                     </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 1B: NETWORK ISSUE DASHBOARD (DEDICATED TO NETWORK REQUESTS ONLY) -->
+        <div id="view-network-dashboard" class="hidden space-y-6">
+            <!-- Network KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl border border-sky-200/80 p-5 shadow-sm">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Total Network Requests</p>
+                    <p id="net-kpi-total" class="text-3xl font-extrabold text-slate-900 mt-2">0</p>
+                    <p class="text-xs text-slate-500 mt-1">Logged via Network Requests</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-sky-200/80 p-5 shadow-sm">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Completed / Ongoing</p>
+                    <p id="net-kpi-completed" class="text-3xl font-extrabold text-emerald-700 mt-2">0</p>
+                    <p id="net-kpi-ongoing" class="text-xs text-sky-700 font-medium mt-1">0 Ongoing requests</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-sky-200/80 p-5 shadow-sm">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">With Job Request</p>
+                    <p id="net-kpi-job-yes" class="text-3xl font-extrabold text-sky-800 mt-2">0</p>
+                    <p id="net-kpi-job-no" class="text-xs text-slate-500 mt-1">0 Without job request</p>
+                </div>
+                <div class="bg-white rounded-2xl border border-sky-200/80 p-5 shadow-sm">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Top Network Issue</p>
+                    <p id="net-kpi-top-issue" class="text-lg font-extrabold text-slate-900 mt-2 truncate">—</p>
+                    <p id="net-kpi-top-issue-count" class="text-xs text-slate-500 mt-1">0 occurrences</p>
+                </div>
+            </div>
+
+            <!-- Network Issue Charts (Bar & Doughnut) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <h2 class="text-sm font-bold text-slate-800 mb-1">Network Requests by Issue Type</h2>
+                    <p class="text-xs text-slate-500 mb-4">Volume comparison across network request categories</p>
+                    <div class="h-64">
+                        <canvas id="chart-network-issue-bar"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <h2 class="text-sm font-bold text-slate-800 mb-1">Network Issue Share</h2>
+                    <p class="text-xs text-slate-500 mb-4">Proportional breakdown of logged network requests</p>
+                    <div class="h-64">
+                        <canvas id="chart-network-issue-doughnut"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top 10 Departments with Most Network Issues (Horizontal Bar Graph) -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 id="chart-network-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Network Issues</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Ranked by network requests &amp; cabling volume • Click any bar to filter by department</p>
+                    </div>
+                    <div id="network-department-filter-pill" class="hidden items-center gap-2 bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold px-3 py-1 rounded-full">
+                        <span id="network-department-filter-pill-text">Filtered: —</span>
+                        <button type="button" onclick="clearDepartmentFilter()" class="text-sky-700 hover:text-sky-950 font-bold leading-none cursor-pointer" title="Clear department filter">&times;</button>
+                    </div>
+                </div>
+                <div id="chart-network-department-wrapper" class="h-80">
+                    <canvas id="chart-network-department-repairs"></canvas>
+                </div>
+                <div id="network-department-empty" class="hidden py-12 text-center">
+                    <p class="text-xs font-semibold text-slate-500">No network issues recorded for the selected filters</p>
+                    <p class="text-[11px] text-slate-400 mt-1">Click "Network Requests" in the top bar to log entries.</p>
+                </div>
+            </div>
+
+            <!-- Network Breakdown Tables -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">Network Issue Breakdown</h3>
+                    <div class="overflow-x-auto max-h-64">
+                        <table class="w-full text-xs text-left">
+                            <thead class="text-slate-400 border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2 px-2">Network Issue</th>
+                                    <th class="py-2 px-2 text-right">Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="net-issue-summary-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">Job Request Breakdown</h3>
+                    <div class="overflow-x-auto max-h-64">
+                        <table class="w-full text-xs text-left">
+                            <thead class="text-slate-400 border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2 px-2">With Job Request</th>
+                                    <th class="py-2 px-2 text-right">Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="net-job-summary-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">Network Status Breakdown</h3>
+                    <div class="overflow-x-auto max-h-64">
+                        <table class="w-full text-xs text-left">
+                            <thead class="text-slate-400 border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2 px-2">Status</th>
+                                    <th class="py-2 px-2 text-right">Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="net-status-summary-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly Network Activity Line Graph -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+                <div>
+                    <h2 class="text-sm font-bold text-slate-800">Monthly Network Request Activity</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Total network requests and monthly trends by network issue category</p>
+                </div>
+                <div class="h-72">
+                    <canvas id="chart-monthly-network"></canvas>
                 </div>
             </div>
         </div>
@@ -794,10 +928,18 @@
 
         let repairs = [];
         let filteredRepairs = [];
+
+        // Equipment Dashboard Chart Instances
         let deviceChartInstance = null;
         let issueChartInstance = null;
         let departmentChartInstance = null;
         let monthlyChartInstance = null;
+
+        // Network Issue Dashboard Chart Instances
+        let networkIssueBarChartInstance = null;
+        let networkIssueDoughnutChartInstance = null;
+        let networkDepartmentChartInstance = null;
+        let monthlyNetworkChartInstance = null;
 
         function isAuthenticated() {
             try {
@@ -984,7 +1126,8 @@
         function isNetworkRecord(record) {
             if (!record) return false;
             return String(record.id || '').toUpperCase().startsWith('NET-') ||
-                normalizeDeviceCategory(record.equipment) === 'Network';
+                normalizeDeviceCategory(record.equipment) === 'Network' ||
+                NETWORK_ISSUES_LIST.includes(normalizeIssueCategory(record.issue));
         }
 
         function normalizeDepartmentName(rawDept) {
@@ -1151,7 +1294,7 @@
             'Paper Jam': '#ea580c',                        // Vibrant Orange (distinct from Needs Reset)
             'No Display': '#facc15',                       // Bright Yellow
             'UPS Repair': '#92400e',                       // Warm Saddle Brown
-            'Network issue': '#059669',                    // Emerald Teal
+            'Network issue': '#0284c7',                    // Sky Blue
             'Urgent Network Issues': '#e11d48',            // Alert Coral Crimson
             'New network cabling/installation': '#4f46e5'  // Indigo Blue
         };
@@ -1196,20 +1339,22 @@
 
         function switchView(viewName) {
             currentActiveView = viewName;
-            const views = ['dashboard', 'records', 'network', 'report'];
+            const views = ['dashboard', 'network-dashboard', 'records', 'network', 'report'];
             views.forEach((v) => {
                 const el = document.getElementById(`view-${v}`);
                 const tab = document.getElementById(`tab-${v}`);
                 if (!el || !tab) return;
                 if (v === viewName) {
                     el.classList.remove('hidden');
-                    tab.className = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-900 shadow-sm';
+                    tab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-emerald-900 shadow-sm cursor-pointer';
                 } else {
                     el.classList.add('hidden');
-                    tab.className = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60';
+                    tab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60 cursor-pointer';
                 }
             });
             updateStickyOffsets();
+            if (viewName === 'dashboard') renderDashboard();
+            if (viewName === 'network-dashboard') renderNetworkDashboard();
             if (viewName === 'report') renderReport();
         }
 
@@ -1510,25 +1655,30 @@
             });
 
             renderDashboard();
+            renderNetworkDashboard();
             renderRecordsTable();
             renderNetworkTable();
             renderReport();
             updateStickyOffsets();
         }
 
+        // =========================================================================
+        // 1. EQUIPMENT REPAIR DASHBOARD (EQUIPMENT REPAIRS ONLY)
+        // =========================================================================
         function renderDashboard() {
+            const equipmentRecords = filteredRepairs.filter((r) => !isNetworkRecord(r));
+
             const equipVal = document.getElementById('filter-equipment').value;
-            const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
             const deptVal = document.getElementById('filter-department')?.value || 'ALL';
-            const isSpecificDeviceFiltered = equipVal !== 'ALL';
+            const isSpecificDeviceFiltered = equipVal !== 'ALL' && equipVal !== 'Network';
             const isPrintersFiltered = equipVal === 'Printers';
 
-            const total = filteredRepairs.length;
-            const repairedOnlyCount = filteredRepairs.filter((r) => r.status === 'Repaired').length;
-            const completedOnlyCount = filteredRepairs.filter((r) => r.status === 'Completed').length;
+            const total = equipmentRecords.length;
+            const repairedOnlyCount = equipmentRecords.filter((r) => r.status === 'Repaired').length;
+            const completedOnlyCount = equipmentRecords.filter((r) => r.status === 'Completed').length;
             const doneCount = repairedOnlyCount + completedOnlyCount;
-            const ongoingCount = filteredRepairs.filter((r) => r.status === 'Ongoing').length;
-            const pendingCount = filteredRepairs.filter((r) => r.status !== 'Repaired' && r.status !== 'Completed' && r.status !== 'Ongoing').length;
+            const ongoingCount = equipmentRecords.filter((r) => r.status === 'Ongoing').length;
+            const pendingCount = equipmentRecords.filter((r) => r.status !== 'Repaired' && r.status !== 'Completed' && r.status !== 'Ongoing').length;
 
             document.getElementById('kpi-total-repairs').textContent = total;
             document.getElementById('kpi-repaired-count').textContent = doneCount;
@@ -1541,12 +1691,11 @@
             const departmentCounts = {};
             const statusCounts = {
                 'Repaired': repairedOnlyCount,
-                'Completed': completedOnlyCount,
                 'Ongoing': ongoingCount,
                 'Not Repaired/Need to purchase parts': pendingCount
             };
 
-            filteredRepairs.forEach((r) => {
+            equipmentRecords.forEach((r) => {
                 const cat = normalizeDeviceCategory(r.equipment);
                 deviceCategoryCounts[cat] = (deviceCategoryCounts[cat] || 0) + 1;
 
@@ -1564,17 +1713,6 @@
                 const dept = normalizeDepartmentName(r.notes);
                 departmentCounts[dept] = (departmentCounts[dept] || 0) + 1;
             });
-
-            // Ensure all 3 network request issue types appear in the Issue pie chart when viewing ALL devices or Network
-            if (equipVal === 'ALL' || equipVal === 'Network') {
-                NETWORK_ISSUES_LIST.forEach((netIssue) => {
-                    if (issueVal === 'ALL' || issueVal === netIssue) {
-                        if (!Object.prototype.hasOwnProperty.call(issueCounts, netIssue)) {
-                            issueCounts[netIssue] = 0;
-                        }
-                    }
-                });
-            }
 
             const sortedCategories = Object.entries(deviceCategoryCounts).sort((a, b) => b[1] - a[1]);
             const sortedPrinterBrands = Object.entries(printerBrandCounts).sort((a, b) => b[1] - a[1]);
@@ -1613,7 +1751,7 @@
             }
 
             const modelCard = document.getElementById('model-breakdown-card');
-            if (isSpecificDeviceFiltered && equipVal !== 'Network') {
+            if (isSpecificDeviceFiltered) {
                 modelCard.classList.remove('hidden');
                 document.getElementById('chart-model-title').textContent = `${equipVal} Models Breakdown`;
                 document.getElementById('chart-model-subtitle').textContent = `Quantity of each ${equipVal} model recorded in the repair log`;
@@ -1625,7 +1763,7 @@
             document.getElementById('kpi-top-device').textContent = activeDeviceSeries[0]?.[0] || '—';
             document.getElementById('kpi-top-device-count').textContent = `${activeDeviceSeries[0]?.[1] || 0} units serviced`;
 
-            const topLoggedIssue = sortedIssues.find(([, cnt]) => cnt > 0) || sortedIssues[0];
+            const topLoggedIssue = sortedIssues[0];
             document.getElementById('kpi-top-issue').textContent = topLoggedIssue?.[0] || '—';
             document.getElementById('kpi-top-issue-count').textContent = `${topLoggedIssue?.[1] || 0} occurrences`;
 
@@ -1642,12 +1780,269 @@
 
             renderCharts(barChartSeries, sortedIssues);
             renderDepartmentChart(sortedDepartments, deptVal);
-            renderMonthlyChart();
+            renderMonthlyChart(equipmentRecords);
             renderCrossTab(
+                equipmentRecords,
                 activeDeviceSeries.map((d) => d[0]),
                 sortedIssues.filter(([, cnt]) => cnt > 0).map((i) => i[0]),
                 isSpecificDeviceFiltered
             );
+        }
+
+        // =========================================================================
+        // 2. NETWORK ISSUE DASHBOARD (NETWORK REQUESTS ONLY)
+        // =========================================================================
+        function renderNetworkDashboard() {
+            const networkRecords = filteredRepairs.filter((r) => isNetworkRecord(r));
+            const deptVal = document.getElementById('filter-department')?.value || 'ALL';
+            const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
+
+            const total = networkRecords.length;
+            const completedCount = networkRecords.filter((r) => r.status === 'Completed' || r.status === 'Repaired').length;
+            const ongoingCount = networkRecords.filter((r) => r.status === 'Ongoing').length;
+            const jobYesCount = networkRecords.filter((r) => (r.withJobRequest || '').trim() === 'Yes').length;
+            const jobNoCount = networkRecords.filter((r) => (r.withJobRequest || '').trim() === 'No').length;
+
+            document.getElementById('net-kpi-total').textContent = total;
+            document.getElementById('net-kpi-completed').textContent = completedCount;
+            document.getElementById('net-kpi-ongoing').textContent = `${ongoingCount} Ongoing request${ongoingCount === 1 ? '' : 's'}`;
+            document.getElementById('net-kpi-job-yes').textContent = jobYesCount;
+            document.getElementById('net-kpi-job-no').textContent = `${jobNoCount} Without job request`;
+
+            const issueCounts = {};
+            NETWORK_ISSUES_LIST.forEach((iss) => {
+                if (issueVal === 'ALL' || issueVal === iss) {
+                    issueCounts[iss] = 0;
+                }
+            });
+
+            const departmentCounts = {};
+            networkRecords.forEach((r) => {
+                const iss = normalizeIssueCategory(r.issue);
+                issueCounts[iss] = (issueCounts[iss] || 0) + 1;
+
+                const dept = normalizeDepartmentName(r.notes);
+                departmentCounts[dept] = (departmentCounts[dept] || 0) + 1;
+            });
+
+            const sortedIssues = Object.entries(issueCounts).sort((a, b) => {
+                if (b[1] !== a[1]) return b[1] - a[1];
+                return a[0].localeCompare(b[0]);
+            });
+            const sortedNetworkDepartments = Object.entries(departmentCounts).sort((a, b) => {
+                if (b[1] !== a[1]) return b[1] - a[1];
+                return a[0].localeCompare(b[0]);
+            });
+
+            const topLoggedIssue = sortedIssues.find(([, cnt]) => cnt > 0) || sortedIssues[0];
+            document.getElementById('net-kpi-top-issue').textContent = (topLoggedIssue && topLoggedIssue[1] > 0) ? topLoggedIssue[0] : '—';
+            document.getElementById('net-kpi-top-issue-count').textContent = `${(topLoggedIssue && topLoggedIssue[1]) || 0} occurrence${topLoggedIssue?.[1] === 1 ? '' : 's'}`;
+
+            const netDeptPill = document.getElementById('network-department-filter-pill');
+            const netDeptPillText = document.getElementById('network-department-filter-pill-text');
+            if (deptVal !== 'ALL') {
+                netDeptPill.classList.remove('hidden');
+                netDeptPill.classList.add('inline-flex');
+                netDeptPillText.textContent = `Department: ${deptVal}`;
+            } else {
+                netDeptPill.classList.add('hidden');
+                netDeptPill.classList.remove('inline-flex');
+            }
+
+            document.getElementById('net-issue-summary-body').innerHTML = sortedIssues.length
+                ? sortedIssues.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
+                : '<tr><td colspan="2" class="py-4 text-center text-slate-400">No data</td></tr>';
+
+            document.getElementById('net-job-summary-body').innerHTML = [
+                ['Yes (With Job Request)', jobYesCount],
+                ['No (Without Job Request)', jobNoCount]
+            ].map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
+
+            document.getElementById('net-status-summary-body').innerHTML = [
+                ['Completed', completedCount],
+                ['Ongoing', ongoingCount]
+            ].map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
+
+            renderNetworkIssueCharts(sortedIssues);
+            renderNetworkDepartmentChart(sortedNetworkDepartments, deptVal);
+            renderMonthlyNetworkChart(networkRecords);
+        }
+
+        function renderNetworkIssueCharts(sortedIssues) {
+            const palette = sortedIssues.map(([issue], idx) => getIssueColor(issue, idx));
+
+            const barCtx = document.getElementById('chart-network-issue-bar');
+            if (barCtx) {
+                if (networkIssueBarChartInstance) networkIssueBarChartInstance.destroy();
+                networkIssueBarChartInstance = new Chart(barCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: sortedIssues.map((i) => i[0]),
+                        datasets: [{
+                            label: 'Network Requests',
+                            data: sortedIssues.map((i) => i[1]),
+                            backgroundColor: palette,
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, ticks: { precision: 0 } }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+
+            const doughnutCtx = document.getElementById('chart-network-issue-doughnut');
+            if (doughnutCtx) {
+                if (networkIssueDoughnutChartInstance) networkIssueDoughnutChartInstance.destroy();
+                networkIssueDoughnutChartInstance = new Chart(doughnutCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: sortedIssues.map(([label, count]) => `${label} (${count})`),
+                        datasets: [{
+                            data: sortedIssues.map((i) => i[1]),
+                            backgroundColor: palette,
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    boxWidth: 14,
+                                    padding: 10,
+                                    font: { size: 11, weight: '500' }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => ` ${sortedIssues[ctx.dataIndex][0]}: ${ctx.parsed} request${ctx.parsed === 1 ? '' : 's'}`
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        function renderMonthlyNetworkChart(networkRecords) {
+            const monthlyCtx = document.getElementById('chart-monthly-network');
+            if (!monthlyCtx) return;
+
+            const trackedNetIssues = [
+                { key: 'Network issue', color: '#0284c7', bg: 'rgba(2, 132, 199, 0.08)' },
+                { key: 'Urgent Network Issues', color: '#e11d48', bg: 'rgba(225, 29, 72, 0.08)' },
+                { key: 'New network cabling/installation', color: '#4f46e5', bg: 'rgba(79, 70, 229, 0.08)' }
+            ];
+
+            const monthMap = {};
+            networkRecords.forEach((r) => {
+                if (!r.date || r.date.length < 7) return;
+                const ym = r.date.slice(0, 7);
+                if (!monthMap[ym]) {
+                    monthMap[ym] = {
+                        total: 0,
+                        'Network issue': 0,
+                        'Urgent Network Issues': 0,
+                        'New network cabling/installation': 0
+                    };
+                }
+                monthMap[ym].total += 1;
+                const normalizedIssue = normalizeIssueCategory(r.issue);
+                if (Object.prototype.hasOwnProperty.call(monthMap[ym], normalizedIssue)) {
+                    monthMap[ym][normalizedIssue] += 1;
+                }
+            });
+
+            const sortedMonths = Object.keys(monthMap).sort();
+
+            if (!sortedMonths.length) {
+                if (monthlyNetworkChartInstance) {
+                    monthlyNetworkChartInstance.destroy();
+                    monthlyNetworkChartInstance = null;
+                }
+                return;
+            }
+
+            const labels = sortedMonths.map((ym) => {
+                const [yr, mo] = ym.split('-');
+                const dt = new Date(Number(yr), Number(mo) - 1, 1);
+                return dt.toLocaleDateString('en-US', { year: 'numeric', month: 'short' });
+            });
+
+            const datasets = [
+                {
+                    label: 'Total Network Requests',
+                    data: sortedMonths.map((ym) => monthMap[ym].total),
+                    borderColor: '#0369a1',
+                    backgroundColor: 'rgba(3, 105, 161, 0.12)',
+                    borderWidth: 2.5,
+                    pointBackgroundColor: '#0369a1',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    fill: true,
+                    tension: 0.3
+                },
+                ...trackedNetIssues.map((item) => ({
+                    label: item.key,
+                    data: sortedMonths.map((ym) => monthMap[ym][item.key]),
+                    borderColor: item.color,
+                    backgroundColor: item.bg,
+                    borderWidth: 2,
+                    pointBackgroundColor: item.color,
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 1.5,
+                    pointRadius: 3.5,
+                    pointHoverRadius: 5.5,
+                    fill: false,
+                    tension: 0.3
+                }))
+            ];
+
+            if (monthlyNetworkChartInstance) monthlyNetworkChartInstance.destroy();
+            monthlyNetworkChartInstance = new Chart(monthlyCtx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { precision: 0 }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                boxWidth: 8,
+                                padding: 14,
+                                font: { size: 11, weight: '600' }
+                            }
+                        }
+                    }
+                }
+            });
         }
 
         function renderDepartmentChart(sortedDepartments, activeDeptFilter) {
@@ -1666,7 +2061,7 @@
                 data: {
                     labels: top10Departments.map((d) => d[0]),
                     datasets: [{
-                        label: 'Repairs',
+                        label: 'Equipment Repairs',
                         data: top10Departments.map((d) => d[1]),
                         backgroundColor: top10Departments.map(([dept], idx) => {
                             if (activeDeptFilter !== 'ALL' && dept === activeDeptFilter) return '#d97706';
@@ -1728,6 +2123,99 @@
             });
         }
 
+        function renderNetworkDepartmentChart(sortedNetworkDepartments, activeDeptFilter) {
+            const netDeptCtx = document.getElementById('chart-network-department-repairs');
+            const wrapper = document.getElementById('chart-network-department-wrapper');
+            const emptyBox = document.getElementById('network-department-empty');
+            if (!netDeptCtx || !wrapper || !emptyBox) return;
+
+            const top10NetworkDepts = sortedNetworkDepartments.slice(0, 10);
+
+            if (!top10NetworkDepts.length) {
+                if (networkDepartmentChartInstance) {
+                    networkDepartmentChartInstance.destroy();
+                    networkDepartmentChartInstance = null;
+                }
+                wrapper.classList.add('hidden');
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            wrapper.classList.remove('hidden');
+            emptyBox.classList.add('hidden');
+
+            const dynamicHeight = Math.max(220, top10NetworkDepts.length * 34 + 48);
+            wrapper.style.height = `${dynamicHeight}px`;
+
+            if (networkDepartmentChartInstance) networkDepartmentChartInstance.destroy();
+
+            networkDepartmentChartInstance = new Chart(netDeptCtx, {
+                type: 'bar',
+                data: {
+                    labels: top10NetworkDepts.map((d) => d[0]),
+                    datasets: [{
+                        label: 'Network Issues',
+                        data: top10NetworkDepts.map((d) => d[1]),
+                        backgroundColor: top10NetworkDepts.map(([dept], idx) => {
+                            if (activeDeptFilter !== 'ALL' && dept === activeDeptFilter) return '#d97706';
+                            if (idx === 0) return '#0369a1';
+                            return '#0ea5e9';
+                        }),
+                        hoverBackgroundColor: '#0284c7',
+                        borderRadius: 6,
+                        barThickness: 20
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onClick: (_, elements) => {
+                        if (!elements.length) return;
+                        const idx = elements[0].index;
+                        const clickedDept = top10NetworkDepts[idx]?.[0];
+                        const deptSelect = document.getElementById('filter-department');
+                        if (!clickedDept || !deptSelect) return;
+
+                        if (deptSelect.value === clickedDept) {
+                            deptSelect.value = 'ALL';
+                        } else if (Array.from(deptSelect.options).some((o) => o.value === clickedDept)) {
+                            deptSelect.value = clickedDept;
+                        }
+                        applyFilters();
+                    },
+                    onHover: (event, elements) => {
+                        if (event?.native?.target) {
+                            event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { precision: 0 },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        y: {
+                            ticks: {
+                                autoSkip: false,
+                                font: { size: 11, weight: '600' },
+                                color: '#334155'
+                            },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.parsed.x} network request${ctx.parsed.x === 1 ? '' : 's'} (click to filter)`
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
         function renderModelLegendList(sortedModels, colorByPrinterBrand = false) {
             const container = document.getElementById('device-models-legend');
             if (!container) return;
@@ -1750,7 +2238,7 @@
             }).join('');
         }
 
-        function renderMonthlyChart() {
+        function renderMonthlyChart(equipmentRecords) {
             const monthlyCtx = document.getElementById('chart-monthly-repairs');
             if (!monthlyCtx) return;
 
@@ -1761,7 +2249,7 @@
             ];
 
             const monthMap = {};
-            filteredRepairs.forEach((r) => {
+            equipmentRecords.forEach((r) => {
                 if (!r.date || r.date.length < 7) return;
                 const ym = r.date.slice(0, 7);
                 if (!monthMap[ym]) {
@@ -1782,7 +2270,10 @@
             const sortedMonths = Object.keys(monthMap).sort();
 
             if (!sortedMonths.length) {
-                if (monthlyChartInstance) monthlyChartInstance.destroy();
+                if (monthlyChartInstance) {
+                    monthlyChartInstance.destroy();
+                    monthlyChartInstance = null;
+                }
                 return;
             }
 
@@ -1918,7 +2409,7 @@
             });
         }
 
-        function renderCrossTab(devices, issues, byModel = false) {
+        function renderCrossTab(recordsSubset, devices, issues, byModel = false) {
             const head = document.getElementById('crosstab-head');
             const body = document.getElementById('crosstab-body');
             const foot = document.getElementById('crosstab-foot');
@@ -1939,7 +2430,7 @@
             body.innerHTML = devices.map((dev) => {
                 let rowSum = 0;
                 const cells = issues.map((iss, idx) => {
-                    const cnt = filteredRepairs.filter((r) => {
+                    const cnt = recordsSubset.filter((r) => {
                         const rDevice = byModel ? normalizeDeviceModel(r.equipment) : normalizeDeviceCategory(r.equipment);
                         return rDevice === dev && normalizeIssueCategory(r.issue) === iss;
                     }).length;
@@ -2246,11 +2737,11 @@
                     notes = '';
                 }
 
-                const isNet = String(id || '').toUpperCase().startsWith('NET-') || normalizeDeviceCategory(equipment) === 'Network';
+                const isNet = String(id || '').toUpperCase().startsWith('NET-') || normalizeDeviceCategory(equipment) === 'Network' || NETWORK_ISSUES_LIST.includes(normalizeIssueCategory(issue));
                 const rec = {
                     id: id || (isNet ? generateNextNetworkId() : generateNextRepairId()),
                     date: normalizeCSVDate(date),
-                    equipment: equipment || 'Unspecified',
+                    equipment: equipment || (isNet ? 'Network' : 'Unspecified'),
                     serialNumber: serialNumber || '',
                     withJobRequest: withJobRequest || '',
                     issue: normalizeIssueCategory(issue),
