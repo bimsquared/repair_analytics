@@ -378,7 +378,7 @@
             <!-- Frozen Search & Record Controls Bar -->
             <div id="records-search-bar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3">
                 <div class="relative flex-1 min-w-[220px]">
-                    <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search by ID, device, serial number, issue, action taken, or remarks..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search by ID, device, serial number, issue, action taken, or department..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
@@ -400,7 +400,7 @@
                                 <th class="py-2.5 px-2.5">Issue</th>
                                 <th class="py-2.5 px-2.5">Action Taken</th>
                                 <th class="py-2.5 px-2.5">Technician</th>
-                                <th class="py-2.5 px-2.5">Remarks</th>
+                                <th class="py-2.5 px-2.5">Department</th>
                                 <th class="py-2.5 px-2.5">Status</th>
                                 <th class="py-2.5 px-2.5 text-right">Actions</th>
                             </tr>
@@ -598,8 +598,8 @@
                     <input type="text" id="entry-action" required placeholder="Describe troubleshooting or repair performed" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
                 </div>
                 <div>
-                    <label for="entry-notes" class="block text-xs font-semibold text-slate-700 mb-1">Remarks (Optional)</label>
-                    <input type="text" id="entry-notes" placeholder="Office/Department or parts needed" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <label for="entry-notes" class="block text-xs font-semibold text-slate-700 mb-1">Department (Optional)</label>
+                    <input type="text" id="entry-notes" placeholder="Office/Department" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
                 </div>
                 <div class="pt-2 flex items-center justify-end gap-2">
                     <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">Cancel</button>
@@ -1675,7 +1675,7 @@
                 issue: hasHeader ? firstRow.findIndex((h) => h.includes('issue') || h.includes('problem')) : -1,
                 action: hasHeader ? firstRow.findIndex((h) => h.includes('action')) : -1,
                 tech: hasHeader ? firstRow.findIndex((h) => h.includes('tech')) : -1,
-                notes: hasHeader ? firstRow.findIndex((h) => h.includes('remark') || h.includes('note')) : -1,
+                notes: hasHeader ? firstRow.findIndex((h) => h.includes('remark') || h.includes('note') || h.includes('department')) : -1,
                 status: hasHeader ? firstRow.findIndex((h) => h.includes('status')) : -1
             };
 
@@ -1746,7 +1746,7 @@
         }
 
         function exportToCSV() {
-            const headers = ['Repair ID', 'Date', 'Device / Brand', 'Serial Number', 'Issue', 'Action Taken', 'Technician', 'Remarks', 'Status'];
+            const headers = ['Repair ID', 'Date', 'Device / Brand', 'Serial Number', 'Issue', 'Action Taken', 'Technician', 'Department', 'Status'];
             const rows = filteredRepairs.map((r) => [
                 r.id, r.date, r.equipment, r.serialNumber || '', normalizeIssueCategory(r.issue), r.actionTaken, r.technician, r.notes || '', r.status
             ].map((val) => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
