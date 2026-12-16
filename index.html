@@ -183,25 +183,34 @@
             </div>
 
             <!-- Navigation View Switcher -->
-            <nav class="flex items-center bg-emerald-950/60 backdrop-blur-xs p-1 rounded-xl border border-emerald-700/70">
-                <button id="tab-dashboard" onclick="switchView('dashboard')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-900 shadow-sm">
+            <nav class="flex flex-wrap items-center bg-emerald-950/60 backdrop-blur-xs p-1 rounded-xl border border-emerald-700/70 gap-0.5">
+                <button id="tab-dashboard" onclick="switchView('dashboard')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-900 shadow-sm">
                     Dashboard
                 </button>
-                <button id="tab-records" onclick="switchView('records')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60">
+                <button id="tab-records" onclick="switchView('records')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60">
                     Repair Log
                 </button>
-                <button id="tab-report" onclick="switchView('report')" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60">
+                <button id="tab-network" onclick="switchView('network')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60">
+                    Network Log
+                </button>
+                <button id="tab-report" onclick="switchView('report')" class="px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60">
                     Accomplishment Report
                 </button>
             </nav>
 
             <!-- Primary Actions -->
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-2">
                 <button onclick="openModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                     </svg>
                     <span>New Repair</span>
+                </button>
+                <button onclick="openNetworkModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-300 hover:bg-sky-200 text-emerald-950 text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+                    </svg>
+                    <span>Network Requests</span>
                 </button>
                 <button onclick="logoutUser()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-950/60 hover:bg-rose-600/90 text-emerald-100 hover:text-white border border-emerald-700/80 hover:border-rose-500 text-xs sm:text-sm font-semibold transition-all cursor-pointer" title="Sign Out">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -216,7 +225,7 @@
     <!-- Main Content Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Filter & Export Toolbar (Frozen across Dashboard, Repair Log, and Accomplishment Report) -->
+        <!-- Filter & Export Toolbar (Frozen across Dashboard, Repair Log, Network Log, and Accomplishment Report) -->
         <section id="filter-toolbar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3 no-print">
             <div class="flex flex-wrap items-center gap-2.5 flex-1">
                 <select id="filter-month" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
@@ -234,6 +243,7 @@
                 <select id="filter-status" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="ALL">All Statuses</option>
                     <option value="Repaired">Repaired</option>
+                    <option value="Completed">Completed</option>
                     <option value="Ongoing">Ongoing</option>
                     <option value="Not Repaired/Need to purchase parts">Not Repaired/Need to purchase parts</option>
                 </select>
@@ -259,17 +269,17 @@
         <div id="view-dashboard" class="space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Repairs</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Repairs &amp; Requests</p>
                     <p id="kpi-total-repairs" class="text-3xl font-extrabold text-slate-900 mt-2">0</p>
                     <p class="text-xs text-slate-500 mt-1">Logged service entries</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Repaired Units</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Repaired / Completed</p>
                     <p id="kpi-repaired-count" class="text-3xl font-extrabold text-emerald-700 mt-2">0</p>
                     <p id="kpi-pending-parts-count" class="text-xs text-amber-600 font-medium mt-1">0 Ongoing • 0 Need parts</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Most Serviced Device</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Most Serviced Category</p>
                     <p id="kpi-top-device" class="text-xl font-extrabold text-slate-900 mt-2 truncate">—</p>
                     <p id="kpi-top-device-count" class="text-xs text-slate-500 mt-1">0 units serviced</p>
                 </div>
@@ -289,17 +299,17 @@
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
                     <h2 id="chart-issue-title" class="text-sm font-bold text-slate-800 mb-4">Repairs by Diagnosed Issue</h2>
-                    <div class="h-64">
+                    <div class="h-72">
                         <canvas id="chart-repair-issues"></canvas>
                     </div>
                 </div>
             </div>
 
-            <!-- HORIZONTAL BAR GRAPH: TOP DEPARTMENTS WITH MOST REPAIRS -->
+            <!-- HORIZONTAL BAR GRAPH: TOP 10 DEPARTMENTS WITH MOST REPAIRS -->
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h2 id="chart-department-title" class="text-sm font-bold text-slate-800">Top Departments with Most Repairs</h2>
+                        <h2 id="chart-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Repairs</h2>
                         <p class="text-xs text-slate-500 mt-0.5">Ranked by total repair volume • Click any bar to filter by department</p>
                     </div>
                     <div id="department-filter-pill" class="hidden items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
@@ -398,13 +408,13 @@
             <!-- Frozen Search & Record Controls Bar -->
             <div id="records-search-bar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3">
                 <div class="relative flex-1 min-w-[220px]">
-                    <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search by ID, device, serial number, issue, action taken, or department..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <input type="text" id="search-input" oninput="applyFilters()" placeholder="Search repair log by ID, device, serial number, issue, action taken, or department..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
                 </div>
                 <div class="flex items-center gap-3">
-                    <span id="record-count-label" class="text-xs font-semibold text-slate-500">Showing 0 records</span>
+                    <span id="record-count-label" class="text-xs font-semibold text-slate-500">Showing 0 repair records</span>
                 </div>
             </div>
 
@@ -430,12 +440,56 @@
                 </div>
                 <div id="empty-state" class="hidden py-12 px-4 text-center">
                     <p class="text-sm font-semibold text-slate-700">No repair records found</p>
-                    <p class="text-xs text-slate-400 mt-1">Click "New Repair" in the top bar to log your first entry.</p>
+                    <p class="text-xs text-slate-400 mt-1">Click "New Repair" in the top bar to log an equipment repair entry.</p>
                 </div>
             </div>
         </div>
 
-        <!-- VIEW 3: PRINTABLE ACCOMPLISHMENT REPORT -->
+        <!-- VIEW 3: NETWORK LOG TABLE (DEDICATED FOR NETWORK REQUESTS) -->
+        <div id="view-network" class="hidden space-y-4">
+            <!-- Frozen Search & Network Request Controls Bar -->
+            <div id="network-search-bar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-sky-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3">
+                <div class="relative flex-1 min-w-[220px]">
+                    <input type="text" id="network-search-input" oninput="applyFilters()" placeholder="Search network log by Request ID, issue, job request, technician, action taken, or department/office..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                    </svg>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="network-count-label" class="text-xs font-semibold text-sky-800">Showing 0 network requests</span>
+                    <button onclick="openNetworkModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer">
+                        <span>+ Add Network Request</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-sky-50/70 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                            <tr>
+                                <th class="py-2.5 px-3">Request ID</th>
+                                <th class="py-2.5 px-3">Date</th>
+                                <th class="py-2.5 px-3">Issue</th>
+                                <th class="py-2.5 px-3">With Job Request</th>
+                                <th class="py-2.5 px-3">Action Taken</th>
+                                <th class="py-2.5 px-3">Technician</th>
+                                <th class="py-2.5 px-3">Department / Office</th>
+                                <th class="py-2.5 px-3">Repair Status</th>
+                                <th class="py-2.5 px-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="network-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="network-empty-state" class="hidden py-12 px-4 text-center">
+                    <p class="text-sm font-semibold text-slate-700">No network requests found</p>
+                    <p class="text-xs text-slate-400 mt-1">Click "Network Requests" in the top bar to log a network issue or cabling/installation request.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: PRINTABLE ACCOMPLISHMENT REPORT -->
         <div id="view-report" class="hidden space-y-6">
             <!-- Frozen Accomplishment Report Preview Action Bar -->
             <div id="report-action-bar" class="sticky z-20 flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur-xs p-4 rounded-2xl border border-slate-200/90 shadow-md shadow-slate-900/5 no-print">
@@ -473,7 +527,7 @@
                         <p id="rep-kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
                     </div>
                     <div class="p-3 rounded-xl border border-slate-300 bg-emerald-50/60">
-                        <p class="text-[11px] font-bold uppercase text-emerald-800">Repaired Units</p>
+                        <p class="text-[11px] font-bold uppercase text-emerald-800">Repaired / Completed</p>
                         <p id="rep-kpi-repaired" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
                     </div>
                     <div class="p-3 rounded-xl border border-slate-300 bg-sky-50/60">
@@ -624,6 +678,74 @@
                 <div class="pt-2 flex items-center justify-end gap-2">
                     <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">Cancel</button>
                     <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm">Save Repair</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD / EDIT NETWORK REQUEST MODAL -->
+    <div id="network-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-sky-50 border-b border-sky-100 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-sky-600 text-white flex items-center justify-center">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+                        </svg>
+                    </span>
+                    <h3 id="network-modal-title" class="text-base font-bold text-slate-900">Log Network Request</h3>
+                </div>
+                <button onclick="closeNetworkModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold leading-none">&times;</button>
+            </div>
+            <form id="network-form" onsubmit="handleNetworkFormSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="net-entry-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="net-entry-date" class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+                        <input type="date" id="net-entry-date" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                    </div>
+                    <div>
+                        <label for="net-entry-status" class="block text-xs font-semibold text-slate-700 mb-1">Repair Status</label>
+                        <select id="net-entry-status" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                            <option value="Completed">Completed</option>
+                            <option value="Ongoing">Ongoing</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="net-entry-issue" class="block text-xs font-semibold text-slate-700 mb-1">Issue</label>
+                        <select id="net-entry-issue" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                            <option value="" disabled selected>Select issue...</option>
+                            <option value="Network issue">Network issue</option>
+                            <option value="New network cabling/installation">New network cabling/installation</option>
+                            <option value="Urgent Network Issues">Urgent Network Issues</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="net-entry-job-request" class="block text-xs font-semibold text-slate-700 mb-1">With Job Request</label>
+                        <select id="net-entry-job-request" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                            <option value="" disabled selected>Select option...</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label for="net-entry-tech" class="block text-xs font-semibold text-slate-700 mb-1">Technician</label>
+                    <input type="text" id="net-entry-tech" value="" required placeholder="Enter technician name" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                </div>
+                <div>
+                    <label for="net-entry-action" class="block text-xs font-semibold text-slate-700 mb-1">Action Taken</label>
+                    <input type="text" id="net-entry-action" required placeholder="Describe network troubleshooting or cabling performed" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                </div>
+                <div>
+                    <label for="net-entry-notes" class="block text-xs font-semibold text-slate-700 mb-1">Department / Office</label>
+                    <input type="text" id="net-entry-notes" required placeholder="Enter Department or Office" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeNetworkModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-semibold shadow-sm">Save Network Request</button>
                 </div>
             </form>
         </div>
@@ -806,6 +928,7 @@
                     status: recordData.status,
                     equipment: recordData.equipment,
                     serialNumber: recordData.serialNumber || '',
+                    withJobRequest: recordData.withJobRequest || '',
                     issue: recordData.issue,
                     actionTaken: recordData.actionTaken,
                     technician: recordData.technician,
@@ -858,6 +981,12 @@
             });
         }
 
+        function isNetworkRecord(record) {
+            if (!record) return false;
+            return String(record.id || '').toUpperCase().startsWith('NET-') ||
+                normalizeDeviceCategory(record.equipment) === 'Network';
+        }
+
         function normalizeDepartmentName(rawDept) {
             const cleaned = (rawDept || '').trim().replace(/\s+/g, ' ');
             return cleaned || 'Unspecified';
@@ -867,6 +996,8 @@
             const val = (rawName || '').trim();
             const lower = val.toLowerCase();
             if (!val) return 'Unspecified';
+
+            if (lower === 'network' || lower.includes('network')) return 'Network';
 
             if (lower.includes('scanner') || lower.includes('canoscan') || lower.includes('imageformula') || lower.includes('perfection') || lower.includes('scansnap')) return 'Scanner';
 
@@ -992,7 +1123,10 @@
                 'no power': 'No Power',
                 'no display': 'No Display',
                 'paper jam': 'Paper Jam',
-                'ups repair': 'UPS Repair'
+                'ups repair': 'UPS Repair',
+                'network issue': 'Network issue',
+                'new network cabling/installation': 'New network cabling/installation',
+                'urgent network issues': 'Urgent Network Issues'
             };
 
             const key = cleaned.toLowerCase();
@@ -1001,10 +1135,45 @@
             return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
         }
 
+        const NETWORK_ISSUES_LIST = [
+            'Network issue',
+            'Urgent Network Issues',
+            'New network cabling/installation'
+        ];
+
+        const ISSUE_COLOR_MAP = {
+            'Clogged Head': '#dc2626',                     // Crimson Red
+            'Needs Reset': '#2563eb',                      // Royal Blue (distinct from Paper Jam)
+            'No Boot': '#7c3aed',                          // Deep Violet
+            'Software/OS': '#ca8a04',                      // Ochre Gold
+            'Printing Issues': '#0891b2',                  // Ocean Cyan
+            'No Power': '#db2777',                         // Magenta Rose
+            'Paper Jam': '#ea580c',                        // Vibrant Orange (distinct from Needs Reset)
+            'No Display': '#facc15',                       // Bright Yellow
+            'UPS Repair': '#92400e',                       // Warm Saddle Brown
+            'Network issue': '#059669',                    // Emerald Teal
+            'Urgent Network Issues': '#e11d48',            // Alert Coral Crimson
+            'New network cabling/installation': '#4f46e5'  // Indigo Blue
+        };
+
+        const FALLBACK_DISTINCT_COLORS = [
+            '#16a34a', '#9333ea', '#0284c7', '#d97706',
+            '#be123c', '#0d9488', '#4338ca', '#65a30d',
+            '#c026d3', '#475569'
+        ];
+
+        function getIssueColor(issueName, fallbackIndex = 0) {
+            if (Object.prototype.hasOwnProperty.call(ISSUE_COLOR_MAP, issueName)) {
+                return ISSUE_COLOR_MAP[issueName];
+            }
+            return FALLBACK_DISTINCT_COLORS[fallbackIndex % FALLBACK_DISTINCT_COLORS.length];
+        }
+
         function updateStickyOffsets() {
             const header = document.getElementById('main-header');
             const filterBar = document.getElementById('filter-toolbar');
             const searchBar = document.getElementById('records-search-bar');
+            const networkSearchBar = document.getElementById('network-search-bar');
             const reportBar = document.getElementById('report-action-bar');
             if (!header || !filterBar) return;
 
@@ -1017,6 +1186,9 @@
             if (searchBar) {
                 searchBar.style.top = currentActiveView === 'records' ? secondaryTop : '';
             }
+            if (networkSearchBar) {
+                networkSearchBar.style.top = currentActiveView === 'network' ? secondaryTop : '';
+            }
             if (reportBar) {
                 reportBar.style.top = currentActiveView === 'report' ? secondaryTop : '';
             }
@@ -1024,16 +1196,17 @@
 
         function switchView(viewName) {
             currentActiveView = viewName;
-            const views = ['dashboard', 'records', 'report'];
+            const views = ['dashboard', 'records', 'network', 'report'];
             views.forEach((v) => {
                 const el = document.getElementById(`view-${v}`);
                 const tab = document.getElementById(`tab-${v}`);
+                if (!el || !tab) return;
                 if (v === viewName) {
                     el.classList.remove('hidden');
-                    tab.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-900 shadow-sm';
+                    tab.className = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-emerald-900 shadow-sm';
                 } else {
                     el.classList.add('hidden');
-                    tab.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60';
+                    tab.className = 'px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60';
                 }
             });
             updateStickyOffsets();
@@ -1051,7 +1224,7 @@
         function generateNextRepairId() {
             let maxNum = 0;
             repairs.forEach((r) => {
-                const match = String(r.id || '').match(/(\d+)/);
+                const match = String(r.id || '').match(/^REP-(\d+)/i);
                 if (match) {
                     const num = parseInt(match[1], 10);
                     if (num > maxNum) maxNum = num;
@@ -1060,7 +1233,28 @@
             return `REP-${String(maxNum + 1).padStart(4, '0')}`;
         }
 
+        function generateNextNetworkId() {
+            let maxNum = 0;
+            repairs.forEach((r) => {
+                const match = String(r.id || '').match(/^NET-(\d+)/i);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    if (num > maxNum) maxNum = num;
+                }
+            });
+            return `NET-${String(maxNum + 1).padStart(4, '0')}`;
+        }
+
         function openModal(editId = null) {
+            if (editId) {
+                const rec = repairs.find((r) => r.id === editId);
+                if (!rec) return;
+                if (isNetworkRecord(rec)) {
+                    openNetworkModal(editId);
+                    return;
+                }
+            }
+
             const modal = document.getElementById('repair-modal');
             const title = document.getElementById('modal-title');
             const form = document.getElementById('repair-form');
@@ -1098,6 +1292,77 @@
             modal.classList.remove('flex');
         }
 
+        function openNetworkModal(editId = null) {
+            const modal = document.getElementById('network-modal');
+            const title = document.getElementById('network-modal-title');
+            const form = document.getElementById('network-form');
+            const issueSelect = document.getElementById('net-entry-issue');
+            const jobRequestSelect = document.getElementById('net-entry-job-request');
+            form.reset();
+
+            if (editId) {
+                const rec = repairs.find((r) => r.id === editId);
+                if (!rec) return;
+                title.textContent = `Edit Network Request (${rec.id})`;
+                document.getElementById('net-entry-id').value = rec.id;
+                document.getElementById('net-entry-date').value = rec.date || getLocalTodayISO();
+                document.getElementById('net-entry-status').value = (rec.status === 'Ongoing') ? 'Ongoing' : 'Completed';
+                const normalizedIssue = normalizeIssueCategory(rec.issue || '');
+                if (normalizedIssue === 'New network cabling/installation' || normalizedIssue === 'Urgent Network Issues' || normalizedIssue === 'Network issue') {
+                    issueSelect.value = normalizedIssue;
+                } else {
+                    issueSelect.value = '';
+                }
+                const savedJobReq = (rec.withJobRequest || '').trim();
+                jobRequestSelect.value = (savedJobReq === 'Yes' || savedJobReq === 'No') ? savedJobReq : '';
+                document.getElementById('net-entry-tech').value = rec.technician || '';
+                document.getElementById('net-entry-action').value = rec.actionTaken || '';
+                document.getElementById('net-entry-notes').value = rec.notes || '';
+            } else {
+                title.textContent = 'Log Network Request';
+                document.getElementById('net-entry-id').value = '';
+                document.getElementById('net-entry-date').value = getLocalTodayISO();
+                document.getElementById('net-entry-status').value = 'Completed';
+                issueSelect.value = '';
+                jobRequestSelect.value = '';
+                document.getElementById('net-entry-tech').value = '';
+                document.getElementById('net-entry-action').value = '';
+                document.getElementById('net-entry-notes').value = '';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNetworkModal() {
+            const modal = document.getElementById('network-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleNetworkFormSubmit(event) {
+            event.preventDefault();
+            const existingId = document.getElementById('net-entry-id').value.trim();
+            const recordData = {
+                id: existingId || generateNextNetworkId(),
+                date: document.getElementById('net-entry-date').value,
+                status: document.getElementById('net-entry-status').value,
+                equipment: 'Network',
+                serialNumber: '',
+                withJobRequest: document.getElementById('net-entry-job-request').value,
+                issue: document.getElementById('net-entry-issue').value,
+                actionTaken: document.getElementById('net-entry-action').value.trim(),
+                technician: document.getElementById('net-entry-tech').value.trim(),
+                notes: document.getElementById('net-entry-notes').value.trim()
+            };
+
+            const ok = await persistRepairRecord(recordData);
+            if (ok) {
+                closeNetworkModal();
+                showToast(existingId ? `Updated ${recordData.id}` : `Saved ${recordData.id}`);
+            }
+        }
+
         async function handleFormSubmit(event) {
             event.preventDefault();
             const existingId = document.getElementById('entry-id').value.trim();
@@ -1107,6 +1372,7 @@
                 status: document.getElementById('entry-status').value,
                 equipment: document.getElementById('entry-equipment').value.trim(),
                 serialNumber: document.getElementById('entry-serial').value.trim(),
+                withJobRequest: '',
                 issue: normalizeIssueCategory(document.getElementById('entry-issue').value),
                 actionTaken: document.getElementById('entry-action').value.trim(),
                 technician: document.getElementById('entry-tech').value.trim(),
@@ -1122,7 +1388,7 @@
 
         function confirmDeleteRecord(id) {
             const modal = document.getElementById('confirm-modal');
-            document.getElementById('confirm-title').textContent = 'Delete Repair Record';
+            document.getElementById('confirm-title').textContent = 'Delete Record';
             document.getElementById('confirm-message').textContent = `Are you sure you want to delete record ${id}? This action cannot be undone.`;
             const btn = document.getElementById('confirm-action-btn');
             btn.onclick = async () => {
@@ -1161,7 +1427,7 @@
 
             const months = new Set();
             const categoryCounts = {};
-            const issues = new Set();
+            const issues = new Set(NETWORK_ISSUES_LIST);
             const deptCounts = {};
 
             repairs.forEach((r) => {
@@ -1233,7 +1499,6 @@
             const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
             const deptVal = document.getElementById('filter-department')?.value || 'ALL';
             const statusVal = document.getElementById('filter-status').value;
-            const searchVal = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
 
             filteredRepairs = repairs.filter((r) => {
                 if (monthVal !== 'ALL' && !(r.date || '').startsWith(monthVal)) return false;
@@ -1241,32 +1506,32 @@
                 if (issueVal !== 'ALL' && normalizeIssueCategory(r.issue) !== issueVal) return false;
                 if (deptVal !== 'ALL' && normalizeDepartmentName(r.notes) !== deptVal) return false;
                 if (statusVal !== 'ALL' && r.status !== statusVal) return false;
-                if (searchVal) {
-                    const hay = `${r.id} ${r.date} ${r.equipment} ${r.serialNumber || ''} ${normalizeIssueCategory(r.issue)} ${r.actionTaken} ${r.technician} ${r.notes || ''} ${r.status}`.toLowerCase();
-                    if (!hay.includes(searchVal)) return false;
-                }
                 return true;
             });
 
             renderDashboard();
             renderRecordsTable();
+            renderNetworkTable();
             renderReport();
             updateStickyOffsets();
         }
 
         function renderDashboard() {
             const equipVal = document.getElementById('filter-equipment').value;
+            const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
             const deptVal = document.getElementById('filter-department')?.value || 'ALL';
             const isSpecificDeviceFiltered = equipVal !== 'ALL';
             const isPrintersFiltered = equipVal === 'Printers';
 
             const total = filteredRepairs.length;
-            const repairedCount = filteredRepairs.filter((r) => r.status === 'Repaired').length;
+            const repairedOnlyCount = filteredRepairs.filter((r) => r.status === 'Repaired').length;
+            const completedOnlyCount = filteredRepairs.filter((r) => r.status === 'Completed').length;
+            const doneCount = repairedOnlyCount + completedOnlyCount;
             const ongoingCount = filteredRepairs.filter((r) => r.status === 'Ongoing').length;
-            const pendingCount = filteredRepairs.filter((r) => r.status !== 'Repaired' && r.status !== 'Ongoing').length;
+            const pendingCount = filteredRepairs.filter((r) => r.status !== 'Repaired' && r.status !== 'Completed' && r.status !== 'Ongoing').length;
 
             document.getElementById('kpi-total-repairs').textContent = total;
-            document.getElementById('kpi-repaired-count').textContent = repairedCount;
+            document.getElementById('kpi-repaired-count').textContent = doneCount;
             document.getElementById('kpi-pending-parts-count').textContent = `${ongoingCount} Ongoing • ${pendingCount} Need parts replacement`;
 
             const deviceCategoryCounts = {};
@@ -1275,7 +1540,8 @@
             const issueCounts = {};
             const departmentCounts = {};
             const statusCounts = {
-                'Repaired': repairedCount,
+                'Repaired': repairedOnlyCount,
+                'Completed': completedOnlyCount,
                 'Ongoing': ongoingCount,
                 'Not Repaired/Need to purchase parts': pendingCount
             };
@@ -1299,10 +1565,24 @@
                 departmentCounts[dept] = (departmentCounts[dept] || 0) + 1;
             });
 
+            // Ensure all 3 network request issue types appear in the Issue pie chart when viewing ALL devices or Network
+            if (equipVal === 'ALL' || equipVal === 'Network') {
+                NETWORK_ISSUES_LIST.forEach((netIssue) => {
+                    if (issueVal === 'ALL' || issueVal === netIssue) {
+                        if (!Object.prototype.hasOwnProperty.call(issueCounts, netIssue)) {
+                            issueCounts[netIssue] = 0;
+                        }
+                    }
+                });
+            }
+
             const sortedCategories = Object.entries(deviceCategoryCounts).sort((a, b) => b[1] - a[1]);
             const sortedPrinterBrands = Object.entries(printerBrandCounts).sort((a, b) => b[1] - a[1]);
             const sortedModels = Object.entries(modelCounts).sort((a, b) => b[1] - a[1]);
-            const sortedIssues = Object.entries(issueCounts).sort((a, b) => b[1] - a[1]);
+            const sortedIssues = Object.entries(issueCounts).sort((a, b) => {
+                if (b[1] !== a[1]) return b[1] - a[1];
+                return a[0].localeCompare(b[0]);
+            });
             const sortedDepartments = Object.entries(departmentCounts).sort((a, b) => {
                 if (b[1] !== a[1]) return b[1] - a[1];
                 return a[0].localeCompare(b[0]);
@@ -1333,7 +1613,7 @@
             }
 
             const modelCard = document.getElementById('model-breakdown-card');
-            if (isSpecificDeviceFiltered) {
+            if (isSpecificDeviceFiltered && equipVal !== 'Network') {
                 modelCard.classList.remove('hidden');
                 document.getElementById('chart-model-title').textContent = `${equipVal} Models Breakdown`;
                 document.getElementById('chart-model-subtitle').textContent = `Quantity of each ${equipVal} model recorded in the repair log`;
@@ -1345,8 +1625,9 @@
             document.getElementById('kpi-top-device').textContent = activeDeviceSeries[0]?.[0] || '—';
             document.getElementById('kpi-top-device-count').textContent = `${activeDeviceSeries[0]?.[1] || 0} units serviced`;
 
-            document.getElementById('kpi-top-issue').textContent = sortedIssues[0]?.[0] || '—';
-            document.getElementById('kpi-top-issue-count').textContent = `${sortedIssues[0]?.[1] || 0} occurrences`;
+            const topLoggedIssue = sortedIssues.find(([, cnt]) => cnt > 0) || sortedIssues[0];
+            document.getElementById('kpi-top-issue').textContent = topLoggedIssue?.[0] || '—';
+            document.getElementById('kpi-top-issue-count').textContent = `${topLoggedIssue?.[1] || 0} occurrences`;
 
             document.getElementById('device-summary-body').innerHTML = activeDeviceSeries.length
                 ? activeDeviceSeries.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
@@ -1364,7 +1645,7 @@
             renderMonthlyChart();
             renderCrossTab(
                 activeDeviceSeries.map((d) => d[0]),
-                sortedIssues.map((i) => i[0]),
+                sortedIssues.filter(([, cnt]) => cnt > 0).map((i) => i[0]),
                 isSpecificDeviceFiltered
             );
         }
@@ -1474,9 +1755,9 @@
             if (!monthlyCtx) return;
 
             const trackedIssues = [
-                { key: 'Clogged Head', color: '#2563eb', bg: 'rgba(37, 99, 235, 0.08)' },
-                { key: 'Needs Reset', color: '#9333ea', bg: 'rgba(147, 51, 234, 0.08)' },
-                { key: 'No Power', color: '#dc2626', bg: 'rgba(220, 38, 38, 0.08)' }
+                { key: 'Clogged Head', color: '#dc2626', bg: 'rgba(220, 38, 38, 0.08)' },
+                { key: 'Needs Reset', color: '#2563eb', bg: 'rgba(37, 99, 235, 0.08)' },
+                { key: 'No Power', color: '#db2777', bg: 'rgba(219, 39, 119, 0.08)' }
             ];
 
             const monthMap = {};
@@ -1579,10 +1860,7 @@
         }
 
         function renderCharts(barChartSeries, sortedIssues) {
-            const issuePalette = sortedIssues.map(([issue], idx) => {
-                if (issue === 'No Display') return '#facc15';
-                return `hsl(${Math.round((idx * 137.508) % 360)}, 72%, 44%)`;
-            });
+            const issuePalette = sortedIssues.map(([issue], idx) => getIssueColor(issue, idx));
 
             const devCtx = document.getElementById('chart-device-brand');
             if (deviceChartInstance) deviceChartInstance.destroy();
@@ -1613,14 +1891,23 @@
                     labels: sortedIssues.map(([label, count]) => `${label} (${count})`),
                     datasets: [{
                         data: sortedIssues.map((i) => i[1]),
-                        backgroundColor: issuePalette
+                        backgroundColor: issuePalette,
+                        borderColor: '#ffffff',
+                        borderWidth: 2
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: { position: 'right' },
+                        legend: {
+                            position: 'right',
+                            labels: {
+                                boxWidth: 14,
+                                padding: 10,
+                                font: { size: 11, weight: '500' }
+                            }
+                        },
                         tooltip: {
                             callbacks: {
                                 label: (ctx) => ` ${sortedIssues[ctx.dataIndex][0]}: ${ctx.parsed} repair${ctx.parsed === 1 ? '' : 's'}`
@@ -1668,7 +1955,7 @@
         }
 
         function getStatusBadgeClass(status) {
-            if (status === 'Repaired') {
+            if (status === 'Repaired' || status === 'Completed') {
                 return 'bg-emerald-50 text-emerald-700 border-emerald-200';
             }
             if (status === 'Ongoing') {
@@ -1681,17 +1968,27 @@
             const tbody = document.getElementById('records-table-body');
             const emptyState = document.getElementById('empty-state');
             const countLabel = document.getElementById('record-count-label');
+            const searchVal = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
 
-            countLabel.textContent = `Showing ${filteredRepairs.length} record${filteredRepairs.length === 1 ? '' : 's'}`;
+            const repairOnlyRecords = filteredRepairs.filter((r) => {
+                if (isNetworkRecord(r)) return false;
+                if (searchVal) {
+                    const hay = `${r.id} ${r.date} ${r.equipment} ${r.serialNumber || ''} ${normalizeIssueCategory(r.issue)} ${r.actionTaken} ${r.technician} ${r.notes || ''} ${r.status}`.toLowerCase();
+                    if (!hay.includes(searchVal)) return false;
+                }
+                return true;
+            });
 
-            if (!filteredRepairs.length) {
+            countLabel.textContent = `Showing ${repairOnlyRecords.length} repair record${repairOnlyRecords.length === 1 ? '' : 's'}`;
+
+            if (!repairOnlyRecords.length) {
                 tbody.innerHTML = '';
                 emptyState.classList.remove('hidden');
                 return;
             }
 
             emptyState.classList.add('hidden');
-            tbody.innerHTML = filteredRepairs.map((r) => {
+            tbody.innerHTML = repairOnlyRecords.map((r) => {
                 const badgeClass = getStatusBadgeClass(r.status);
                 return `
                     <tr class="hover:bg-slate-50/80 transition-colors">
@@ -1715,11 +2012,67 @@
             }).join('');
         }
 
+        function renderNetworkTable() {
+            const tbody = document.getElementById('network-table-body');
+            const emptyState = document.getElementById('network-empty-state');
+            const countLabel = document.getElementById('network-count-label');
+            if (!tbody || !emptyState || !countLabel) return;
+
+            const searchVal = (document.getElementById('network-search-input')?.value || '').trim().toLowerCase();
+
+            const networkOnlyRecords = filteredRepairs.filter((r) => {
+                if (!isNetworkRecord(r)) return false;
+                if (searchVal) {
+                    const hay = `${r.id} ${r.date} ${normalizeIssueCategory(r.issue)} ${r.withJobRequest || ''} ${r.actionTaken} ${r.technician} ${r.notes || ''} ${r.status}`.toLowerCase();
+                    if (!hay.includes(searchVal)) return false;
+                }
+                return true;
+            });
+
+            countLabel.textContent = `Showing ${networkOnlyRecords.length} network request${networkOnlyRecords.length === 1 ? '' : 's'}`;
+
+            if (!networkOnlyRecords.length) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = networkOnlyRecords.map((r) => {
+                const badgeClass = getStatusBadgeClass(r.status);
+                const jobReqVal = (r.withJobRequest || '').trim();
+                const jobReqBadge = jobReqVal === 'Yes'
+                    ? '<span class="inline-block px-2 py-0.5 rounded-full border font-semibold text-[10px] bg-sky-50 text-sky-700 border-sky-200">Yes</span>'
+                    : jobReqVal === 'No'
+                        ? '<span class="inline-block px-2 py-0.5 rounded-full border font-semibold text-[10px] bg-slate-100 text-slate-600 border-slate-200">No</span>'
+                        : '<span class="text-slate-400">—</span>';
+
+                return `
+                    <tr class="hover:bg-sky-50/40 transition-colors">
+                        <td class="py-2.5 px-3 font-bold text-xs text-sky-900 whitespace-nowrap">${escapeHtml(r.id)}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(r.date)}</td>
+                        <td class="py-2.5 px-3 text-xs font-semibold text-slate-800">${escapeHtml(normalizeIssueCategory(r.issue))}</td>
+                        <td class="py-2.5 px-3 text-xs">${jobReqBadge}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600 max-w-[240px]">${escapeHtml(r.actionTaken)}</td>
+                        <td class="py-2.5 px-3 text-xs font-medium text-slate-700">${escapeHtml(r.technician || '—')}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(r.notes || '—')}</td>
+                        <td class="py-2.5 px-3 text-xs">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full border font-semibold text-[10px] leading-tight ${badgeClass}">${escapeHtml(r.status)}</span>
+                        </td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-2">
+                            <button onclick="openNetworkModal('${escapeHtml(r.id)}')" class="text-xs font-semibold text-sky-700 hover:underline">Edit</button>
+                            <button onclick="confirmDeleteRecord('${escapeHtml(r.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
         function renderReport() {
             const total = filteredRepairs.length;
-            const repaired = filteredRepairs.filter((r) => r.status === 'Repaired').length;
+            const repaired = filteredRepairs.filter((r) => r.status === 'Repaired' || r.status === 'Completed').length;
             const ongoing = filteredRepairs.filter((r) => r.status === 'Ongoing').length;
-            const pending = filteredRepairs.filter((r) => r.status !== 'Repaired' && r.status !== 'Ongoing').length;
+            const pending = filteredRepairs.filter((r) => r.status !== 'Repaired' && r.status !== 'Completed' && r.status !== 'Ongoing').length;
 
             document.getElementById('rep-kpi-total').textContent = total;
             document.getElementById('rep-kpi-repaired').textContent = repaired;
@@ -1808,6 +2161,7 @@
 
         function parseStatusValue(rawStatus) {
             const val = (rawStatus || '').trim();
+            if (/completed/i.test(val)) return 'Completed';
             if (/ongoing|in\s*progress/i.test(val)) return 'Ongoing';
             if (/not\s*repaired|purchase\s*parts|pending|unrepaired/i.test(val)) return 'Not Repaired/Need to purchase parts';
             return 'Repaired';
@@ -1830,6 +2184,7 @@
                 date: hasHeader ? firstRow.findIndex((h) => h.includes('date')) : -1,
                 equipment: hasHeader ? firstRow.findIndex((h) => h.includes('device') || h.includes('equipment') || h.includes('brand')) : -1,
                 serial: hasHeader ? firstRow.findIndex((h) => h.includes('serial') || h === 'sn' || h === 's/n') : -1,
+                jobRequest: hasHeader ? firstRow.findIndex((h) => h.includes('job request')) : -1,
                 issue: hasHeader ? firstRow.findIndex((h) => h.includes('issue') || h.includes('problem')) : -1,
                 action: hasHeader ? firstRow.findIndex((h) => h.includes('action')) : -1,
                 tech: hasHeader ? firstRow.findIndex((h) => h.includes('tech')) : -1,
@@ -1842,31 +2197,38 @@
                 const cols = parseCSVRow(lines[i]);
                 if (cols.length < 3) continue;
 
-                let id, date, equipment, serialNumber, issue, actionTaken, technician, notes, rawStatus;
+                let id, date, equipment, serialNumber, withJobRequest, issue, actionTaken, technician, notes, rawStatus;
 
                 if (hasHeader && (colMap.equipment !== -1 || colMap.status !== -1)) {
                     id = colMap.id !== -1 ? cols[colMap.id] : '';
                     date = colMap.date !== -1 ? cols[colMap.date] : '';
                     equipment = colMap.equipment !== -1 ? cols[colMap.equipment] : '';
                     serialNumber = colMap.serial !== -1 ? cols[colMap.serial] : '';
+                    withJobRequest = colMap.jobRequest !== -1 ? cols[colMap.jobRequest] : '';
                     issue = colMap.issue !== -1 ? cols[colMap.issue] : '';
                     actionTaken = colMap.action !== -1 ? cols[colMap.action] : '';
                     technician = colMap.tech !== -1 ? cols[colMap.tech] : '';
                     notes = colMap.notes !== -1 ? cols[colMap.notes] : '';
                     rawStatus = colMap.status !== -1 ? cols[colMap.status] : '';
-                } else if (/^REP-/i.test(cols[0])) {
-                    if (cols.length >= 9) {
+                } else if (/^(REP|NET)-/i.test(cols[0])) {
+                    if (cols.length >= 10) {
+                        [id, date, equipment, serialNumber, withJobRequest, issue, actionTaken, technician, notes, rawStatus] = cols;
+                    } else if (cols.length === 9) {
                         [id, date, equipment, serialNumber, issue, actionTaken, technician, notes, rawStatus] = cols;
+                        withJobRequest = '';
                     } else if (cols.length === 8) {
                         [id, date, equipment, issue, actionTaken, technician, notes, rawStatus] = cols;
                         serialNumber = '';
+                        withJobRequest = '';
                     } else {
                         [id, date, equipment, issue, actionTaken, technician, rawStatus] = cols;
                         serialNumber = '';
+                        withJobRequest = '';
                         notes = '';
                     }
                 } else {
                     id = '';
+                    withJobRequest = '';
                     if (cols.length >= 8) {
                         [date, equipment, serialNumber, issue, actionTaken, technician, notes, rawStatus] = cols;
                     } else if (cols.length === 7) {
@@ -1879,19 +2241,21 @@
                     }
                 }
 
-                if (!rawStatus && /not repaired|purchase parts|repaired|ongoing/i.test(notes || '')) {
+                if (!rawStatus && /not repaired|purchase parts|repaired|completed|ongoing/i.test(notes || '')) {
                     rawStatus = notes;
                     notes = '';
                 }
 
+                const isNet = String(id || '').toUpperCase().startsWith('NET-') || normalizeDeviceCategory(equipment) === 'Network';
                 const rec = {
-                    id: id || generateNextRepairId(),
+                    id: id || (isNet ? generateNextNetworkId() : generateNextRepairId()),
                     date: normalizeCSVDate(date),
                     equipment: equipment || 'Unspecified',
                     serialNumber: serialNumber || '',
+                    withJobRequest: withJobRequest || '',
                     issue: normalizeIssueCategory(issue),
                     actionTaken: actionTaken || 'Serviced',
-                    technician: technician || 'Cherubim Doque',
+                    technician: technician || (isNet ? '' : 'Cherubim Doque'),
                     notes: notes || '',
                     status: parseStatusValue(rawStatus)
                 };
@@ -1900,13 +2264,13 @@
             }
 
             event.target.value = '';
-            showToast(`Imported ${importedCount} repair record${importedCount === 1 ? '' : 's'}.`);
+            showToast(`Imported ${importedCount} record${importedCount === 1 ? '' : 's'}.`);
         }
 
         function exportToCSV() {
-            const headers = ['Repair ID', 'Date', 'Device / Brand', 'Serial Number', 'Issue', 'Action Taken', 'Technician', 'Department', 'Status'];
+            const headers = ['Repair ID', 'Date', 'Device / Brand', 'Serial Number', 'With Job Request', 'Issue', 'Action Taken', 'Technician', 'Department', 'Status'];
             const rows = filteredRepairs.map((r) => [
-                r.id, r.date, r.equipment, r.serialNumber || '', normalizeIssueCategory(r.issue), r.actionTaken, r.technician, r.notes || '', r.status
+                r.id, r.date, r.equipment, r.serialNumber || '', r.withJobRequest || '', normalizeIssueCategory(r.issue), r.actionTaken, r.technician, r.notes || '', r.status
             ].map((val) => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
 
             const csvContent = [headers.join(','), ...rows].join('\n');
@@ -1941,6 +2305,7 @@
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeModal();
+                closeNetworkModal();
                 closeConfirmModal();
             }
         });
