@@ -228,8 +228,11 @@
                 <select id="filter-issue" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="ALL">All Diagnosed Issues</option>
                 </select>
+                <select id="filter-department" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <option value="ALL">All Departments</option>
+                </select>
                 <select id="filter-status" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                    <option value="ALL">All</option>
+                    <option value="ALL">All Statuses</option>
                     <option value="Repaired">Repaired</option>
                     <option value="Ongoing">Ongoing</option>
                     <option value="Not Repaired/Need to purchase parts">Not Repaired/Need to purchase parts</option>
@@ -289,6 +292,23 @@
                     <div class="h-64">
                         <canvas id="chart-repair-issues"></canvas>
                     </div>
+                </div>
+            </div>
+
+            <!-- HORIZONTAL BAR GRAPH: TOP 10 DEPARTMENTS WITH MOST REPAIRS -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 id="chart-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Repairs</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Ranked by total repair volume • Click any bar to filter by department</p>
+                    </div>
+                    <div id="department-filter-pill" class="hidden items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
+                        <span id="department-filter-pill-text">Filtered: —</span>
+                        <button type="button" onclick="clearDepartmentFilter()" class="text-emerald-700 hover:text-emerald-950 font-bold leading-none cursor-pointer" title="Clear department filter">&times;</button>
+                    </div>
+                </div>
+                <div id="chart-department-wrapper" class="h-80">
+                    <canvas id="chart-department-repairs"></canvas>
                 </div>
             </div>
 
@@ -505,7 +525,7 @@
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Serial No.</th>
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Issue</th>
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Action Taken</th>
-                                    <th class="py-1.5 px-3 border border-slate-300 text-left">Remarks</th>
+                                    <th class="py-1.5 px-3 border border-slate-300 text-left">Department</th>
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Status</th>
                                 </tr>
                             </thead>
@@ -654,6 +674,7 @@
         let filteredRepairs = [];
         let deviceChartInstance = null;
         let issueChartInstance = null;
+        let departmentChartInstance = null;
         let monthlyChartInstance = null;
 
         function isAuthenticated() {
@@ -835,6 +856,11 @@
                 console.error('Firestore snapshot error:', error);
                 showToast('Error syncing database records.');
             });
+        }
+
+        function normalizeDepartmentName(rawDept) {
+            const cleaned = (rawDept || '').trim().replace(/\s+/g, ' ');
+            return cleaned || 'Unspecified';
         }
 
         function normalizeDeviceCategory(rawName) {
@@ -1114,17 +1140,29 @@
             modal.classList.remove('flex');
         }
 
+        function clearDepartmentFilter() {
+            const deptSelect = document.getElementById('filter-department');
+            if (deptSelect) {
+                deptSelect.value = 'ALL';
+                applyFilters();
+            }
+        }
+
         function populateFilterDropdowns() {
             const monthSelect = document.getElementById('filter-month');
             const equipSelect = document.getElementById('filter-equipment');
             const issueSelect = document.getElementById('filter-issue');
+            const deptSelect = document.getElementById('filter-department');
+
             const prevMonth = monthSelect.value;
             const prevEquip = equipSelect.value;
             const prevIssue = issueSelect ? issueSelect.value : 'ALL';
+            const prevDept = deptSelect ? deptSelect.value : 'ALL';
 
             const months = new Set();
             const categoryCounts = {};
             const issues = new Set();
+            const deptCounts = {};
 
             repairs.forEach((r) => {
                 if (r.date && r.date.length >= 7) months.add(r.date.slice(0, 7));
@@ -1133,6 +1171,8 @@
                     categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
                 }
                 if (r.issue) issues.add(normalizeIssueCategory(r.issue));
+                const dept = normalizeDepartmentName(r.notes);
+                deptCounts[dept] = (deptCounts[dept] || 0) + 1;
             });
 
             monthSelect.innerHTML = '<option value="ALL">All Months</option>';
@@ -1168,6 +1208,21 @@
                 if (Array.from(issueSelect.options).some((o) => o.value === prevIssue)) issueSelect.value = prevIssue;
             }
 
+            if (deptSelect) {
+                deptSelect.innerHTML = '<option value="ALL">All Departments</option>';
+                const sortedDepts = Object.entries(deptCounts).sort((a, b) => {
+                    if (b[1] !== a[1]) return b[1] - a[1];
+                    return a[0].localeCompare(b[0]);
+                });
+                sortedDepts.forEach(([dept, cnt]) => {
+                    const opt = document.createElement('option');
+                    opt.value = dept;
+                    opt.textContent = `${dept} (${cnt})`;
+                    deptSelect.appendChild(opt);
+                });
+                if (Array.from(deptSelect.options).some((o) => o.value === prevDept)) deptSelect.value = prevDept;
+            }
+
             if (Array.from(monthSelect.options).some((o) => o.value === prevMonth)) monthSelect.value = prevMonth;
             if (Array.from(equipSelect.options).some((o) => o.value === prevEquip)) equipSelect.value = prevEquip;
         }
@@ -1176,6 +1231,7 @@
             const monthVal = document.getElementById('filter-month').value;
             const equipVal = document.getElementById('filter-equipment').value;
             const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
+            const deptVal = document.getElementById('filter-department')?.value || 'ALL';
             const statusVal = document.getElementById('filter-status').value;
             const searchVal = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
 
@@ -1183,6 +1239,7 @@
                 if (monthVal !== 'ALL' && !(r.date || '').startsWith(monthVal)) return false;
                 if (equipVal !== 'ALL' && normalizeDeviceCategory(r.equipment) !== equipVal) return false;
                 if (issueVal !== 'ALL' && normalizeIssueCategory(r.issue) !== issueVal) return false;
+                if (deptVal !== 'ALL' && normalizeDepartmentName(r.notes) !== deptVal) return false;
                 if (statusVal !== 'ALL' && r.status !== statusVal) return false;
                 if (searchVal) {
                     const hay = `${r.id} ${r.date} ${r.equipment} ${r.serialNumber || ''} ${normalizeIssueCategory(r.issue)} ${r.actionTaken} ${r.technician} ${r.notes || ''} ${r.status}`.toLowerCase();
@@ -1199,6 +1256,7 @@
 
         function renderDashboard() {
             const equipVal = document.getElementById('filter-equipment').value;
+            const deptVal = document.getElementById('filter-department')?.value || 'ALL';
             const isSpecificDeviceFiltered = equipVal !== 'ALL';
             const isPrintersFiltered = equipVal === 'Printers';
 
@@ -1215,6 +1273,7 @@
             const printerBrandCounts = {};
             const modelCounts = {};
             const issueCounts = {};
+            const departmentCounts = {};
             const statusCounts = {
                 'Repaired': repairedCount,
                 'Ongoing': ongoingCount,
@@ -1235,12 +1294,19 @@
 
                 const iss = normalizeIssueCategory(r.issue);
                 issueCounts[iss] = (issueCounts[iss] || 0) + 1;
+
+                const dept = normalizeDepartmentName(r.notes);
+                departmentCounts[dept] = (departmentCounts[dept] || 0) + 1;
             });
 
             const sortedCategories = Object.entries(deviceCategoryCounts).sort((a, b) => b[1] - a[1]);
             const sortedPrinterBrands = Object.entries(printerBrandCounts).sort((a, b) => b[1] - a[1]);
             const sortedModels = Object.entries(modelCounts).sort((a, b) => b[1] - a[1]);
             const sortedIssues = Object.entries(issueCounts).sort((a, b) => b[1] - a[1]);
+            const sortedDepartments = Object.entries(departmentCounts).sort((a, b) => {
+                if (b[1] !== a[1]) return b[1] - a[1];
+                return a[0].localeCompare(b[0]);
+            });
 
             const activeDeviceSeries = isSpecificDeviceFiltered ? sortedModels : sortedCategories;
             const barChartSeries = isPrintersFiltered ? sortedPrinterBrands : activeDeviceSeries;
@@ -1254,6 +1320,17 @@
             document.getElementById('device-table-heading').textContent = isSpecificDeviceFiltered
                 ? `${equipVal} Model Breakdown`
                 : 'Device Breakdown';
+
+            const deptPill = document.getElementById('department-filter-pill');
+            const deptPillText = document.getElementById('department-filter-pill-text');
+            if (deptVal !== 'ALL') {
+                deptPill.classList.remove('hidden');
+                deptPill.classList.add('inline-flex');
+                deptPillText.textContent = `Department: ${deptVal}`;
+            } else {
+                deptPill.classList.add('hidden');
+                deptPill.classList.remove('inline-flex');
+            }
 
             const modelCard = document.getElementById('model-breakdown-card');
             if (isSpecificDeviceFiltered) {
@@ -1283,12 +1360,91 @@
                 .map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
 
             renderCharts(barChartSeries, sortedIssues);
+            renderDepartmentChart(sortedDepartments, deptVal);
             renderMonthlyChart();
             renderCrossTab(
                 activeDeviceSeries.map((d) => d[0]),
                 sortedIssues.map((i) => i[0]),
                 isSpecificDeviceFiltered
             );
+        }
+
+        function renderDepartmentChart(sortedDepartments, activeDeptFilter) {
+            const deptCtx = document.getElementById('chart-department-repairs');
+            const wrapper = document.getElementById('chart-department-wrapper');
+            if (!deptCtx || !wrapper) return;
+
+            const top10Departments = sortedDepartments.slice(0, 10);
+            const dynamicHeight = Math.max(220, top10Departments.length * 34 + 48);
+            wrapper.style.height = `${dynamicHeight}px`;
+
+            if (departmentChartInstance) departmentChartInstance.destroy();
+
+            departmentChartInstance = new Chart(deptCtx, {
+                type: 'bar',
+                data: {
+                    labels: top10Departments.map((d) => d[0]),
+                    datasets: [{
+                        label: 'Repairs',
+                        data: top10Departments.map((d) => d[1]),
+                        backgroundColor: top10Departments.map(([dept], idx) => {
+                            if (activeDeptFilter !== 'ALL' && dept === activeDeptFilter) return '#d97706';
+                            if (idx === 0) return '#065f46';
+                            return '#10b981';
+                        }),
+                        hoverBackgroundColor: '#047857',
+                        borderRadius: 6,
+                        barThickness: 20
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    onClick: (_, elements) => {
+                        if (!elements.length) return;
+                        const idx = elements[0].index;
+                        const clickedDept = top10Departments[idx]?.[0];
+                        const deptSelect = document.getElementById('filter-department');
+                        if (!clickedDept || !deptSelect) return;
+
+                        if (deptSelect.value === clickedDept) {
+                            deptSelect.value = 'ALL';
+                        } else if (Array.from(deptSelect.options).some((o) => o.value === clickedDept)) {
+                            deptSelect.value = clickedDept;
+                        }
+                        applyFilters();
+                    },
+                    onHover: (event, elements) => {
+                        if (event?.native?.target) {
+                            event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { precision: 0 },
+                            grid: { color: '#f1f5f9' }
+                        },
+                        y: {
+                            ticks: {
+                                autoSkip: false,
+                                font: { size: 11, weight: '600' },
+                                color: '#334155'
+                            },
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.parsed.x} repair${ctx.parsed.x === 1 ? '' : 's'} (click to filter)`
+                            }
+                        }
+                    }
+                }
+            });
         }
 
         function renderModelLegendList(sortedModels, colorByPrinterBrand = false) {
@@ -1571,8 +1727,10 @@
             document.getElementById('rep-kpi-pending').textContent = pending;
 
             const monthSelect = document.getElementById('filter-month');
+            const deptSelect = document.getElementById('filter-department');
             const periodText = monthSelect.value === 'ALL' ? 'All Recorded Periods' : monthSelect.options[monthSelect.selectedIndex].text;
-            document.getElementById('report-period-label').textContent = `Coverage: ${periodText}`;
+            const deptText = deptSelect && deptSelect.value !== 'ALL' ? ` • Department: ${deptSelect.value}` : '';
+            document.getElementById('report-period-label').textContent = `Coverage: ${periodText}${deptText}`;
             document.getElementById('report-generated-date').textContent = `Generated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`;
 
             const devCounts = {};
