@@ -434,7 +434,7 @@
                     <p id="net-kpi-job-no" class="text-xs text-slate-500 mt-1">0 Without job request</p>
                 </div>
                 <div class="bg-white rounded-2xl border border-sky-200/80 p-5 shadow-sm">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Top Network Issue</p>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Top No Internet Diagnosis</p>
                     <p id="net-kpi-top-issue" class="text-lg font-extrabold text-slate-900 mt-2 truncate">—</p>
                     <p id="net-kpi-top-issue-count" class="text-xs text-slate-500 mt-1">0 occurrences</p>
                 </div>
@@ -443,15 +443,15 @@
             <!-- Network Issue Charts (Bar & Doughnut) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <h2 class="text-sm font-bold text-slate-800 mb-1">Network Requests by Issue Type</h2>
-                    <p class="text-xs text-slate-500 mb-4">Volume comparison across network request categories</p>
+                    <h2 class="text-sm font-bold text-slate-800 mb-1">Network Requests by Main Issue</h2>
+                    <p class="text-xs text-slate-500 mb-4">New Installation vs. No Internet request volume</p>
                     <div class="h-64">
                         <canvas id="chart-network-issue-bar"></canvas>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <h2 class="text-sm font-bold text-slate-800 mb-1">Network Issue Share</h2>
-                    <p class="text-xs text-slate-500 mb-4">Proportional breakdown of logged network requests</p>
+                    <h2 class="text-sm font-bold text-slate-800 mb-1">No Internet Diagnosis Breakdown</h2>
+                    <p class="text-xs text-slate-500 mb-4">Distribution across diagnosed causes under No Internet</p>
                     <div class="h-64">
                         <canvas id="chart-network-issue-doughnut"></canvas>
                     </div>
@@ -463,7 +463,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 id="chart-network-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Network Issues</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Ranked by network requests &amp; cabling volume • Click any bar to filter by department</p>
+                        <p class="text-xs text-slate-500 mt-0.5">Ranked by network requests &amp; installation volume • Click any bar to filter by department</p>
                     </div>
                     <div id="network-department-filter-pill" class="hidden items-center gap-2 bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold px-3 py-1 rounded-full">
                         <span id="network-department-filter-pill-text">Filtered: —</span>
@@ -480,14 +480,14 @@
             </div>
 
             <!-- Network Breakdown Tables -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <h3 class="text-sm font-bold text-slate-800 mb-3">Network Issue Breakdown</h3>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">Main Issue Breakdown</h3>
                     <div class="overflow-x-auto max-h-64">
                         <table class="w-full text-xs text-left">
                             <thead class="text-slate-400 border-b border-slate-200">
                                 <tr>
-                                    <th class="py-2 px-2">Network Issue</th>
+                                    <th class="py-2 px-2">Issue</th>
                                     <th class="py-2 px-2 text-right">Count</th>
                                 </tr>
                             </thead>
@@ -496,26 +496,40 @@
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <h3 class="text-sm font-bold text-slate-800 mb-3">Job Request Breakdown</h3>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">Diagnosis Breakdown</h3>
                     <div class="overflow-x-auto max-h-64">
                         <table class="w-full text-xs text-left">
                             <thead class="text-slate-400 border-b border-slate-200">
                                 <tr>
-                                    <th class="py-2 px-2">With Job Request</th>
+                                    <th class="py-2 px-2">Diagnosis</th>
                                     <th class="py-2 px-2 text-right">Count</th>
                                 </tr>
                             </thead>
-                            <tbody id="net-job-summary-body" class="divide-y divide-slate-100"></tbody>
+                            <tbody id="net-diagnosis-summary-body" class="divide-y divide-slate-100"></tbody>
                         </table>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
-                    <h3 class="text-sm font-bold text-slate-800 mb-3">Network Status Breakdown</h3>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">Sub-Category Breakdown</h3>
                     <div class="overflow-x-auto max-h-64">
                         <table class="w-full text-xs text-left">
                             <thead class="text-slate-400 border-b border-slate-200">
                                 <tr>
-                                    <th class="py-2 px-2">Status</th>
+                                    <th class="py-2 px-2">Sub-Category</th>
+                                    <th class="py-2 px-2 text-right">Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="net-subdiag-summary-body" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm">
+                    <h3 class="text-sm font-bold text-slate-800 mb-3">Job Request &amp; Status</h3>
+                    <div class="overflow-x-auto max-h-64">
+                        <table class="w-full text-xs text-left">
+                            <thead class="text-slate-400 border-b border-slate-200">
+                                <tr>
+                                    <th class="py-2 px-2">Category</th>
                                     <th class="py-2 px-2 text-right">Count</th>
                                 </tr>
                             </thead>
@@ -529,7 +543,7 @@
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
                 <div>
                     <h2 class="text-sm font-bold text-slate-800">Monthly Network Request Activity</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">Total network requests and monthly trends by network issue category</p>
+                    <p class="text-xs text-slate-500 mt-0.5">Total network requests and monthly trends for New Installation vs. No Internet</p>
                 </div>
                 <div class="h-72">
                     <canvas id="chart-monthly-network"></canvas>
@@ -584,7 +598,7 @@
             <!-- Frozen Search & Network Request Controls Bar -->
             <div id="network-search-bar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-sky-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3">
                 <div class="relative flex-1 min-w-[220px]">
-                    <input type="text" id="network-search-input" oninput="applyFilters()" placeholder="Search network log by Request ID, issue, job request, technician, action taken, or department/office..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                    <input type="text" id="network-search-input" oninput="applyFilters()" placeholder="Search network log by Request ID, issue, diagnosis, sub-category, job request, technician, or department..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
@@ -602,15 +616,17 @@
                     <table class="w-full text-left border-collapse">
                         <thead class="bg-sky-50/70 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
                             <tr>
-                                <th class="py-2.5 px-3">Request ID</th>
-                                <th class="py-2.5 px-3">Date</th>
-                                <th class="py-2.5 px-3">Issue</th>
-                                <th class="py-2.5 px-3">With Job Request</th>
-                                <th class="py-2.5 px-3">Action Taken</th>
-                                <th class="py-2.5 px-3">Technician</th>
-                                <th class="py-2.5 px-3">Department / Office</th>
-                                <th class="py-2.5 px-3">Repair Status</th>
-                                <th class="py-2.5 px-3 text-right">Actions</th>
+                                <th class="py-2.5 px-2.5">Request ID</th>
+                                <th class="py-2.5 px-2.5">Date</th>
+                                <th class="py-2.5 px-2.5">Issue</th>
+                                <th class="py-2.5 px-2.5">Diagnosis</th>
+                                <th class="py-2.5 px-2.5">Sub-Category</th>
+                                <th class="py-2.5 px-2.5">Job Req.</th>
+                                <th class="py-2.5 px-2.5">Action Taken</th>
+                                <th class="py-2.5 px-2.5">Technician</th>
+                                <th class="py-2.5 px-2.5">Department / Office</th>
+                                <th class="py-2.5 px-2.5">Status</th>
+                                <th class="py-2.5 px-2.5 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="network-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -618,7 +634,7 @@
                 </div>
                 <div id="network-empty-state" class="hidden py-12 px-4 text-center">
                     <p class="text-sm font-semibold text-slate-700">No network requests found</p>
-                    <p class="text-xs text-slate-400 mt-1">Click "Network Requests" in the top bar to log a network issue or cabling/installation request.</p>
+                    <p class="text-xs text-slate-400 mt-1">Click "Network Requests" in the top bar to log a New Installation or No Internet request.</p>
                 </div>
             </div>
         </div>
@@ -711,7 +727,7 @@
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Date</th>
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Device / Brand</th>
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Serial No.</th>
-                                    <th class="py-1.5 px-3 border border-slate-300 text-left">Issue</th>
+                                    <th class="py-1.5 px-3 border border-slate-300 text-left">Issue / Diagnosis</th>
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Action Taken</th>
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Department</th>
                                     <th class="py-1.5 px-3 border border-slate-300 text-left">Status</th>
@@ -817,9 +833,9 @@
         </div>
     </div>
 
-    <!-- ADD / EDIT NETWORK REQUEST MODAL -->
-    <div id="network-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+    <!-- ADD / EDIT NETWORK REQUEST MODAL (WITH CASCADING DIAGNOSIS & SUB-CATEGORY) -->
+    <div id="network-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full my-auto shadow-2xl border border-slate-200 overflow-hidden">
             <div class="px-6 py-4 bg-sky-50 border-b border-sky-100 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <span class="w-7 h-7 rounded-lg bg-sky-600 text-white flex items-center justify-center">
@@ -829,7 +845,7 @@
                     </span>
                     <h3 id="network-modal-title" class="text-base font-bold text-slate-900">Log Network Request</h3>
                 </div>
-                <button onclick="closeNetworkModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold leading-none">&times;</button>
+                <button onclick="closeNetworkModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold leading-none cursor-pointer">&times;</button>
             </div>
             <form id="network-form" onsubmit="handleNetworkFormSubmit(event)" class="p-6 space-y-4">
                 <input type="hidden" id="net-entry-id">
@@ -846,14 +862,15 @@
                         </select>
                     </div>
                 </div>
+
+                <!-- Main Issue (2 Primary Choices) & With Job Request -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="net-entry-issue" class="block text-xs font-semibold text-slate-700 mb-1">Issue</label>
-                        <select id="net-entry-issue" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                        <select id="net-entry-issue" onchange="handleNetworkIssueChange()" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
                             <option value="" disabled selected>Select issue...</option>
-                            <option value="Network issue">Network issue</option>
-                            <option value="New network cabling/installation">New network cabling/installation</option>
-                            <option value="Urgent Network Issues">Urgent Network Issues</option>
+                            <option value="New Installation">New Installation</option>
+                            <option value="No Internet">No Internet</option>
                         </select>
                     </div>
                     <div>
@@ -865,13 +882,39 @@
                         </select>
                     </div>
                 </div>
+
+                <!-- Cascading Diagnosis Selection (Shown when Issue === 'No Internet') -->
+                <div id="net-diagnosis-wrapper" class="hidden rounded-xl bg-sky-50/70 border border-sky-200/80 p-3.5 space-y-3">
+                    <div>
+                        <label for="net-entry-diagnosis" class="block text-xs font-bold text-sky-900 mb-1">Diagnosis (Under No Internet)</label>
+                        <select id="net-entry-diagnosis" onchange="handleNetworkDiagnosisChange()" class="w-full px-3 py-2 bg-white border border-sky-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                            <option value="" disabled selected>Select diagnosis...</option>
+                            <option value="ISP Down">ISP Down</option>
+                            <option value="Fluctuation / Brown Out (Bad UPS)">Fluctuation / Brown Out (Bad UPS)</option>
+                            <option value="Cable Cut">Cable Cut</option>
+                            <option value="Defective Network Switch">Defective Network Switch</option>
+                            <option value="Proactive Measures">Proactive Measures</option>
+                            <option value="Software Issues">Software Issues</option>
+                            <option value="Mobile Device Issues/Wireless">Mobile Device Issues/Wireless</option>
+                        </select>
+                    </div>
+
+                    <!-- Cascading Sub-Category Selection (Shown for specific Diagnoses) -->
+                    <div id="net-subdiagnosis-wrapper" class="hidden">
+                        <label id="net-subdiagnosis-label" for="net-entry-subdiagnosis" class="block text-xs font-bold text-sky-900 mb-1">Sub-Category</label>
+                        <select id="net-entry-subdiagnosis" class="w-full px-3 py-2 bg-white border border-sky-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-600">
+                            <option value="" disabled selected>Select sub-category...</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div>
                     <label for="net-entry-tech" class="block text-xs font-semibold text-slate-700 mb-1">Technician</label>
                     <input type="text" id="net-entry-tech" value="" required placeholder="Enter technician name" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
                 </div>
                 <div>
                     <label for="net-entry-action" class="block text-xs font-semibold text-slate-700 mb-1">Action Taken</label>
-                    <input type="text" id="net-entry-action" required placeholder="Describe network troubleshooting or cabling performed" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
+                    <input type="text" id="net-entry-action" required placeholder="Describe network troubleshooting or installation performed" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-sky-600">
                 </div>
                 <div>
                     <label for="net-entry-notes" class="block text-xs font-semibold text-slate-700 mb-1">Department / Office</label>
@@ -940,6 +983,38 @@
         let networkIssueDoughnutChartInstance = null;
         let networkDepartmentChartInstance = null;
         let monthlyNetworkChartInstance = null;
+
+        // Network Issue Hierarchy Constants
+        const NETWORK_MAIN_ISSUES = [
+            'New Installation',
+            'No Internet'
+        ];
+
+        const NETWORK_DIAGNOSIS_OPTIONS = [
+            'ISP Down',
+            'Fluctuation / Brown Out (Bad UPS)',
+            'Cable Cut',
+            'Defective Network Switch',
+            'Proactive Measures',
+            'Software Issues',
+            'Mobile Device Issues/Wireless'
+        ];
+
+        const NETWORK_DIAGNOSIS_SUBCATEGORIES = {
+            'Defective Network Switch': [
+                'Over Voltage Issue',
+                'Power Surge/Spikes',
+                'Lightning'
+            ],
+            'Proactive Measures': [
+                'Loop Back',
+                'Power Reset'
+            ],
+            'Mobile Device Issues/Wireless': [
+                'User Fault',
+                'Device Issue'
+            ]
+        };
 
         function isAuthenticated() {
             try {
@@ -1072,6 +1147,8 @@
                     serialNumber: recordData.serialNumber || '',
                     withJobRequest: recordData.withJobRequest || '',
                     issue: recordData.issue,
+                    diagnosis: recordData.diagnosis || '',
+                    subDiagnosis: recordData.subDiagnosis || '',
                     actionTaken: recordData.actionTaken,
                     technician: recordData.technician,
                     notes: recordData.notes || '',
@@ -1125,9 +1202,10 @@
 
         function isNetworkRecord(record) {
             if (!record) return false;
+            const normIssue = normalizeIssueCategory(record.issue);
             return String(record.id || '').toUpperCase().startsWith('NET-') ||
                 normalizeDeviceCategory(record.equipment) === 'Network' ||
-                NETWORK_ISSUES_LIST.includes(normalizeIssueCategory(record.issue));
+                NETWORK_MAIN_ISSUES.includes(normIssue);
         }
 
         function normalizeDepartmentName(rawDept) {
@@ -1267,9 +1345,11 @@
                 'no display': 'No Display',
                 'paper jam': 'Paper Jam',
                 'ups repair': 'UPS Repair',
-                'network issue': 'Network issue',
-                'new network cabling/installation': 'New network cabling/installation',
-                'urgent network issues': 'Urgent Network Issues'
+                'new installation': 'New Installation',
+                'new network cabling/installation': 'New Installation',
+                'no internet': 'No Internet',
+                'network issue': 'No Internet',
+                'urgent network issues': 'No Internet'
             };
 
             const key = cleaned.toLowerCase();
@@ -1278,25 +1358,63 @@
             return cleaned.replace(/\b\w/g, (ch) => ch.toUpperCase());
         }
 
-        const NETWORK_ISSUES_LIST = [
-            'Network issue',
-            'Urgent Network Issues',
-            'New network cabling/installation'
-        ];
+        function normalizeDiagnosisCategory(rawDiag) {
+            const cleaned = (rawDiag || '').trim().replace(/\s+/g, ' ');
+            if (!cleaned) return '';
+
+            const diagMap = {
+                'isp down': 'ISP Down',
+                'fluctuation / brown out (bad ups)': 'Fluctuation / Brown Out (Bad UPS)',
+                'fluctuation / brown out': 'Fluctuation / Brown Out (Bad UPS)',
+                'cable cut': 'Cable Cut',
+                'defective network switch': 'Defective Network Switch',
+                'defective network swith': 'Defective Network Switch',
+                'proactive measures': 'Proactive Measures',
+                'software issues': 'Software Issues',
+                'mobile device issues/wireless': 'Mobile Device Issues/Wireless'
+            };
+
+            const key = cleaned.toLowerCase();
+            return diagMap[key] || cleaned;
+        }
+
+        function normalizeSubDiagnosisCategory(rawSub) {
+            const cleaned = (rawSub || '').trim().replace(/\s+/g, ' ');
+            if (!cleaned) return '';
+
+            const subMap = {
+                'over voltage issue': 'Over Voltage Issue',
+                'power surge/spikes': 'Power Surge/Spikes',
+                'lightning': 'Lightning',
+                'loop back': 'Loop Back',
+                'power reset': 'Power Reset',
+                'user fault': 'User Fault',
+                'device issue': 'Device Issue'
+            };
+
+            const key = cleaned.toLowerCase();
+            return subMap[key] || cleaned;
+        }
 
         const ISSUE_COLOR_MAP = {
-            'Clogged Head': '#dc2626',                     // Crimson Red
-            'Needs Reset': '#2563eb',                      // Royal Blue (distinct from Paper Jam)
-            'No Boot': '#7c3aed',                          // Deep Violet
-            'Software/OS': '#ca8a04',                      // Ochre Gold
-            'Printing Issues': '#0891b2',                  // Ocean Cyan
-            'No Power': '#db2777',                         // Magenta Rose
-            'Paper Jam': '#ea580c',                        // Vibrant Orange (distinct from Needs Reset)
-            'No Display': '#facc15',                       // Bright Yellow
-            'UPS Repair': '#92400e',                       // Warm Saddle Brown
-            'Network issue': '#0284c7',                    // Sky Blue
-            'Urgent Network Issues': '#e11d48',            // Alert Coral Crimson
-            'New network cabling/installation': '#4f46e5'  // Indigo Blue
+            'Clogged Head': '#dc2626',
+            'Needs Reset': '#2563eb',
+            'No Boot': '#7c3aed',
+            'Software/OS': '#ca8a04',
+            'Printing Issues': '#0891b2',
+            'No Power': '#db2777',
+            'Paper Jam': '#ea580c',
+            'No Display': '#facc15',
+            'UPS Repair': '#92400e',
+            'New Installation': '#0284c7',
+            'No Internet': '#e11d48',
+            'ISP Down': '#dc2626',
+            'Fluctuation / Brown Out (Bad UPS)': '#d97706',
+            'Cable Cut': '#ea580c',
+            'Defective Network Switch': '#7c3aed',
+            'Proactive Measures': '#0d9488',
+            'Software Issues': '#2563eb',
+            'Mobile Device Issues/Wireless': '#4f46e5'
         };
 
         const FALLBACK_DISTINCT_COLORS = [
@@ -1437,6 +1555,64 @@
             modal.classList.remove('flex');
         }
 
+        // Cascading Network Request Handlers
+        function handleNetworkIssueChange(presetDiagnosis = '', presetSubDiagnosis = '') {
+            const issueSelect = document.getElementById('net-entry-issue');
+            const diagWrapper = document.getElementById('net-diagnosis-wrapper');
+            const diagSelect = document.getElementById('net-entry-diagnosis');
+            const subWrapper = document.getElementById('net-subdiagnosis-wrapper');
+            const subSelect = document.getElementById('net-entry-subdiagnosis');
+
+            if (!issueSelect || !diagWrapper || !diagSelect || !subWrapper || !subSelect) return;
+
+            if (issueSelect.value === 'No Internet') {
+                diagWrapper.classList.remove('hidden');
+                diagSelect.required = true;
+                if (presetDiagnosis) {
+                    diagSelect.value = presetDiagnosis;
+                } else {
+                    diagSelect.value = '';
+                }
+                handleNetworkDiagnosisChange(presetSubDiagnosis);
+            } else {
+                diagWrapper.classList.add('hidden');
+                diagSelect.required = false;
+                diagSelect.value = '';
+                subWrapper.classList.add('hidden');
+                subSelect.required = false;
+                subSelect.innerHTML = '<option value="" disabled selected>Select sub-category...</option>';
+            }
+        }
+
+        function handleNetworkDiagnosisChange(presetSubDiagnosis = '') {
+            const diagSelect = document.getElementById('net-entry-diagnosis');
+            const subWrapper = document.getElementById('net-subdiagnosis-wrapper');
+            const subLabel = document.getElementById('net-subdiagnosis-label');
+            const subSelect = document.getElementById('net-entry-subdiagnosis');
+
+            if (!diagSelect || !subWrapper || !subSelect) return;
+
+            const selectedDiag = diagSelect.value;
+            const subOptions = NETWORK_DIAGNOSIS_SUBCATEGORIES[selectedDiag] || [];
+
+            if (subOptions.length > 0) {
+                subWrapper.classList.remove('hidden');
+                if (subLabel) {
+                    subLabel.textContent = `${selectedDiag} — Sub-Category`;
+                }
+                subSelect.required = true;
+                subSelect.innerHTML = '<option value="" disabled selected>Select sub-category...</option>' +
+                    subOptions.map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('');
+                if (presetSubDiagnosis && subOptions.includes(presetSubDiagnosis)) {
+                    subSelect.value = presetSubDiagnosis;
+                }
+            } else {
+                subWrapper.classList.add('hidden');
+                subSelect.required = false;
+                subSelect.innerHTML = '<option value="" disabled selected>Select sub-category...</option>';
+            }
+        }
+
         function openNetworkModal(editId = null) {
             const modal = document.getElementById('network-modal');
             const title = document.getElementById('network-modal-title');
@@ -1452,12 +1628,18 @@
                 document.getElementById('net-entry-id').value = rec.id;
                 document.getElementById('net-entry-date').value = rec.date || getLocalTodayISO();
                 document.getElementById('net-entry-status').value = (rec.status === 'Ongoing') ? 'Ongoing' : 'Completed';
+
                 const normalizedIssue = normalizeIssueCategory(rec.issue || '');
-                if (normalizedIssue === 'New network cabling/installation' || normalizedIssue === 'Urgent Network Issues' || normalizedIssue === 'Network issue') {
+                if (normalizedIssue === 'New Installation' || normalizedIssue === 'No Internet') {
                     issueSelect.value = normalizedIssue;
                 } else {
                     issueSelect.value = '';
                 }
+
+                const normDiag = normalizeDiagnosisCategory(rec.diagnosis || '');
+                const normSub = normalizeSubDiagnosisCategory(rec.subDiagnosis || '');
+                handleNetworkIssueChange(normDiag, normSub);
+
                 const savedJobReq = (rec.withJobRequest || '').trim();
                 jobRequestSelect.value = (savedJobReq === 'Yes' || savedJobReq === 'No') ? savedJobReq : '';
                 document.getElementById('net-entry-tech').value = rec.technician || '';
@@ -1469,6 +1651,7 @@
                 document.getElementById('net-entry-date').value = getLocalTodayISO();
                 document.getElementById('net-entry-status').value = 'Completed';
                 issueSelect.value = '';
+                handleNetworkIssueChange();
                 jobRequestSelect.value = '';
                 document.getElementById('net-entry-tech').value = '';
                 document.getElementById('net-entry-action').value = '';
@@ -1488,6 +1671,14 @@
         async function handleNetworkFormSubmit(event) {
             event.preventDefault();
             const existingId = document.getElementById('net-entry-id').value.trim();
+            const issueVal = document.getElementById('net-entry-issue').value;
+            const diagnosisVal = issueVal === 'No Internet'
+                ? document.getElementById('net-entry-diagnosis').value
+                : '';
+            const subDiagnosisVal = (issueVal === 'No Internet' && NETWORK_DIAGNOSIS_SUBCATEGORIES[diagnosisVal])
+                ? document.getElementById('net-entry-subdiagnosis').value
+                : '';
+
             const recordData = {
                 id: existingId || generateNextNetworkId(),
                 date: document.getElementById('net-entry-date').value,
@@ -1495,7 +1686,9 @@
                 equipment: 'Network',
                 serialNumber: '',
                 withJobRequest: document.getElementById('net-entry-job-request').value,
-                issue: document.getElementById('net-entry-issue').value,
+                issue: issueVal,
+                diagnosis: diagnosisVal,
+                subDiagnosis: subDiagnosisVal,
                 actionTaken: document.getElementById('net-entry-action').value.trim(),
                 technician: document.getElementById('net-entry-tech').value.trim(),
                 notes: document.getElementById('net-entry-notes').value.trim()
@@ -1519,6 +1712,8 @@
                 serialNumber: document.getElementById('entry-serial').value.trim(),
                 withJobRequest: '',
                 issue: normalizeIssueCategory(document.getElementById('entry-issue').value),
+                diagnosis: '',
+                subDiagnosis: '',
                 actionTaken: document.getElementById('entry-action').value.trim(),
                 technician: document.getElementById('entry-tech').value.trim(),
                 notes: document.getElementById('entry-notes').value.trim()
@@ -1572,7 +1767,7 @@
 
             const months = new Set();
             const categoryCounts = {};
-            const issues = new Set(NETWORK_ISSUES_LIST);
+            const issues = new Set(NETWORK_MAIN_ISSUES);
             const deptCounts = {};
 
             repairs.forEach((r) => {
@@ -1809,23 +2004,48 @@
             document.getElementById('net-kpi-job-yes').textContent = jobYesCount;
             document.getElementById('net-kpi-job-no').textContent = `${jobNoCount} Without job request`;
 
-            const issueCounts = {};
-            NETWORK_ISSUES_LIST.forEach((iss) => {
+            const mainIssueCounts = {};
+            NETWORK_MAIN_ISSUES.forEach((iss) => {
                 if (issueVal === 'ALL' || issueVal === iss) {
-                    issueCounts[iss] = 0;
+                    mainIssueCounts[iss] = 0;
                 }
             });
 
+            const diagnosisCounts = {};
+            NETWORK_DIAGNOSIS_OPTIONS.forEach((diag) => {
+                diagnosisCounts[diag] = 0;
+            });
+
+            const subDiagnosisCounts = {};
             const departmentCounts = {};
+
             networkRecords.forEach((r) => {
                 const iss = normalizeIssueCategory(r.issue);
-                issueCounts[iss] = (issueCounts[iss] || 0) + 1;
+                mainIssueCounts[iss] = (mainIssueCounts[iss] || 0) + 1;
+
+                const diag = normalizeDiagnosisCategory(r.diagnosis);
+                if (diag) {
+                    diagnosisCounts[diag] = (diagnosisCounts[diag] || 0) + 1;
+                }
+
+                const subDiag = normalizeSubDiagnosisCategory(r.subDiagnosis);
+                if (subDiag) {
+                    subDiagnosisCounts[subDiag] = (subDiagnosisCounts[subDiag] || 0) + 1;
+                }
 
                 const dept = normalizeDepartmentName(r.notes);
                 departmentCounts[dept] = (departmentCounts[dept] || 0) + 1;
             });
 
-            const sortedIssues = Object.entries(issueCounts).sort((a, b) => {
+            const sortedMainIssues = Object.entries(mainIssueCounts).sort((a, b) => {
+                if (b[1] !== a[1]) return b[1] - a[1];
+                return a[0].localeCompare(b[0]);
+            });
+            const sortedDiagnoses = Object.entries(diagnosisCounts).sort((a, b) => {
+                if (b[1] !== a[1]) return b[1] - a[1];
+                return a[0].localeCompare(b[0]);
+            });
+            const sortedSubDiagnoses = Object.entries(subDiagnosisCounts).sort((a, b) => {
                 if (b[1] !== a[1]) return b[1] - a[1];
                 return a[0].localeCompare(b[0]);
             });
@@ -1834,9 +2054,9 @@
                 return a[0].localeCompare(b[0]);
             });
 
-            const topLoggedIssue = sortedIssues.find(([, cnt]) => cnt > 0) || sortedIssues[0];
-            document.getElementById('net-kpi-top-issue').textContent = (topLoggedIssue && topLoggedIssue[1] > 0) ? topLoggedIssue[0] : '—';
-            document.getElementById('net-kpi-top-issue-count').textContent = `${(topLoggedIssue && topLoggedIssue[1]) || 0} occurrence${topLoggedIssue?.[1] === 1 ? '' : 's'}`;
+            const topLoggedDiag = sortedDiagnoses.find(([, cnt]) => cnt > 0);
+            document.getElementById('net-kpi-top-issue').textContent = topLoggedDiag ? topLoggedDiag[0] : '—';
+            document.getElementById('net-kpi-top-issue-count').textContent = `${topLoggedDiag ? topLoggedDiag[1] : 0} occurrence${topLoggedDiag?.[1] === 1 ? '' : 's'}`;
 
             const netDeptPill = document.getElementById('network-department-filter-pill');
             const netDeptPillText = document.getElementById('network-department-filter-pill-text');
@@ -1849,27 +2069,32 @@
                 netDeptPill.classList.remove('inline-flex');
             }
 
-            document.getElementById('net-issue-summary-body').innerHTML = sortedIssues.length
-                ? sortedIssues.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
+            document.getElementById('net-issue-summary-body').innerHTML = sortedMainIssues.length
+                ? sortedMainIssues.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
                 : '<tr><td colspan="2" class="py-4 text-center text-slate-400">No data</td></tr>';
 
-            document.getElementById('net-job-summary-body').innerHTML = [
-                ['Yes (With Job Request)', jobYesCount],
-                ['No (Without Job Request)', jobNoCount]
-            ].map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
+            document.getElementById('net-diagnosis-summary-body').innerHTML = sortedDiagnoses.length
+                ? sortedDiagnoses.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
+                : '<tr><td colspan="2" class="py-4 text-center text-slate-400">No diagnoses logged</td></tr>';
+
+            document.getElementById('net-subdiag-summary-body').innerHTML = sortedSubDiagnoses.length
+                ? sortedSubDiagnoses.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
+                : '<tr><td colspan="2" class="py-4 text-center text-slate-400">No sub-categories logged</td></tr>';
 
             document.getElementById('net-status-summary-body').innerHTML = [
                 ['Completed', completedCount],
-                ['Ongoing', ongoingCount]
+                ['Ongoing', ongoingCount],
+                ['With Job Request: Yes', jobYesCount],
+                ['With Job Request: No', jobNoCount]
             ].map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
 
-            renderNetworkIssueCharts(sortedIssues);
+            renderNetworkIssueCharts(sortedMainIssues, sortedDiagnoses);
             renderNetworkDepartmentChart(sortedNetworkDepartments, deptVal);
             renderMonthlyNetworkChart(networkRecords);
         }
 
-        function renderNetworkIssueCharts(sortedIssues) {
-            const palette = sortedIssues.map(([issue], idx) => getIssueColor(issue, idx));
+        function renderNetworkIssueCharts(sortedMainIssues, sortedDiagnoses) {
+            const mainPalette = sortedMainIssues.map(([issue], idx) => getIssueColor(issue, idx));
 
             const barCtx = document.getElementById('chart-network-issue-bar');
             if (barCtx) {
@@ -1877,11 +2102,11 @@
                 networkIssueBarChartInstance = new Chart(barCtx, {
                     type: 'bar',
                     data: {
-                        labels: sortedIssues.map((i) => i[0]),
+                        labels: sortedMainIssues.map((i) => i[0]),
                         datasets: [{
                             label: 'Network Requests',
-                            data: sortedIssues.map((i) => i[1]),
-                            backgroundColor: palette,
+                            data: sortedMainIssues.map((i) => i[1]),
+                            backgroundColor: mainPalette,
                             borderRadius: 8
                         }]
                     },
@@ -1896,16 +2121,17 @@
                 });
             }
 
+            const diagPalette = sortedDiagnoses.map(([diag], idx) => getIssueColor(diag, idx));
             const doughnutCtx = document.getElementById('chart-network-issue-doughnut');
             if (doughnutCtx) {
                 if (networkIssueDoughnutChartInstance) networkIssueDoughnutChartInstance.destroy();
                 networkIssueDoughnutChartInstance = new Chart(doughnutCtx, {
                     type: 'doughnut',
                     data: {
-                        labels: sortedIssues.map(([label, count]) => `${label} (${count})`),
+                        labels: sortedDiagnoses.map(([label, count]) => `${label} (${count})`),
                         datasets: [{
-                            data: sortedIssues.map((i) => i[1]),
-                            backgroundColor: palette,
+                            data: sortedDiagnoses.map((i) => i[1]),
+                            backgroundColor: diagPalette,
                             borderColor: '#ffffff',
                             borderWidth: 2
                         }]
@@ -1924,7 +2150,7 @@
                             },
                             tooltip: {
                                 callbacks: {
-                                    label: (ctx) => ` ${sortedIssues[ctx.dataIndex][0]}: ${ctx.parsed} request${ctx.parsed === 1 ? '' : 's'}`
+                                    label: (ctx) => ` ${sortedDiagnoses[ctx.dataIndex][0]}: ${ctx.parsed} case${ctx.parsed === 1 ? '' : 's'}`
                                 }
                             }
                         }
@@ -1938,9 +2164,8 @@
             if (!monthlyCtx) return;
 
             const trackedNetIssues = [
-                { key: 'Network issue', color: '#0284c7', bg: 'rgba(2, 132, 199, 0.08)' },
-                { key: 'Urgent Network Issues', color: '#e11d48', bg: 'rgba(225, 29, 72, 0.08)' },
-                { key: 'New network cabling/installation', color: '#4f46e5', bg: 'rgba(79, 70, 229, 0.08)' }
+                { key: 'New Installation', color: '#0284c7', bg: 'rgba(2, 132, 199, 0.08)' },
+                { key: 'No Internet', color: '#e11d48', bg: 'rgba(225, 29, 72, 0.08)' }
             ];
 
             const monthMap = {};
@@ -1950,9 +2175,8 @@
                 if (!monthMap[ym]) {
                     monthMap[ym] = {
                         total: 0,
-                        'Network issue': 0,
-                        'Urgent Network Issues': 0,
-                        'New network cabling/installation': 0
+                        'New Installation': 0,
+                        'No Internet': 0
                     };
                 }
                 monthMap[ym].total += 1;
@@ -2514,7 +2738,7 @@
             const networkOnlyRecords = filteredRepairs.filter((r) => {
                 if (!isNetworkRecord(r)) return false;
                 if (searchVal) {
-                    const hay = `${r.id} ${r.date} ${normalizeIssueCategory(r.issue)} ${r.withJobRequest || ''} ${r.actionTaken} ${r.technician} ${r.notes || ''} ${r.status}`.toLowerCase();
+                    const hay = `${r.id} ${r.date} ${normalizeIssueCategory(r.issue)} ${r.diagnosis || ''} ${r.subDiagnosis || ''} ${r.withJobRequest || ''} ${r.actionTaken} ${r.technician} ${r.notes || ''} ${r.status}`.toLowerCase();
                     if (!hay.includes(searchVal)) return false;
                 }
                 return true;
@@ -2531,6 +2755,14 @@
             emptyState.classList.add('hidden');
             tbody.innerHTML = networkOnlyRecords.map((r) => {
                 const badgeClass = getStatusBadgeClass(r.status);
+                const normIssue = normalizeIssueCategory(r.issue);
+                const issueBadge = normIssue === 'No Internet'
+                    ? '<span class="inline-block px-2 py-0.5 rounded-full border font-semibold text-[10px] bg-rose-50 text-rose-700 border-rose-200">No Internet</span>'
+                    : '<span class="inline-block px-2 py-0.5 rounded-full border font-semibold text-[10px] bg-sky-50 text-sky-700 border-sky-200">New Installation</span>';
+
+                const diagText = normalizeDiagnosisCategory(r.diagnosis || '');
+                const subDiagText = normalizeSubDiagnosisCategory(r.subDiagnosis || '');
+
                 const jobReqVal = (r.withJobRequest || '').trim();
                 const jobReqBadge = jobReqVal === 'Yes'
                     ? '<span class="inline-block px-2 py-0.5 rounded-full border font-semibold text-[10px] bg-sky-50 text-sky-700 border-sky-200">Yes</span>'
@@ -2540,23 +2772,34 @@
 
                 return `
                     <tr class="hover:bg-sky-50/40 transition-colors">
-                        <td class="py-2.5 px-3 font-bold text-xs text-sky-900 whitespace-nowrap">${escapeHtml(r.id)}</td>
-                        <td class="py-2.5 px-3 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(r.date)}</td>
-                        <td class="py-2.5 px-3 text-xs font-semibold text-slate-800">${escapeHtml(normalizeIssueCategory(r.issue))}</td>
-                        <td class="py-2.5 px-3 text-xs">${jobReqBadge}</td>
-                        <td class="py-2.5 px-3 text-xs text-slate-600 max-w-[240px]">${escapeHtml(r.actionTaken)}</td>
-                        <td class="py-2.5 px-3 text-xs font-medium text-slate-700">${escapeHtml(r.technician || '—')}</td>
-                        <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(r.notes || '—')}</td>
-                        <td class="py-2.5 px-3 text-xs">
-                            <span class="inline-block px-2.5 py-0.5 rounded-full border font-semibold text-[10px] leading-tight ${badgeClass}">${escapeHtml(r.status)}</span>
+                        <td class="py-2.5 px-2.5 font-bold text-xs text-sky-900 whitespace-nowrap">${escapeHtml(r.id)}</td>
+                        <td class="py-2.5 px-2.5 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(r.date)}</td>
+                        <td class="py-2.5 px-2.5 text-xs whitespace-nowrap">${issueBadge}</td>
+                        <td class="py-2.5 px-2.5 text-xs font-semibold text-slate-800">${escapeHtml(diagText || '—')}</td>
+                        <td class="py-2.5 px-2.5 text-xs text-slate-700">${escapeHtml(subDiagText || '—')}</td>
+                        <td class="py-2.5 px-2.5 text-xs">${jobReqBadge}</td>
+                        <td class="py-2.5 px-2.5 text-xs text-slate-600 max-w-[200px]">${escapeHtml(r.actionTaken)}</td>
+                        <td class="py-2.5 px-2.5 text-xs font-medium text-slate-700">${escapeHtml(r.technician || '—')}</td>
+                        <td class="py-2.5 px-2.5 text-xs text-slate-600">${escapeHtml(r.notes || '—')}</td>
+                        <td class="py-2.5 px-2.5 text-xs">
+                            <span class="inline-block px-2 py-0.5 rounded-full border font-semibold text-[10px] leading-tight ${badgeClass}">${escapeHtml(r.status)}</span>
                         </td>
-                        <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-2">
+                        <td class="py-2.5 px-2.5 text-right whitespace-nowrap space-x-1.5">
                             <button onclick="openNetworkModal('${escapeHtml(r.id)}')" class="text-xs font-semibold text-sky-700 hover:underline">Edit</button>
                             <button onclick="confirmDeleteRecord('${escapeHtml(r.id)}')" class="text-xs font-semibold text-rose-600 hover:underline">Delete</button>
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        function formatFullIssueLabel(r) {
+            const baseIssue = normalizeIssueCategory(r.issue);
+            const diag = normalizeDiagnosisCategory(r.diagnosis || '');
+            const sub = normalizeSubDiagnosisCategory(r.subDiagnosis || '');
+            if (diag && sub) return `${baseIssue} (${diag} - ${sub})`;
+            if (diag) return `${baseIssue} (${diag})`;
+            return baseIssue;
         }
 
         function renderReport() {
@@ -2582,7 +2825,7 @@
             filteredRepairs.forEach((r) => {
                 const cat = normalizeDeviceCategory(r.equipment);
                 devCounts[cat] = (devCounts[cat] || 0) + 1;
-                const iss = normalizeIssueCategory(r.issue);
+                const iss = formatFullIssueLabel(r);
                 issCounts[iss] = (issCounts[iss] || 0) + 1;
             });
 
@@ -2602,7 +2845,7 @@
                     <td class="py-1.5 px-3 border border-slate-300">${escapeHtml(r.date)}</td>
                     <td class="py-1.5 px-3 border border-slate-300">${escapeHtml(r.equipment)}</td>
                     <td class="py-1.5 px-3 border border-slate-300 font-mono">${escapeHtml(r.serialNumber || '—')}</td>
-                    <td class="py-1.5 px-3 border border-slate-300">${escapeHtml(normalizeIssueCategory(r.issue))}</td>
+                    <td class="py-1.5 px-3 border border-slate-300">${escapeHtml(formatFullIssueLabel(r))}</td>
                     <td class="py-1.5 px-3 border border-slate-300">${escapeHtml(r.actionTaken)}</td>
                     <td class="py-1.5 px-3 border border-slate-300">${escapeHtml(r.notes || '—')}</td>
                     <td class="py-1.5 px-3 border border-slate-300 font-semibold">${escapeHtml(r.status)}</td>
@@ -2667,7 +2910,7 @@
             if (!lines.length) return;
 
             const firstRow = parseCSVRow(lines[0]).map((c) => c.toLowerCase());
-            const hasHeader = firstRow.some((h) => ['date', 'device', 'equipment', 'serial', 'issue', 'status', 'repair id'].some((k) => h.includes(k)));
+            const hasHeader = firstRow.some((h) => ['date', 'device', 'equipment', 'serial', 'issue', 'status', 'repair id', 'diagnosis'].some((k) => h.includes(k)));
             const startIdx = hasHeader ? 1 : 0;
 
             const colMap = {
@@ -2676,7 +2919,9 @@
                 equipment: hasHeader ? firstRow.findIndex((h) => h.includes('device') || h.includes('equipment') || h.includes('brand')) : -1,
                 serial: hasHeader ? firstRow.findIndex((h) => h.includes('serial') || h === 'sn' || h === 's/n') : -1,
                 jobRequest: hasHeader ? firstRow.findIndex((h) => h.includes('job request')) : -1,
-                issue: hasHeader ? firstRow.findIndex((h) => h.includes('issue') || h.includes('problem')) : -1,
+                issue: hasHeader ? firstRow.findIndex((h) => h === 'issue' || h.includes('issue') || h.includes('problem')) : -1,
+                diagnosis: hasHeader ? firstRow.findIndex((h) => h === 'diagnosis') : -1,
+                subDiagnosis: hasHeader ? firstRow.findIndex((h) => h.includes('sub-category') || h.includes('subdiagnosis') || h.includes('sub diagnosis')) : -1,
                 action: hasHeader ? firstRow.findIndex((h) => h.includes('action')) : -1,
                 tech: hasHeader ? firstRow.findIndex((h) => h.includes('tech')) : -1,
                 notes: hasHeader ? firstRow.findIndex((h) => h.includes('remark') || h.includes('note') || h.includes('department')) : -1,
@@ -2688,7 +2933,7 @@
                 const cols = parseCSVRow(lines[i]);
                 if (cols.length < 3) continue;
 
-                let id, date, equipment, serialNumber, withJobRequest, issue, actionTaken, technician, notes, rawStatus;
+                let id, date, equipment, serialNumber, withJobRequest, issue, diagnosis, subDiagnosis, actionTaken, technician, notes, rawStatus;
 
                 if (hasHeader && (colMap.equipment !== -1 || colMap.status !== -1)) {
                     id = colMap.id !== -1 ? cols[colMap.id] : '';
@@ -2697,29 +2942,43 @@
                     serialNumber = colMap.serial !== -1 ? cols[colMap.serial] : '';
                     withJobRequest = colMap.jobRequest !== -1 ? cols[colMap.jobRequest] : '';
                     issue = colMap.issue !== -1 ? cols[colMap.issue] : '';
+                    diagnosis = colMap.diagnosis !== -1 ? cols[colMap.diagnosis] : '';
+                    subDiagnosis = colMap.subDiagnosis !== -1 ? cols[colMap.subDiagnosis] : '';
                     actionTaken = colMap.action !== -1 ? cols[colMap.action] : '';
                     technician = colMap.tech !== -1 ? cols[colMap.tech] : '';
                     notes = colMap.notes !== -1 ? cols[colMap.notes] : '';
                     rawStatus = colMap.status !== -1 ? cols[colMap.status] : '';
                 } else if (/^(REP|NET)-/i.test(cols[0])) {
-                    if (cols.length >= 10) {
+                    if (cols.length >= 12) {
+                        [id, date, equipment, serialNumber, withJobRequest, issue, diagnosis, subDiagnosis, actionTaken, technician, notes, rawStatus] = cols;
+                    } else if (cols.length >= 10) {
                         [id, date, equipment, serialNumber, withJobRequest, issue, actionTaken, technician, notes, rawStatus] = cols;
+                        diagnosis = '';
+                        subDiagnosis = '';
                     } else if (cols.length === 9) {
                         [id, date, equipment, serialNumber, issue, actionTaken, technician, notes, rawStatus] = cols;
                         withJobRequest = '';
+                        diagnosis = '';
+                        subDiagnosis = '';
                     } else if (cols.length === 8) {
                         [id, date, equipment, issue, actionTaken, technician, notes, rawStatus] = cols;
                         serialNumber = '';
                         withJobRequest = '';
+                        diagnosis = '';
+                        subDiagnosis = '';
                     } else {
                         [id, date, equipment, issue, actionTaken, technician, rawStatus] = cols;
                         serialNumber = '';
                         withJobRequest = '';
+                        diagnosis = '';
+                        subDiagnosis = '';
                         notes = '';
                     }
                 } else {
                     id = '';
                     withJobRequest = '';
+                    diagnosis = '';
+                    subDiagnosis = '';
                     if (cols.length >= 8) {
                         [date, equipment, serialNumber, issue, actionTaken, technician, notes, rawStatus] = cols;
                     } else if (cols.length === 7) {
@@ -2737,14 +2996,17 @@
                     notes = '';
                 }
 
-                const isNet = String(id || '').toUpperCase().startsWith('NET-') || normalizeDeviceCategory(equipment) === 'Network' || NETWORK_ISSUES_LIST.includes(normalizeIssueCategory(issue));
+                const normIssue = normalizeIssueCategory(issue);
+                const isNet = String(id || '').toUpperCase().startsWith('NET-') || normalizeDeviceCategory(equipment) === 'Network' || NETWORK_MAIN_ISSUES.includes(normIssue);
                 const rec = {
                     id: id || (isNet ? generateNextNetworkId() : generateNextRepairId()),
                     date: normalizeCSVDate(date),
                     equipment: equipment || (isNet ? 'Network' : 'Unspecified'),
                     serialNumber: serialNumber || '',
                     withJobRequest: withJobRequest || '',
-                    issue: normalizeIssueCategory(issue),
+                    issue: normIssue,
+                    diagnosis: isNet ? normalizeDiagnosisCategory(diagnosis) : '',
+                    subDiagnosis: isNet ? normalizeSubDiagnosisCategory(subDiagnosis) : '',
                     actionTaken: actionTaken || 'Serviced',
                     technician: technician || (isNet ? '' : 'Cherubim Doque'),
                     notes: notes || '',
@@ -2759,9 +3021,20 @@
         }
 
         function exportToCSV() {
-            const headers = ['Repair ID', 'Date', 'Device / Brand', 'Serial Number', 'With Job Request', 'Issue', 'Action Taken', 'Technician', 'Department', 'Status'];
+            const headers = ['Repair ID', 'Date', 'Device / Brand', 'Serial Number', 'With Job Request', 'Issue', 'Diagnosis', 'Sub-Category', 'Action Taken', 'Technician', 'Department', 'Status'];
             const rows = filteredRepairs.map((r) => [
-                r.id, r.date, r.equipment, r.serialNumber || '', r.withJobRequest || '', normalizeIssueCategory(r.issue), r.actionTaken, r.technician, r.notes || '', r.status
+                r.id,
+                r.date,
+                r.equipment,
+                r.serialNumber || '',
+                r.withJobRequest || '',
+                normalizeIssueCategory(r.issue),
+                normalizeDiagnosisCategory(r.diagnosis || ''),
+                normalizeSubDiagnosisCategory(r.subDiagnosis || ''),
+                r.actionTaken,
+                r.technician,
+                r.notes || '',
+                r.status
             ].map((val) => `"${String(val || '').replace(/"/g, '""')}"`).join(','));
 
             const csvContent = [headers.join(','), ...rows].join('\n');
