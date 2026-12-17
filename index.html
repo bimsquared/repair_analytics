@@ -251,13 +251,6 @@
                 <select id="filter-department" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="ALL">All Departments</option>
                 </select>
-                <select id="filter-status" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                    <option value="ALL">All Statuses</option>
-                    <option value="Repaired">Repaired</option>
-                    <option value="Completed">Completed</option>
-                    <option value="Ongoing">Ongoing</option>
-                    <option value="Not Repaired/Need to purchase parts">Not Repaired/Need to purchase parts</option>
-                </select>
             </div>
             <div class="flex items-center gap-2">
                 <input type="file" id="csv-file-input" accept=".csv" class="hidden" onchange="handleCSVImport(event)">
@@ -1475,7 +1468,6 @@
                 }
             });
 
-            // Sync filter toolbar options for Network vs Equipment views
             populateFilterDropdowns();
             applyFilters();
             updateStickyOffsets();
@@ -1764,7 +1756,6 @@
             const equipSelect = document.getElementById('filter-equipment');
             const issueSelect = document.getElementById('filter-issue');
             const deptSelect = document.getElementById('filter-department');
-            const statusSelect = document.getElementById('filter-status');
 
             const onNetworkView = isNetworkView(currentActiveView);
 
@@ -1772,7 +1763,6 @@
             const prevEquip = equipSelect.value;
             const prevIssue = issueSelect ? issueSelect.value : 'ALL';
             const prevDept = deptSelect ? deptSelect.value : 'ALL';
-            const prevStatus = statusSelect ? statusSelect.value : 'ALL';
 
             // Hide Device Types / Brands dropdown on Network Dashboard & Network Log
             if (equipSelect) {
@@ -1889,30 +1879,6 @@
                 });
                 if (Array.from(deptSelect.options).some((o) => o.value === prevDept)) deptSelect.value = prevDept;
             }
-
-            // Status Dropdown (Scoped for Network vs Equipment)
-            if (statusSelect) {
-                if (onNetworkView) {
-                    statusSelect.innerHTML = `
-                        <option value="ALL">All Statuses</option>
-                        <option value="Completed">Completed</option>
-                        <option value="Ongoing">Ongoing</option>
-                    `;
-                } else {
-                    statusSelect.innerHTML = `
-                        <option value="ALL">All Statuses</option>
-                        <option value="Repaired">Repaired</option>
-                        <option value="Completed">Completed</option>
-                        <option value="Ongoing">Ongoing</option>
-                        <option value="Not Repaired/Need to purchase parts">Not Repaired/Need to purchase parts</option>
-                    `;
-                }
-                if (Array.from(statusSelect.options).some((o) => o.value === prevStatus)) {
-                    statusSelect.value = prevStatus;
-                } else {
-                    statusSelect.value = 'ALL';
-                }
-            }
         }
 
         function applyFilters() {
@@ -1922,7 +1888,6 @@
                 : (document.getElementById('filter-equipment')?.value || 'ALL');
             const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
             const deptVal = document.getElementById('filter-department')?.value || 'ALL';
-            const statusVal = document.getElementById('filter-status').value;
 
             filteredRepairs = repairs.filter((r) => {
                 if (monthVal !== 'ALL' && !(r.date || '').startsWith(monthVal)) return false;
@@ -1941,7 +1906,6 @@
                 }
 
                 if (deptVal !== 'ALL' && normalizeDepartmentName(r.notes) !== deptVal) return false;
-                if (statusVal !== 'ALL' && r.status !== statusVal) return false;
                 return true;
             });
 
