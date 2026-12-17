@@ -236,7 +236,7 @@
     <!-- Main Content Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Filter & Export Toolbar (Frozen across all views) -->
+        <!-- Filter & Export Toolbar (Context-aware across Equipment & Network views) -->
         <section id="filter-toolbar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3 no-print">
             <div class="flex flex-wrap items-center gap-2.5 flex-1">
                 <select id="filter-month" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
@@ -1016,6 +1016,10 @@
             ]
         };
 
+        function isNetworkView(viewName) {
+            return viewName === 'network-dashboard' || viewName === 'network';
+        }
+
         function isAuthenticated() {
             try {
                 return sessionStorage.getItem(SESSION_KEY) === 'authenticated';
@@ -1470,10 +1474,11 @@
                     tab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60 cursor-pointer';
                 }
             });
+
+            // Sync filter toolbar options for Network vs Equipment views
+            populateFilterDropdowns();
+            applyFilters();
             updateStickyOffsets();
-            if (viewName === 'dashboard') renderDashboard();
-            if (viewName === 'network-dashboard') renderNetworkDashboard();
-            if (viewName === 'report') renderReport();
         }
 
         function getLocalTodayISO() {
@@ -1759,28 +1764,45 @@
             const equipSelect = document.getElementById('filter-equipment');
             const issueSelect = document.getElementById('filter-issue');
             const deptSelect = document.getElementById('filter-department');
+            const statusSelect = document.getElementById('filter-status');
+
+            const onNetworkView = isNetworkView(currentActiveView);
 
             const prevMonth = monthSelect.value;
             const prevEquip = equipSelect.value;
             const prevIssue = issueSelect ? issueSelect.value : 'ALL';
             const prevDept = deptSelect ? deptSelect.value : 'ALL';
+            const prevStatus = statusSelect ? statusSelect.value : 'ALL';
+
+            // Hide Device Types / Brands dropdown on Network Dashboard & Network Log
+            if (equipSelect) {
+                if (onNetworkView) {
+                    equipSelect.classList.add('hidden');
+                    equipSelect.value = 'ALL';
+                } else {
+                    equipSelect.classList.remove('hidden');
+                }
+            }
+
+            const scopedRecords = onNetworkView
+                ? repairs.filter((r) => isNetworkRecord(r))
+                : repairs.filter((r) => !isNetworkRecord(r));
 
             const months = new Set();
             const categoryCounts = {};
-            const issues = new Set(NETWORK_MAIN_ISSUES);
             const deptCounts = {};
 
-            repairs.forEach((r) => {
+            scopedRecords.forEach((r) => {
                 if (r.date && r.date.length >= 7) months.add(r.date.slice(0, 7));
-                if (r.equipment) {
+                if (!onNetworkView && r.equipment) {
                     const cat = normalizeDeviceCategory(r.equipment);
                     categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
                 }
-                if (r.issue) issues.add(normalizeIssueCategory(r.issue));
                 const dept = normalizeDepartmentName(r.notes);
                 deptCounts[dept] = (deptCounts[dept] || 0) + 1;
             });
 
+            // Months Dropdown
             monthSelect.innerHTML = '<option value="ALL">All Months</option>';
             Array.from(months).sort().reverse().forEach((m) => {
                 const opt = document.createElement('option');
@@ -1790,30 +1812,69 @@
                 opt.textContent = dt.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
                 monthSelect.appendChild(opt);
             });
+            if (Array.from(monthSelect.options).some((o) => o.value === prevMonth)) monthSelect.value = prevMonth;
 
-            equipSelect.innerHTML = '<option value="ALL">All Device Types / Brands</option>';
-            const sortedCategories = Object.entries(categoryCounts).sort((a, b) => {
-                if (b[1] !== a[1]) return b[1] - a[1];
-                return a[0].localeCompare(b[0]);
-            });
-            sortedCategories.forEach(([cat]) => {
-                const opt = document.createElement('option');
-                opt.value = cat;
-                opt.textContent = cat;
-                equipSelect.appendChild(opt);
-            });
-
-            if (issueSelect) {
-                issueSelect.innerHTML = '<option value="ALL">All Diagnosed Issues</option>';
-                Array.from(issues).sort().forEach((iss) => {
-                    const opt = document.createElement('option');
-                    opt.value = iss;
-                    opt.textContent = iss;
-                    issueSelect.appendChild(opt);
+            // Device Types / Brands Dropdown (Equipment views only)
+            if (!onNetworkView && equipSelect) {
+                equipSelect.innerHTML = '<option value="ALL">All Device Types / Brands</option>';
+                const sortedCategories = Object.entries(categoryCounts).sort((a, b) => {
+                    if (b[1] !== a[1]) return b[1] - a[1];
+                    return a[0].localeCompare(b[0]);
                 });
-                if (Array.from(issueSelect.options).some((o) => o.value === prevIssue)) issueSelect.value = prevIssue;
+                sortedCategories.forEach(([cat]) => {
+                    const opt = document.createElement('option');
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    equipSelect.appendChild(opt);
+                });
+                if (Array.from(equipSelect.options).some((o) => o.value === prevEquip)) equipSelect.value = prevEquip;
             }
 
+            // Issue / Diagnosis Dropdown (Strictly scoped to Network vs Equipment)
+            if (issueSelect) {
+                if (onNetworkView) {
+                    issueSelect.innerHTML = '<option value="ALL">All Network Issues</option>';
+                    const mainGroup = document.createElement('optgroup');
+                    mainGroup.label = 'Main Network Issues';
+                    NETWORK_MAIN_ISSUES.forEach((iss) => {
+                        const opt = document.createElement('option');
+                        opt.value = `ISSUE:${iss}`;
+                        opt.textContent = iss;
+                        mainGroup.appendChild(opt);
+                    });
+                    issueSelect.appendChild(mainGroup);
+
+                    const diagGroup = document.createElement('optgroup');
+                    diagGroup.label = 'Diagnosis (Under No Internet)';
+                    NETWORK_DIAGNOSIS_OPTIONS.forEach((diag) => {
+                        const opt = document.createElement('option');
+                        opt.value = `DIAG:${diag}`;
+                        opt.textContent = diag;
+                        diagGroup.appendChild(opt);
+                    });
+                    issueSelect.appendChild(diagGroup);
+                } else {
+                    const equipIssues = new Set();
+                    scopedRecords.forEach((r) => {
+                        if (r.issue) equipIssues.add(normalizeIssueCategory(r.issue));
+                    });
+                    issueSelect.innerHTML = '<option value="ALL">All Diagnosed Issues</option>';
+                    Array.from(equipIssues).sort().forEach((iss) => {
+                        const opt = document.createElement('option');
+                        opt.value = iss;
+                        opt.textContent = iss;
+                        issueSelect.appendChild(opt);
+                    });
+                }
+
+                if (Array.from(issueSelect.options).some((o) => o.value === prevIssue)) {
+                    issueSelect.value = prevIssue;
+                } else {
+                    issueSelect.value = 'ALL';
+                }
+            }
+
+            // Departments Dropdown
             if (deptSelect) {
                 deptSelect.innerHTML = '<option value="ALL">All Departments</option>';
                 const sortedDepts = Object.entries(deptCounts).sort((a, b) => {
@@ -1829,13 +1890,36 @@
                 if (Array.from(deptSelect.options).some((o) => o.value === prevDept)) deptSelect.value = prevDept;
             }
 
-            if (Array.from(monthSelect.options).some((o) => o.value === prevMonth)) monthSelect.value = prevMonth;
-            if (Array.from(equipSelect.options).some((o) => o.value === prevEquip)) equipSelect.value = prevEquip;
+            // Status Dropdown (Scoped for Network vs Equipment)
+            if (statusSelect) {
+                if (onNetworkView) {
+                    statusSelect.innerHTML = `
+                        <option value="ALL">All Statuses</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Ongoing">Ongoing</option>
+                    `;
+                } else {
+                    statusSelect.innerHTML = `
+                        <option value="ALL">All Statuses</option>
+                        <option value="Repaired">Repaired</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Not Repaired/Need to purchase parts">Not Repaired/Need to purchase parts</option>
+                    `;
+                }
+                if (Array.from(statusSelect.options).some((o) => o.value === prevStatus)) {
+                    statusSelect.value = prevStatus;
+                } else {
+                    statusSelect.value = 'ALL';
+                }
+            }
         }
 
         function applyFilters() {
             const monthVal = document.getElementById('filter-month').value;
-            const equipVal = document.getElementById('filter-equipment').value;
+            const equipVal = isNetworkView(currentActiveView)
+                ? 'ALL'
+                : (document.getElementById('filter-equipment')?.value || 'ALL');
             const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
             const deptVal = document.getElementById('filter-department')?.value || 'ALL';
             const statusVal = document.getElementById('filter-status').value;
@@ -1843,7 +1927,19 @@
             filteredRepairs = repairs.filter((r) => {
                 if (monthVal !== 'ALL' && !(r.date || '').startsWith(monthVal)) return false;
                 if (equipVal !== 'ALL' && normalizeDeviceCategory(r.equipment) !== equipVal) return false;
-                if (issueVal !== 'ALL' && normalizeIssueCategory(r.issue) !== issueVal) return false;
+
+                if (issueVal !== 'ALL') {
+                    if (issueVal.startsWith('ISSUE:')) {
+                        const targetIssue = issueVal.slice(6);
+                        if (normalizeIssueCategory(r.issue) !== targetIssue) return false;
+                    } else if (issueVal.startsWith('DIAG:')) {
+                        const targetDiag = issueVal.slice(5);
+                        if (normalizeDiagnosisCategory(r.diagnosis) !== targetDiag) return false;
+                    } else if (normalizeIssueCategory(r.issue) !== issueVal) {
+                        return false;
+                    }
+                }
+
                 if (deptVal !== 'ALL' && normalizeDepartmentName(r.notes) !== deptVal) return false;
                 if (statusVal !== 'ALL' && r.status !== statusVal) return false;
                 return true;
@@ -2006,14 +2102,16 @@
 
             const mainIssueCounts = {};
             NETWORK_MAIN_ISSUES.forEach((iss) => {
-                if (issueVal === 'ALL' || issueVal === iss) {
+                if (issueVal === 'ALL' || !issueVal.startsWith('ISSUE:') || issueVal === `ISSUE:${iss}`) {
                     mainIssueCounts[iss] = 0;
                 }
             });
 
             const diagnosisCounts = {};
             NETWORK_DIAGNOSIS_OPTIONS.forEach((diag) => {
-                diagnosisCounts[diag] = 0;
+                if (issueVal === 'ALL' || !issueVal.startsWith('DIAG:') || issueVal === `DIAG:${diag}`) {
+                    diagnosisCounts[diag] = 0;
+                }
             });
 
             const subDiagnosisCounts = {};
