@@ -248,9 +248,6 @@
                 <select id="filter-issue" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
                     <option value="ALL">All Diagnosed Issues</option>
                 </select>
-                <select id="filter-department" onchange="applyFilters()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                    <option value="ALL">All Departments</option>
-                </select>
             </div>
             <div class="flex items-center gap-2">
                 <input type="file" id="csv-file-input" accept=".csv" class="hidden" onchange="handleCSVImport(event)">
@@ -311,15 +308,9 @@
 
             <!-- HORIZONTAL BAR GRAPH: TOP 10 DEPARTMENTS WITH MOST EQUIPMENT REPAIRS -->
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h2 id="chart-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Equipment Repairs</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Ranked by equipment repair volume • Click any bar to filter by department</p>
-                    </div>
-                    <div id="department-filter-pill" class="hidden items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full">
-                        <span id="department-filter-pill-text">Filtered: —</span>
-                        <button type="button" onclick="clearDepartmentFilter()" class="text-emerald-700 hover:text-emerald-950 font-bold leading-none cursor-pointer" title="Clear department filter">&times;</button>
-                    </div>
+                <div>
+                    <h2 id="chart-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Equipment Repairs</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Ranked by equipment repair volume</p>
                 </div>
                 <div id="chart-department-wrapper" class="h-80">
                     <canvas id="chart-department-repairs"></canvas>
@@ -453,15 +444,9 @@
 
             <!-- Top 10 Departments with Most Network Issues (Horizontal Bar Graph) -->
             <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h2 id="chart-network-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Network Issues</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">Ranked by network requests &amp; installation volume • Click any bar to filter by department</p>
-                    </div>
-                    <div id="network-department-filter-pill" class="hidden items-center gap-2 bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold px-3 py-1 rounded-full">
-                        <span id="network-department-filter-pill-text">Filtered: —</span>
-                        <button type="button" onclick="clearDepartmentFilter()" class="text-sky-700 hover:text-sky-950 font-bold leading-none cursor-pointer" title="Clear department filter">&times;</button>
-                    </div>
+                <div>
+                    <h2 id="chart-network-department-title" class="text-sm font-bold text-slate-800">Top 10 Departments with Most Network Issues</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Ranked by network requests &amp; installation volume</p>
                 </div>
                 <div id="chart-network-department-wrapper" class="h-80">
                     <canvas id="chart-network-department-repairs"></canvas>
@@ -1743,26 +1728,16 @@
             modal.classList.remove('flex');
         }
 
-        function clearDepartmentFilter() {
-            const deptSelect = document.getElementById('filter-department');
-            if (deptSelect) {
-                deptSelect.value = 'ALL';
-                applyFilters();
-            }
-        }
-
         function populateFilterDropdowns() {
             const monthSelect = document.getElementById('filter-month');
             const equipSelect = document.getElementById('filter-equipment');
             const issueSelect = document.getElementById('filter-issue');
-            const deptSelect = document.getElementById('filter-department');
 
             const onNetworkView = isNetworkView(currentActiveView);
 
             const prevMonth = monthSelect.value;
             const prevEquip = equipSelect.value;
             const prevIssue = issueSelect ? issueSelect.value : 'ALL';
-            const prevDept = deptSelect ? deptSelect.value : 'ALL';
 
             // Hide Device Types / Brands dropdown on Network Dashboard & Network Log
             if (equipSelect) {
@@ -1780,7 +1755,6 @@
 
             const months = new Set();
             const categoryCounts = {};
-            const deptCounts = {};
 
             scopedRecords.forEach((r) => {
                 if (r.date && r.date.length >= 7) months.add(r.date.slice(0, 7));
@@ -1788,8 +1762,6 @@
                     const cat = normalizeDeviceCategory(r.equipment);
                     categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
                 }
-                const dept = normalizeDepartmentName(r.notes);
-                deptCounts[dept] = (deptCounts[dept] || 0) + 1;
             });
 
             // Months Dropdown
@@ -1863,22 +1835,6 @@
                     issueSelect.value = 'ALL';
                 }
             }
-
-            // Departments Dropdown
-            if (deptSelect) {
-                deptSelect.innerHTML = '<option value="ALL">All Departments</option>';
-                const sortedDepts = Object.entries(deptCounts).sort((a, b) => {
-                    if (b[1] !== a[1]) return b[1] - a[1];
-                    return a[0].localeCompare(b[0]);
-                });
-                sortedDepts.forEach(([dept, cnt]) => {
-                    const opt = document.createElement('option');
-                    opt.value = dept;
-                    opt.textContent = `${dept} (${cnt})`;
-                    deptSelect.appendChild(opt);
-                });
-                if (Array.from(deptSelect.options).some((o) => o.value === prevDept)) deptSelect.value = prevDept;
-            }
         }
 
         function applyFilters() {
@@ -1887,7 +1843,6 @@
                 ? 'ALL'
                 : (document.getElementById('filter-equipment')?.value || 'ALL');
             const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
-            const deptVal = document.getElementById('filter-department')?.value || 'ALL';
 
             filteredRepairs = repairs.filter((r) => {
                 if (monthVal !== 'ALL' && !(r.date || '').startsWith(monthVal)) return false;
@@ -1905,7 +1860,6 @@
                     }
                 }
 
-                if (deptVal !== 'ALL' && normalizeDepartmentName(r.notes) !== deptVal) return false;
                 return true;
             });
 
@@ -1924,7 +1878,6 @@
             const equipmentRecords = filteredRepairs.filter((r) => !isNetworkRecord(r));
 
             const equipVal = document.getElementById('filter-equipment').value;
-            const deptVal = document.getElementById('filter-department')?.value || 'ALL';
             const isSpecificDeviceFiltered = equipVal !== 'ALL' && equipVal !== 'Network';
             const isPrintersFiltered = equipVal === 'Printers';
 
@@ -1994,17 +1947,6 @@
                 ? `${equipVal} Model Breakdown`
                 : 'Device Breakdown';
 
-            const deptPill = document.getElementById('department-filter-pill');
-            const deptPillText = document.getElementById('department-filter-pill-text');
-            if (deptVal !== 'ALL') {
-                deptPill.classList.remove('hidden');
-                deptPill.classList.add('inline-flex');
-                deptPillText.textContent = `Department: ${deptVal}`;
-            } else {
-                deptPill.classList.add('hidden');
-                deptPill.classList.remove('inline-flex');
-            }
-
             const modelCard = document.getElementById('model-breakdown-card');
             if (isSpecificDeviceFiltered) {
                 modelCard.classList.remove('hidden');
@@ -2034,7 +1976,7 @@
                 .map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
 
             renderCharts(barChartSeries, sortedIssues);
-            renderDepartmentChart(sortedDepartments, deptVal);
+            renderDepartmentChart(sortedDepartments);
             renderMonthlyChart(equipmentRecords);
             renderCrossTab(
                 equipmentRecords,
@@ -2049,7 +1991,6 @@
         // =========================================================================
         function renderNetworkDashboard() {
             const networkRecords = filteredRepairs.filter((r) => isNetworkRecord(r));
-            const deptVal = document.getElementById('filter-department')?.value || 'ALL';
             const issueVal = document.getElementById('filter-issue')?.value || 'ALL';
 
             const total = networkRecords.length;
@@ -2120,17 +2061,6 @@
             document.getElementById('net-kpi-top-issue').textContent = topLoggedDiag ? topLoggedDiag[0] : '—';
             document.getElementById('net-kpi-top-issue-count').textContent = `${topLoggedDiag ? topLoggedDiag[1] : 0} occurrence${topLoggedDiag?.[1] === 1 ? '' : 's'}`;
 
-            const netDeptPill = document.getElementById('network-department-filter-pill');
-            const netDeptPillText = document.getElementById('network-department-filter-pill-text');
-            if (deptVal !== 'ALL') {
-                netDeptPill.classList.remove('hidden');
-                netDeptPill.classList.add('inline-flex');
-                netDeptPillText.textContent = `Department: ${deptVal}`;
-            } else {
-                netDeptPill.classList.add('hidden');
-                netDeptPill.classList.remove('inline-flex');
-            }
-
             document.getElementById('net-issue-summary-body').innerHTML = sortedMainIssues.length
                 ? sortedMainIssues.map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('')
                 : '<tr><td colspan="2" class="py-4 text-center text-slate-400">No data</td></tr>';
@@ -2151,7 +2081,7 @@
             ].map(([k, v]) => `<tr><td class="py-2 px-2 font-medium text-slate-700">${escapeHtml(k)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${v}</td></tr>`).join('');
 
             renderNetworkIssueCharts(sortedMainIssues, sortedDiagnoses);
-            renderNetworkDepartmentChart(sortedNetworkDepartments, deptVal);
+            renderNetworkDepartmentChart(sortedNetworkDepartments);
             renderMonthlyNetworkChart(networkRecords);
         }
 
@@ -2331,7 +2261,7 @@
             });
         }
 
-        function renderDepartmentChart(sortedDepartments, activeDeptFilter) {
+        function renderDepartmentChart(sortedDepartments) {
             const deptCtx = document.getElementById('chart-department-repairs');
             const wrapper = document.getElementById('chart-department-wrapper');
             if (!deptCtx || !wrapper) return;
@@ -2349,11 +2279,7 @@
                     datasets: [{
                         label: 'Equipment Repairs',
                         data: top10Departments.map((d) => d[1]),
-                        backgroundColor: top10Departments.map(([dept], idx) => {
-                            if (activeDeptFilter !== 'ALL' && dept === activeDeptFilter) return '#d97706';
-                            if (idx === 0) return '#065f46';
-                            return '#10b981';
-                        }),
+                        backgroundColor: top10Departments.map((_, idx) => idx === 0 ? '#065f46' : '#10b981'),
                         hoverBackgroundColor: '#047857',
                         borderRadius: 6,
                         barThickness: 20
@@ -2363,25 +2289,6 @@
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
-                    onClick: (_, elements) => {
-                        if (!elements.length) return;
-                        const idx = elements[0].index;
-                        const clickedDept = top10Departments[idx]?.[0];
-                        const deptSelect = document.getElementById('filter-department');
-                        if (!clickedDept || !deptSelect) return;
-
-                        if (deptSelect.value === clickedDept) {
-                            deptSelect.value = 'ALL';
-                        } else if (Array.from(deptSelect.options).some((o) => o.value === clickedDept)) {
-                            deptSelect.value = clickedDept;
-                        }
-                        applyFilters();
-                    },
-                    onHover: (event, elements) => {
-                        if (event?.native?.target) {
-                            event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
-                        }
-                    },
                     scales: {
                         x: {
                             beginAtZero: true,
@@ -2401,7 +2308,7 @@
                         legend: { display: false },
                         tooltip: {
                             callbacks: {
-                                label: (ctx) => ` ${ctx.parsed.x} repair${ctx.parsed.x === 1 ? '' : 's'} (click to filter)`
+                                label: (ctx) => ` ${ctx.parsed.x} repair${ctx.parsed.x === 1 ? '' : 's'}`
                             }
                         }
                     }
@@ -2409,7 +2316,7 @@
             });
         }
 
-        function renderNetworkDepartmentChart(sortedNetworkDepartments, activeDeptFilter) {
+        function renderNetworkDepartmentChart(sortedNetworkDepartments) {
             const netDeptCtx = document.getElementById('chart-network-department-repairs');
             const wrapper = document.getElementById('chart-network-department-wrapper');
             const emptyBox = document.getElementById('network-department-empty');
@@ -2442,11 +2349,7 @@
                     datasets: [{
                         label: 'Network Issues',
                         data: top10NetworkDepts.map((d) => d[1]),
-                        backgroundColor: top10NetworkDepts.map(([dept], idx) => {
-                            if (activeDeptFilter !== 'ALL' && dept === activeDeptFilter) return '#d97706';
-                            if (idx === 0) return '#0369a1';
-                            return '#0ea5e9';
-                        }),
+                        backgroundColor: top10NetworkDepts.map((_, idx) => idx === 0 ? '#0369a1' : '#0ea5e9'),
                         hoverBackgroundColor: '#0284c7',
                         borderRadius: 6,
                         barThickness: 20
@@ -2456,25 +2359,6 @@
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
-                    onClick: (_, elements) => {
-                        if (!elements.length) return;
-                        const idx = elements[0].index;
-                        const clickedDept = top10NetworkDepts[idx]?.[0];
-                        const deptSelect = document.getElementById('filter-department');
-                        if (!clickedDept || !deptSelect) return;
-
-                        if (deptSelect.value === clickedDept) {
-                            deptSelect.value = 'ALL';
-                        } else if (Array.from(deptSelect.options).some((o) => o.value === clickedDept)) {
-                            deptSelect.value = clickedDept;
-                        }
-                        applyFilters();
-                    },
-                    onHover: (event, elements) => {
-                        if (event?.native?.target) {
-                            event.native.target.style.cursor = elements.length ? 'pointer' : 'default';
-                        }
-                    },
                     scales: {
                         x: {
                             beginAtZero: true,
@@ -2494,7 +2378,7 @@
                         legend: { display: false },
                         tooltip: {
                             callbacks: {
-                                label: (ctx) => ` ${ctx.parsed.x} network request${ctx.parsed.x === 1 ? '' : 's'} (click to filter)`
+                                label: (ctx) => ` ${ctx.parsed.x} network request${ctx.parsed.x === 1 ? '' : 's'}`
                             }
                         }
                     }
@@ -2876,10 +2760,8 @@
             document.getElementById('rep-kpi-pending').textContent = pending;
 
             const monthSelect = document.getElementById('filter-month');
-            const deptSelect = document.getElementById('filter-department');
             const periodText = monthSelect.value === 'ALL' ? 'All Recorded Periods' : monthSelect.options[monthSelect.selectedIndex].text;
-            const deptText = deptSelect && deptSelect.value !== 'ALL' ? ` • Department: ${deptSelect.value}` : '';
-            document.getElementById('report-period-label').textContent = `Coverage: ${periodText}${deptText}`;
+            document.getElementById('report-period-label').textContent = `Coverage: ${periodText}`;
             document.getElementById('report-generated-date').textContent = `Generated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`;
 
             const devCounts = {};
