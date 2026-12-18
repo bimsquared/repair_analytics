@@ -117,25 +117,29 @@
     <header id="main-header" class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white border-b-2 border-amber-400/80 shadow-lg shadow-emerald-950/15 sticky top-0 z-30 no-print">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-full bg-white shadow-md ring-2 ring-amber-400/80 p-0.5 flex items-center justify-center shrink-0">
+                <div class="w-11 h-11 rounded-full bg-white shadow-md p-0 flex items-center justify-center shrink-0 overflow-hidden">
                     <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Visayas State University Seal">
-                        <circle cx="100" cy="100" r="98" fill="#ffffff" stroke="#0b5d1e" stroke-width="4"/>
-                        <circle cx="100" cy="100" r="93" fill="none" stroke="#0b5d1e" stroke-width="2"/>
-                        <circle cx="100" cy="100" r="61" fill="#0b5d1e" stroke="#0b5d1e" stroke-width="2.5"/>
-                        <circle cx="100" cy="100" r="57" fill="none" stroke="#ffffff" stroke-width="1"/>
+                        <!-- Outer green border rings -->
+                        <circle cx="100" cy="100" r="98" fill="#0b5d1e"/>
+                        <circle cx="100" cy="100" r="93" fill="#ffffff" stroke="#0b5d1e" stroke-width="2"/>
+                        <!-- Inner green circle -->
+                        <circle cx="100" cy="100" r="59" fill="#0b5d1e"/>
+                        <circle cx="100" cy="100" r="55" fill="none" stroke="#ffffff" stroke-width="1.2"/>
                         <defs>
                             <path id="vsuOuterTop" d="M 27,100 A 73,73 0 1,1 173,100"/>
-                            <path id="vsuOuterBottom" d="M 181,104 A 81,81 0 0,1 19,104"/>
-                            <path id="vsuInnerTop" d="M 52,100 A 48,48 0 1,1 148,100"/>
-                            <path id="vsuInnerBottom" d="M 152,102 A 52,52 0 0,1 48,102"/>
+                            <path id="vsuOuterBottom" d="M 181,105 A 81,81 0 0,1 19,105"/>
+                            <path id="vsuInnerTop" d="M 54,100 A 46,46 0 1,1 146,100"/>
+                            <path id="vsuInnerBottom" d="M 150,102 A 50,50 0 0,1 50,102"/>
                         </defs>
-                        <text fill="#0b5d1e" font-size="18.5" font-weight="800" font-family="Georgia, serif" letter-spacing="1.4">
+                        <!-- Outer black text -->
+                        <text fill="#111827" font-size="19" font-weight="900" font-family="Georgia, serif" letter-spacing="1.2">
                             <textPath href="#vsuOuterTop" startOffset="50%" text-anchor="middle">VISAYAS STATE</textPath>
                         </text>
-                        <text fill="#0b5d1e" font-size="19" font-weight="800" font-family="Georgia, serif" letter-spacing="1.8">
+                        <text fill="#111827" font-size="19.5" font-weight="900" font-family="Georgia, serif" letter-spacing="1.5">
                             <textPath href="#vsuOuterBottom" startOffset="50%" text-anchor="middle">UNIVERSITY</textPath>
                         </text>
-                        <g transform="translate(22, 84)">
+                        <!-- Left icon (Flask & Plant) -->
+                        <g transform="translate(21, 84)">
                             <path d="M9,2 H15 V9 L21,21 C22,23 20.5,25 18.5,25 H5.5 C3.5,25 2,23 3,21 L9,9 Z" fill="#ffffff" stroke="#111827" stroke-width="1.8"/>
                             <line x1="6.5" y1="18" x2="17.5" y2="18" stroke="#111827" stroke-width="1.4"/>
                             <path d="M12,17 V3" stroke="#0b5d1e" stroke-width="1.6"/>
@@ -143,37 +147,41 @@
                             <ellipse cx="9" cy="6.5" rx="3" ry="1.5" transform="rotate(25 9 6.5)" fill="#16a34a"/>
                             <circle cx="12" cy="2" r="2.2" fill="#facc15"/>
                         </g>
-                        <g transform="translate(154, 84)">
+                        <!-- Right icon (Gear & Chart) -->
+                        <g transform="translate(155, 84)">
                             <circle cx="12" cy="13" r="10.5" fill="none" stroke="#111827" stroke-width="2.2" stroke-dasharray="3.2 2.2"/>
                             <circle cx="12" cy="13" r="8" fill="#ffffff" stroke="#111827" stroke-width="1.4"/>
                             <path d="M6,16 V11 L10,13 V11 L14,13 V16 Z" fill="#facc15" stroke="#111827" stroke-width="1"/>
                             <rect x="14.5" y="8" width="2" height="8" fill="#111827"/>
                             <path d="M5,16.5 H19 M7,19 H17" stroke="#111827" stroke-width="1.1"/>
                         </g>
-                        <text fill="#ffffff" font-size="7.6" font-weight="700" font-family="Inter, sans-serif" letter-spacing="0.9">
-                            <textPath href="#vsuInnerTop" startOffset="50%" text-anchor="middle">RELEVANCE  •  INTEGRITY</textPath>
+                        <!-- Inner ring motto -->
+                        <text fill="#ffffff" font-size="7.2" font-weight="700" font-family="Inter, sans-serif" letter-spacing="0.8">
+                            <textPath href="#vsuInnerTop" startOffset="50%" text-anchor="middle">TRUTH  •  RELEVANCE</textPath>
                         </text>
-                        <text fill="#ffffff" font-size="7.3" font-weight="700" font-family="Inter, sans-serif" letter-spacing="0.7">
-                            <textPath href="#vsuInnerBottom" startOffset="50%" text-anchor="middle">TRUTH   •   1924   •   EXCELLENCE</textPath>
+                        <text fill="#ffffff" font-size="7" font-weight="700" font-family="Inter, sans-serif" letter-spacing="0.7">
+                            <textPath href="#vsuInnerBottom" startOffset="50%" text-anchor="middle">EXCELLENCE  •  1924  •  INTEGRITY</textPath>
                         </text>
-                        <g fill="#f7d74c" stroke="#0b5d1e" stroke-width="1.2">
-                            <path d="M69,75 C69,71 72,69 76,69 H114 V81 H81 V108 H69 Z"/>
-                            <path d="M125,69 C129,69 131,72 131,76 V114 H119 V81 H92 V69 Z"/>
-                            <path d="M131,125 C131,129 128,131 124,131 H86 V119 H119 V92 H131 Z"/>
-                            <path d="M75,131 C71,131 69,128 69,124 V86 H81 V119 H108 V131 Z"/>
+                        <!-- Center Gold Knot / VSU Emblem -->
+                        <g fill="#facc15" stroke="#0b5d1e" stroke-width="1.4">
+                            <path d="M70,76 C70,72 73,70 77,70 H114 V82 H82 V108 H70 Z"/>
+                            <path d="M124,70 C128,70 130,73 130,77 V114 H118 V82 H92 V70 Z"/>
+                            <path d="M130,124 C130,128 127,130 123,130 H86 V118 H118 V92 H130 Z"/>
+                            <path d="M76,130 C72,130 70,127 70,123 V86 H82 V118 H108 V130 Z"/>
                         </g>
-                        <circle cx="100" cy="100" r="18" fill="#0b5d1e"/>
-                        <g fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round">
-                            <path d="M90,93 A 12,12 0 0,1 107,90"/>
-                            <path d="M107,90 A 12,12 0 0,1 110,107"/>
-                            <path d="M110,107 A 12,12 0 0,1 93,110"/>
-                            <path d="M93,110 A 12,12 0 0,1 90,93"/>
+                        <!-- Inner Arrows Circle -->
+                        <circle cx="100" cy="100" r="17" fill="#0b5d1e"/>
+                        <g fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+                            <path d="M90,93 A 11.5,11.5 0 0,1 107,90"/>
+                            <path d="M107,90 A 11.5,11.5 0 0,1 110,107"/>
+                            <path d="M110,107 A 11.5,11.5 0 0,1 93,110"/>
+                            <path d="M93,110 A 11.5,11.5 0 0,1 90,93"/>
                         </g>
                         <polygon points="108,87 109,93 103,91" fill="#ffffff"/>
                         <polygon points="113,108 107,109 109,103" fill="#ffffff"/>
                         <polygon points="92,113 91,107 97,109" fill="#ffffff"/>
                         <polygon points="87,92 93,91 91,97" fill="#ffffff"/>
-                        <circle cx="100" cy="100" r="4.2" fill="#0b5d1e" stroke="#f7d74c" stroke-width="2.2"/>
+                        <circle cx="100" cy="100" r="4.2" fill="#0b5d1e" stroke="#facc15" stroke-width="2.2"/>
                     </svg>
                 </div>
                 <div>
@@ -209,25 +217,35 @@
                 </div>
             </nav>
 
-            <!-- Primary Actions -->
-            <div class="flex items-center gap-2">
-                <button onclick="openModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold shadow-sm transition-all cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
-                    <span>New Repair</span>
-                </button>
-                <button onclick="openNetworkModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-300 hover:bg-sky-200 text-emerald-950 text-xs font-bold shadow-sm transition-all cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
-                    </svg>
-                    <span>Network Requests</span>
-                </button>
-                <button onclick="logoutUser()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-950/60 hover:bg-rose-600/90 text-emerald-100 hover:text-white border border-emerald-700/80 hover:border-rose-500 text-xs font-semibold transition-all cursor-pointer" title="Sign Out">
+            <!-- Primary Actions Row (Left: Actions, Right: Spare Parts) -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-2">
+                    <button onclick="openModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold shadow-sm transition-all cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        <span>New Repair</span>
+                    </button>
+                    <button onclick="openNetworkModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-300 hover:bg-sky-200 text-emerald-950 text-xs font-bold shadow-sm transition-all cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+                        </svg>
+                        <span>Network Requests</span>
+                    </button>
+                    <button onclick="logoutUser()" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-950/60 hover:bg-rose-600/90 text-emerald-100 hover:text-white border border-emerald-700/80 hover:border-rose-500 text-xs font-semibold transition-all cursor-pointer" title="Sign Out">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                        </svg>
+                        <span class="hidden sm:inline">Logout</span>
+                    </button>
+                </div>
+
+                <!-- Bottom-Right Spare Parts Button -->
+                <button id="tab-spare-parts" onclick="switchView('spare-parts')" class="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-800/80 text-emerald-100 hover:text-white border border-emerald-700/80 text-xs font-semibold shadow-sm transition-all cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
                     </svg>
-                    <span class="hidden sm:inline">Logout</span>
+                    <span>Spare Parts</span>
                 </button>
             </div>
         </div>
@@ -617,6 +635,46 @@
             </div>
         </div>
 
+        <!-- VIEW: SPARE PARTS LIST -->
+        <div id="view-spare-parts" class="hidden space-y-4">
+            <div id="spare-parts-bar" class="sticky z-20 bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-md shadow-slate-900/5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-bold text-slate-900">Spare Parts</h2>
+                    <p id="spare-parts-count-label" class="text-xs font-medium text-slate-500">0 entries</p>
+                </div>
+                <button onclick="openSparePartModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <span>Add New</span>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            <tr>
+                                <th class="py-2.5 px-3">Date</th>
+                                <th class="py-2.5 px-3">Device Type</th>
+                                <th class="py-2.5 px-3">Parts Salvaged</th>
+                                <th class="py-2.5 px-3">Serial Number</th>
+                                <th class="py-2.5 px-3">MR To</th>
+                                <th class="py-2.5 px-3">Department/Office</th>
+                                <th class="py-2.5 px-3">Remarks</th>
+                                <th class="py-2.5 px-3 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="spare-parts-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                    </table>
+                </div>
+                <div id="spare-parts-empty-state" class="py-12 px-4 text-center">
+                    <p class="text-sm font-semibold text-slate-700">No spare parts listed yet</p>
+                    <p class="text-xs text-slate-400 mt-1">Click "Add New" above to add an entry.</p>
+                </div>
+            </div>
+        </div>
+
         <!-- VIEW 4: PRINTABLE ACCOMPLISHMENT REPORT -->
         <div id="view-report" class="hidden space-y-6">
             <!-- Frozen Accomplishment Report Preview Action Bar -->
@@ -906,6 +964,63 @@
         </div>
     </div>
 
+    <!-- ADD / EDIT SPARE PART MODAL -->
+    <div id="spare-part-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full my-auto shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <h3 id="spare-part-modal-title" class="text-base font-bold text-slate-900">Add Spare Part</h3>
+                <button onclick="closeSparePartModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold leading-none cursor-pointer">&times;</button>
+            </div>
+            <form id="spare-part-form" onsubmit="handleSparePartFormSubmit(event)" class="p-6 space-y-4">
+                <input type="hidden" id="sp-entry-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="sp-entry-date" class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+                        <input type="date" id="sp-entry-date" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <div>
+                        <label for="sp-entry-serial" class="block text-xs font-semibold text-slate-700 mb-1">Serial Number</label>
+                        <input type="text" id="sp-entry-serial" placeholder="Enter serial number" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                    <div>
+                        <label for="sp-entry-device" class="block text-xs font-semibold text-slate-700 mb-1">Device Type</label>
+                        <input type="text" id="sp-entry-device" list="device-suggestions" required placeholder="e.g., Epson L3110, Desktop" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <div>
+                        <label for="sp-part-input" class="block text-xs font-semibold text-slate-700 mb-1">Parts Salvaged</label>
+                        <div class="flex gap-1.5">
+                            <input type="text" id="sp-part-input" placeholder="e.g., Printhead, Power Board" class="flex-1 min-w-0 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" onkeydown="if(event.key==='Enter'){event.preventDefault();addSalvagedPart();}">
+                            <button type="button" onclick="addSalvagedPart()" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold shrink-0 cursor-pointer">
+                                + Add
+                            </button>
+                        </div>
+                        <div id="sp-parts-list" class="flex flex-wrap gap-1.5 mt-2"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="sp-entry-mr" class="block text-xs font-semibold text-slate-700 mb-1">MR To</label>
+                        <input type="text" id="sp-entry-mr" value="" placeholder="Type name" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <div>
+                        <label for="sp-entry-dept" class="block text-xs font-semibold text-slate-700 mb-1">Department/Office</label>
+                        <input type="text" id="sp-entry-dept" placeholder="Enter department or office" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+                <div>
+                    <label for="sp-entry-remarks" class="block text-xs font-semibold text-slate-700 mb-1">Remarks</label>
+                    <textarea id="sp-entry-remarks" rows="3" placeholder="Enter remarks or part details" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeSparePartModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-sm cursor-pointer">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- DELETE CONFIRMATION MODAL -->
     <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
@@ -942,6 +1057,7 @@
         let auth = null;
         let currentUser = null;
         let unsubscribeRepairs = null;
+        let unsubscribeSpareParts = null;
         let isCloudConnected = false;
         let firestoreMod = null;
         let isLoggingIn = false;
@@ -949,6 +1065,8 @@
 
         let repairs = [];
         let filteredRepairs = [];
+        let spareParts = [];
+        let currentSalvagedParts = [];
 
         // Equipment Dashboard Chart Instances
         let deviceChartInstance = null;
@@ -1100,6 +1218,7 @@
                     if (user) {
                         isCloudConnected = true;
                         subscribeToRepairRecords();
+                        subscribeToSpareParts();
                     }
                 });
             } catch (err) {
@@ -1180,6 +1299,218 @@
                 console.error('Firestore snapshot error:', error);
                 showToast('Error syncing database records.');
             });
+        }
+
+        // =========================================================================
+        // SPARE PARTS FIRESTORE & UI LOGIC
+        // =========================================================================
+        function generateNextSparePartId() {
+            let maxNum = 0;
+            spareParts.forEach((sp) => {
+                const match = String(sp.id || '').match(/^SP-(\d+)/i);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    if (num > maxNum) maxNum = num;
+                }
+            });
+            return `SP-${String(maxNum + 1).padStart(4, '0')}`;
+        }
+
+        function addSalvagedPart() {
+            const input = document.getElementById('sp-part-input');
+            if (!input) return;
+            const val = input.value.trim();
+            if (!val) return;
+            currentSalvagedParts.push(val);
+            input.value = '';
+            renderSalvagedPartsInputList();
+            input.focus();
+        }
+
+        function removeSalvagedPart(index) {
+            currentSalvagedParts.splice(index, 1);
+            renderSalvagedPartsInputList();
+        }
+
+        function renderSalvagedPartsInputList() {
+            const container = document.getElementById('sp-parts-list');
+            if (!container) return;
+            if (!currentSalvagedParts.length) {
+                container.innerHTML = '<span class="text-[11px] text-slate-400">No parts added yet</span>';
+                return;
+            }
+            container.innerHTML = currentSalvagedParts.map((part, idx) => `
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-medium">
+                    ${escapeHtml(part)}
+                    <button type="button" onclick="removeSalvagedPart(${idx})" class="text-emerald-600 hover:text-rose-600 font-bold leading-none cursor-pointer" title="Remove">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        function subscribeToSpareParts() {
+            if (!db || !currentUser || !firestoreMod) return;
+            if (unsubscribeSpareParts) unsubscribeSpareParts();
+
+            const spRef = firestoreMod.collection(db, 'artifacts', appId, 'public', 'data', 'spareParts');
+            unsubscribeSpareParts = firestoreMod.onSnapshot(spRef, (snapshot) => {
+                const loaded = [];
+                snapshot.forEach((docSnap) => loaded.push(docSnap.data()));
+                loaded.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || ''));
+                spareParts = loaded;
+                renderSparePartsTable();
+            }, (error) => {
+                console.error('Spare parts snapshot error:', error);
+            });
+        }
+
+        async function persistSparePartRecord(recordData) {
+            if (!isCloudConnected || !db || !currentUser || !firestoreMod) {
+                const idx = spareParts.findIndex((s) => s.id === recordData.id);
+                if (idx >= 0) spareParts[idx] = { ...recordData };
+                else spareParts.unshift({ ...recordData });
+                renderSparePartsTable();
+                return true;
+            }
+            try {
+                const docRef = firestoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'spareParts', recordData.id);
+                await firestoreMod.setDoc(docRef, { ...recordData, updatedAt: Date.now() });
+                return true;
+            } catch (err) {
+                console.error('Save spare part error:', err);
+                showToast('Failed to save spare part.');
+                return false;
+            }
+        }
+
+        async function removeSparePartRecord(id) {
+            if (!isCloudConnected || !db || !currentUser || !firestoreMod) {
+                spareParts = spareParts.filter((s) => s.id !== id);
+                renderSparePartsTable();
+                return true;
+            }
+            try {
+                const docRef = firestoreMod.doc(db, 'artifacts', appId, 'public', 'data', 'spareParts', id);
+                await firestoreMod.deleteDoc(docRef);
+                return true;
+            } catch (err) {
+                console.error('Delete spare part error:', err);
+                showToast('Failed to delete spare part.');
+                return false;
+            }
+        }
+
+        function openSparePartModal(editId = null) {
+            const modal = document.getElementById('spare-part-modal');
+            const title = document.getElementById('spare-part-modal-title');
+            const form = document.getElementById('spare-part-form');
+            form.reset();
+
+            if (editId) {
+                const sp = spareParts.find((s) => s.id === editId);
+                if (!sp) return;
+                title.textContent = `Edit Spare Part (${sp.id})`;
+                document.getElementById('sp-entry-id').value = sp.id;
+                document.getElementById('sp-entry-date').value = sp.date || getLocalTodayISO();
+                document.getElementById('sp-entry-device').value = sp.deviceType || '';
+                document.getElementById('sp-entry-serial').value = sp.serialNumber || '';
+                document.getElementById('sp-entry-mr').value = sp.mrTo || '';
+                document.getElementById('sp-entry-dept').value = sp.department || '';
+                document.getElementById('sp-entry-remarks').value = sp.remarks || '';
+                currentSalvagedParts = Array.isArray(sp.partsSalvaged) ? [...sp.partsSalvaged] : [];
+            } else {
+                title.textContent = 'Add Spare Part';
+                document.getElementById('sp-entry-id').value = '';
+                document.getElementById('sp-entry-date').value = getLocalTodayISO();
+                document.getElementById('sp-entry-mr').value = '';
+                currentSalvagedParts = [];
+            }
+
+            renderSalvagedPartsInputList();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSparePartModal() {
+            const modal = document.getElementById('spare-part-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function handleSparePartFormSubmit(event) {
+            event.preventDefault();
+            const pendingPart = (document.getElementById('sp-part-input')?.value || '').trim();
+            if (pendingPart) {
+                currentSalvagedParts.push(pendingPart);
+            }
+
+            const existingId = document.getElementById('sp-entry-id').value.trim();
+            const recordData = {
+                id: existingId || generateNextSparePartId(),
+                date: document.getElementById('sp-entry-date').value,
+                deviceType: document.getElementById('sp-entry-device').value.trim(),
+                partsSalvaged: [...currentSalvagedParts],
+                serialNumber: document.getElementById('sp-entry-serial').value.trim(),
+                mrTo: document.getElementById('sp-entry-mr').value.trim(),
+                department: document.getElementById('sp-entry-dept').value.trim(),
+                remarks: document.getElementById('sp-entry-remarks').value.trim()
+            };
+
+            const ok = await persistSparePartRecord(recordData);
+            if (ok) {
+                closeSparePartModal();
+                showToast(existingId ? `Updated ${recordData.id}` : `Added ${recordData.id}`);
+            }
+        }
+
+        function confirmDeleteSparePart(id) {
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('confirm-title').textContent = 'Delete Spare Part';
+            document.getElementById('confirm-message').textContent = `Are you sure you want to delete ${id}? This action cannot be undone.`;
+            const btn = document.getElementById('confirm-action-btn');
+            btn.onclick = async () => {
+                await removeSparePartRecord(id);
+                closeConfirmModal();
+                showToast(`Deleted ${id}`);
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderSparePartsTable() {
+            const tbody = document.getElementById('spare-parts-table-body');
+            const emptyState = document.getElementById('spare-parts-empty-state');
+            const countLabel = document.getElementById('spare-parts-count-label');
+            if (!tbody || !emptyState || !countLabel) return;
+
+            countLabel.textContent = `${spareParts.length} entr${spareParts.length === 1 ? 'y' : 'ies'}`;
+
+            if (!spareParts.length) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = spareParts.map((sp) => {
+                const partsList = Array.isArray(sp.partsSalvaged) && sp.partsSalvaged.length
+                    ? `<div class="flex flex-wrap gap-1">${sp.partsSalvaged.map((p) => `<span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-medium">${escapeHtml(p)}</span>`).join('')}</div>`
+                    : '—';
+                return `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="py-2.5 px-3 text-xs text-slate-600 whitespace-nowrap">${escapeHtml(sp.date)}</td>
+                        <td class="py-2.5 px-3 text-xs font-semibold text-slate-800">${escapeHtml(sp.deviceType)}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-700">${partsList}</td>
+                        <td class="py-2.5 px-3 text-xs font-mono text-slate-600 whitespace-nowrap">${escapeHtml(sp.serialNumber || '—')}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-700">${escapeHtml(sp.mrTo || '—')}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600">${escapeHtml(sp.department || '—')}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-600 max-w-[240px]">${escapeHtml(sp.remarks || '—')}</td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1.5">
+                            <button onclick="openSparePartModal('${escapeHtml(sp.id)}')" class="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer">Edit</button>
+                            <button onclick="confirmDeleteSparePart('${escapeHtml(sp.id)}')" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
         }
 
         function isNetworkRecord(record) {
@@ -1417,10 +1748,18 @@
             const filterBar = document.getElementById('filter-toolbar');
             const searchBar = document.getElementById('records-search-bar');
             const networkSearchBar = document.getElementById('network-search-bar');
+            const sparePartsBar = document.getElementById('spare-parts-bar');
             const reportBar = document.getElementById('report-action-bar');
-            if (!header || !filterBar) return;
+            if (!header) return;
 
             const headerHeight = header.offsetHeight;
+
+            if (sparePartsBar) {
+                sparePartsBar.style.top = currentActiveView === 'spare-parts' ? `${headerHeight + 12}px` : '';
+            }
+
+            if (!filterBar || currentActiveView === 'spare-parts') return;
+
             filterBar.style.top = `${headerHeight + 12}px`;
 
             const filterHeight = filterBar.offsetHeight;
@@ -1439,22 +1778,40 @@
 
         function switchView(viewName) {
             currentActiveView = viewName;
-            const views = ['dashboard', 'network-dashboard', 'records', 'network', 'report'];
-            views.forEach((v) => {
+            const navTabs = ['dashboard', 'network-dashboard', 'records', 'network', 'report'];
+            const allViews = [...navTabs, 'spare-parts'];
+
+            allViews.forEach((v) => {
                 const el = document.getElementById(`view-${v}`);
-                const tab = document.getElementById(`tab-${v}`);
-                if (!el || !tab) return;
-                if (v === viewName) {
-                    el.classList.remove('hidden');
-                    tab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-emerald-900 shadow-sm cursor-pointer';
-                } else {
-                    el.classList.add('hidden');
-                    tab.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60 cursor-pointer';
-                }
+                if (el) el.classList.toggle('hidden', v !== viewName);
             });
 
-            populateFilterDropdowns();
-            applyFilters();
+            navTabs.forEach((v) => {
+                const tab = document.getElementById(`tab-${v}`);
+                if (!tab) return;
+                tab.className = (v === viewName)
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-emerald-900 shadow-sm cursor-pointer'
+                    : 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-emerald-100/90 hover:text-white hover:bg-emerald-800/60 cursor-pointer';
+            });
+
+            const spTab = document.getElementById('tab-spare-parts');
+            if (spTab) {
+                spTab.className = (viewName === 'spare-parts')
+                    ? 'ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-emerald-900 border border-white text-xs font-bold shadow-sm transition-all cursor-pointer'
+                    : 'ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950/70 hover:bg-emerald-800/80 text-emerald-100 hover:text-white border border-emerald-700/80 text-xs font-semibold shadow-sm transition-all cursor-pointer';
+            }
+
+            const filterToolbar = document.getElementById('filter-toolbar');
+            if (filterToolbar) {
+                filterToolbar.classList.toggle('hidden', viewName === 'spare-parts');
+            }
+
+            if (viewName === 'spare-parts') {
+                renderSparePartsTable();
+            } else {
+                populateFilterDropdowns();
+                applyFilters();
+            }
             updateStickyOffsets();
         }
 
@@ -3014,6 +3371,7 @@
             if (e.key === 'Escape') {
                 closeModal();
                 closeNetworkModal();
+                closeSparePartModal();
                 closeConfirmModal();
             }
         });
